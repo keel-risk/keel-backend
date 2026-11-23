@@ -82,7 +82,7 @@ contract. `CALI2BYU...` is the oracle
 `docs/evidences/2026-08-31-ustry-reserve-config-history.md` section 0 names as "Reflector,
 wrapped by the adapter".
 
-**Two oddities, recorded and not explained.** `assets()` of `CD74A3C5...` lists 7 assets
+**Two oddities, recorded here and followed up in section 7.** `assets()` of `CD74A3C5...` lists 7 assets
 while `asset_configs()` returned 5; the two absent are `CB226ZOE...` (USDGLO) and
 `CCCRWH6Q...` (PYUSD). And `CBWUSO5X...` and `CCXUCI36...` list the same three `Stellar`
 assets priced in USD; each sits at index 0 of a different aggregator (`CAVRP26C...` and
@@ -120,3 +120,54 @@ stellar contract invoke --id <pool> --send=no --rpc-url https://mainnet.sorobanr
 and the same with `oracles`, `asset_configs`, `base`, `resolution`, `decimals`, `assets`,
 `max_age` or `get_description` on the oracle. `stellar contract info interface --id <oracle>`
 lists what a contract exposes. The source account is public and never signs.
+
+## 7. The resolver's output (added later the same day)
+
+`internal/blend/oracle.go` follows the chain of section 3 for every reserve. Run
+`keel blend -oracles -no-discover`; it reads, prints and stores nothing, and classifies
+nothing. Resolution reads were made at ledgers **65634686 to 65634691**.
+
+### 7.1 Result for the 53 reserves of the 12 pools
+
+| Status | Reserves | Meaning |
+|---|---:|---|
+| `resolved` | 31 | the oracle that prices the reserve is known |
+| `not-aggregator` | 17 | the pool's oracle has no `oracles()`: pools `CAE7QVOM...`, `CB4OFHAY...`, `CBYOBT7Z...`, `CC4HHXPK...`, `CDZVHCO7...` (family B, C, D) |
+| `base-asset` | 2 | the reserve is the aggregator's base asset (USDC, in `CBNR7PYF...` and `CCCCIQSD...`), which has no `asset_configs()` entry by construction |
+| `asset-not-configured` | 3 | the aggregator lists the asset in `assets()` or the pool holds it, but `asset_configs()` has no entry: `CB226ZOE...` (USDGLO) in `CBNR7PYF...` and `CCCCIQSD...`, and `CCCRWH6Q...` (PYUSD) in `CCCCIQSD...` |
+
+The 17 and the 3 are the places where no oracle can be named. Why the YieldBlox adapter
+lists USDGLO and PYUSD in `assets()` and has no configuration for them was not read, and
+whether the pool can price those reserves was not tested.
+
+### 7.2 Which oracle serves the 31 resolved reserves, and what it is asked
+
+| Underlying oracle | Reserves | Asked for the reserve as | Quotes against |
+|---|---:|---|---|
+| `CAFJZQWS...` | 12 | a **symbol**: `Other:XLM`, `Other:USDC`, `Other:EURC` | `Other:USD` |
+| `CALI2BYU...` | 10 | the **asset contract address** (`Stellar:C...`) | the USDC asset contract |
+| `CBWUSO5X...` | 6 | the asset contract address | `Other:USD` |
+| `CCXUCI36...` | 3 | the asset contract address | `Other:USD` |
+
+### 7.3 A finding the first reading missed: the same asset is priced differently by pool
+
+Each `asset_configs()` entry has a key, the asset as the pool names it, and an `asset`
+field, the asset **as the underlying oracle is asked for it**. They differ.
+
+- In the aggregator of the Fixed pool, `CCVTVW2C...`, the asset contract of XLM
+  (`CAS3J7GY...`) is asked of `CAFJZQWS...` as **`Other:XLM`** (`max_dev` 60), USDC as
+  `Other:USDC` (20) and EURC as `Other:EURC` (20).
+- In the YieldBlox adapter, `CD74A3C5...`, the same XLM asset contract is asked of
+  `CALI2BYU...` as **itself**, `Stellar:CAS3J7GY...` (`max_dev` 0).
+
+So one asset is priced from a symbol on one feed in one pool and from a contract address on
+another feed in the next. All three symbols are present in `CAFJZQWS...`'s list of 16
+(`BTC, ETH, USDT, XRP, SOL, USDC, ADA, AVAX, DOT, MATIC, LINK, DAI, ATOM, XLM, UNI, EURC`),
+and its other 13 are `Other` symbols too. `max_dev` takes the values 0, 1, 5, 10, 20 and 60
+across the aggregators; **what it measures and in what unit was not read**.
+
+### 7.4 What the resolver does not do
+
+It follows one level. An underlying oracle that is itself an aggregator is not followed
+further, and none was met. It does not say how any of these prices are produced, which is
+what classification needs, and it does not read a price.

@@ -14,7 +14,7 @@ is therefore not edited. Where this part disagrees with that one, this part is n
 | Ledger stamped raw reads, stored | **Done in code, verified on a throwaway database**; not applied to Al's database | migration 0012, `internal/store/blend.go` |
 | Pool count recorded | **Done**: 12 factory pools, none active | statement 01 (unsigned) |
 | Cross-check of at least 10 reserves | **Half done.** 28 of 28 reserves match the Stellar CLI. **The Blend web app comparison is not done** | `docs/evidences/2026-11-24-blend-reserve-crosscheck/` |
-| Classify the oracle source per reserve | **Not done.** The oracle contract is read and stored; the landscape is recorded; the class is not decided | `docs/evidences/2026-11-24-blend-oracle-landscape/` |
+| Classify the oracle source per reserve | **Half done, and the class is not decided.** `keel blend -oracles` names the oracle that prices each reserve: 31 of 53 resolved, 17 behind oracles that cannot be read, 2 are the base asset, 3 unconfigured. Nothing is classified | `docs/evidences/2026-11-24-blend-oracle-landscape/` sections 3 and 7 |
 | Document the comparison rule in `docs/methodology` | **Decided, not documented.** DEC-025 records the owner's decisions; the methodology text is Al's to write | DEC-025 |
 | First interviews scheduled | Not started (supporting, not a funded deliverable) | |
 
@@ -49,7 +49,7 @@ Across the three deliverables (D2 at 0, D3 at about 10) that is about **22%** ag
 | 1 | The exposure rule written in `docs/methodology/`, including the sentence in `08-collateral.md` that `C_max` is aggregate capacity | the Week 2 endpoint | Al (RED) |
 | 2 | Hand computed expected values in `testdata/fixtures`, before any comparison function exists | the same | Al (RED) |
 | 3 | The one open item of DEC-025: the verdict when exposure cannot be converted to USDC | the verdict logic being complete | Al |
-| 4 | How oracles are classified: the taxonomy (a deterministic bond model and a twelve hour feed fit none of SDEX, external feed, NAV) and who owns the address to class table | the per reserve class | Al, with the planned oracle review |
+| 4 | How oracles are classified: the taxonomy (a deterministic bond model and a twelve hour feed fit none of SDEX, external feed, NAV), who owns the address to class table, **and whether the class attaches to the oracle or to the (oracle, asked-as asset) pair**: the same XLM is asked of an external symbol feed in the Fixed pool and of an address keyed feed in YieldBlox (evidence section 7.3) | the per reserve class | Al, with the planned oracle review |
 | 5 | A zone row for `internal/blend` in `CLAUDE.md`, which is Claude's own brief | a clean P2-9 audit once the files are committed (they now are) | Al |
 | 6 | `make up && make migrate`, then `keel blend` once | the first real ingestion on Al's database | Al |
 | 7 | Statement 01 signature | statement 01 being in force | Al |
@@ -63,9 +63,8 @@ and the deploy.
 
 - Compare the readings with the Blend web app, if the app's figures can be read at a stated
   ledger. Unverified whether that is possible without a wallet.
-- Build the oracle resolver (pool oracle, then `asset_configs`, then `oracles()`, then the
-  underlying oracle), which reads on chain without any classification table, and report
-  each reserve's underlying oracle address. The class itself waits on blocker 4.
+- (Done on 24 November: the oracle resolver. It reports each reserve's underlying oracle
+  and the asset that oracle is asked for. The class itself waits on blocker 4.)
 - Re-run `keel blend -coverage` and the cross-check on submission day.
 
 It cannot write the Week 2 endpoint until blockers 1 and 2 are cleared, by the owner's own
