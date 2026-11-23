@@ -57,7 +57,7 @@ credibility than tuning thresholds until the result looks good."
 |---|---|
 | Date | 22 February 2026 |
 | Ledger the manipulation executed in | **61340263**, closed 2026-02-22T00:10:21Z |
-| What happened | the USTRY price was pushed up roughly 100 times through a thinly traded feed and the position was then used as collateral to borrow about $61 million in XLM |
+| What happened | the USTRY price was pushed up roughly 100 times through a thinly traded feed and the position was then used as collateral to borrow 61,249,278.3064502 XLM, about $10.97 million at an approximate XLM price near 0.179 (a price named in `docs/evidences/2026-08-31-ustry-reserve-config-history.md` section 4, where no price reading was taken) |
 | Where that is stated | `docs/context/Keel_PRD.md` section 1. The date correction from May to February is `docs/decisions/DEC-001-ustry-identity.md` section 1 |
 
 The order book immediately before that trade, at the end of ledger **61340262**, is
