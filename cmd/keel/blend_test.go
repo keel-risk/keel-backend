@@ -1,0 +1,71 @@
+package main
+
+import (
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/shopspring/decimal"
+
+	"github.com/Keel-Official/keel-backend/internal/blend"
+)
+
+// The seed file is the committed census, and it is the real input of this command.
+// Twelve pools were counted from the factory on 4 November 2026
+// (docs/funding/sow-2-statement-01-blend-v2-pool-count.md), and the file's
+// `reserves` entries also carry a `pool` key, which must NOT be read as pools.
+func TestLoadSeedPoolsReadsTheCommittedCensus(t *testing.T) {
+	path := filepath.Join("..", "..", defaultBlendSeed)
+	pools, err := loadSeedPools(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(pools) != 12 {
+		t.Fatalf("the census counted 12 pools, got %d", len(pools))
+	}
+	seen := map[string]bool{}
+	for _, p := range pools {
+		if len(p) != 56 || p[0] != 'C' {
+			t.Errorf("%q is not a contract address", p)
+		}
+		if seen[p] {
+			t.Errorf("%s listed twice", p)
+		}
+		seen[p] = true
+	}
+}
+
+func TestLoadSeedPoolsRefusesAMissingFile(t *testing.T) {
+	if _, err := loadSeedPools(filepath.Join(t.TempDir(), "nope.json")); err == nil {
+		t.Fatal("want an error for a missing seed file")
+	}
+}
+
+// The mapping changes no number and keeps absent optionals absent.
+func TestToStoreReadingCopiesWithoutChangingAFigure(t *testing.T) {
+	idx, cf := uint32(2), uint32(9500000)
+	enabled := true
+	in := blend.PoolReading{
+		Pool: "CPOOL", Status: 3, StatusLabel: "on-ice", Oracle: "CORACLE",
+		LedgerSeq: 65617370, Consistent: true, MethodologyVersion: "1.0.8-draft",
+		Reserves: []blend.ReserveReading{
+			{Asset: "CA", Decimals: 7, Supplied: decimal.RequireFromString("5500000.1234567"), Borrowed: decimal.RequireFromString("0"),
+				BSupply: "1", BRate: "2", DSupply: "3", DRate: "4", Index: &idx, CFactor: &cf, Enabled: &enabled, LedgerSeq: 65617370},
+			{Asset: "CB", Decimals: 6, LedgerSeq: 65617371},
+		},
+	}
+	runID := int64(9)
+	at := time.Date(2026, 11, 23, 1, 0, 0, 0, time.UTC)
+	out := toStoreReading(in, at, &runID)
+
+	if out.Pool != "CPOOL" || out.LedgerSeq != 65617370 || !out.LedgerConsistent || out.Status != 3 || out.Oracle != "CORACLE" || out.RunID == nil || *out.RunID != 9 {
+		t.Errorf("pool fields: %+v", out)
+	}
+	a, b := out.Reserves[0], out.Reserves[1]
+	if !a.Supplied.Equal(in.Reserves[0].Supplied) || a.BSupplyRaw != "1" || a.DRateRaw != "4" || a.ReserveIndex == nil || *a.ReserveIndex != 2 || a.CFactor == nil || *a.CFactor != 9500000 {
+		t.Errorf("first reserve changed: %+v", a)
+	}
+	if b.CFactor != nil || b.LFactor != nil || b.ReserveIndex != nil || b.Enabled != nil || b.SupplyCap != nil || b.LedgerSeq != 65617371 {
+		t.Errorf("an absent optional must stay nil, and a reserve keeps its own ledger: %+v", b)
+	}
+}

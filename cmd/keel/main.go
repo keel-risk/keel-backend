@@ -229,6 +229,15 @@ func main() {
 			os.Exit(1)
 		}
 
+	case "blend":
+		// SOW 2 Deliverable 1: read the Blend v2 lending pools from Soroban RPC and
+		// store the raw reads with their ledger. It reads and stores; it compares
+		// nothing against Keel's figures. See the header of blend.go.
+		if err := runBlend(os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "keel blend: %v\n", err)
+			os.Exit(1)
+		}
+
 	case "help", "-h", "--help":
 		usage()
 
@@ -260,5 +269,6 @@ Subcommands:
   layer1    the engine's figures for a recorded book, for Layer 1 ("keel layer1 -h")
   crosscheck compare the recordings against rebuilt books ("keel crosscheck -h")
   divergence measure book mid against pool spot per pair ("keel divergence -h")
+  blend     read the Blend lending pools from Soroban RPC and store them ("keel blend -h")
 `)
 }
