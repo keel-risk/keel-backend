@@ -158,6 +158,7 @@ keeps events for about seven days.
 			for _, v := range reading.Reserves {
 				fmt.Printf("         reserve %s supplied=%s borrowed=%s ledger=%d b_supply=%s b_rate=%s d_supply=%s d_rate=%s\n",
 					v.Asset, v.Supplied, v.Borrowed, v.LedgerSeq, v.BSupply, v.BRate, v.DSupply, v.DRate)
+				fmt.Printf("                 config %s\n", formatReserveConfig(v))
 			}
 			if *oracles {
 				fmt.Printf("         oracle %s\n", reading.Oracle)
@@ -298,4 +299,25 @@ func formatOracleResolution(o blend.OracleResolution) string {
 	}
 	return fmt.Sprintf("resolve %s %s underlying=%s asked_as=%s index=%s max_dev=%s leaf_base=%s ledger=%d",
 		o.Reserve, o.Status, o.Underlying, asked, idx, dev, base, o.LedgerSeq)
+}
+
+// formatReserveConfig prints the configuration a reserve returned, with an absent field
+// shown as "absent" and never as zero: the contract not returning a field is not the
+// same as it returning 0.
+func formatReserveConfig(v blend.ReserveReading) string {
+	u := func(p *uint32) string {
+		if p == nil {
+			return "absent"
+		}
+		return fmt.Sprint(*p)
+	}
+	enabled := "absent"
+	if v.Enabled != nil {
+		enabled = fmt.Sprint(*v.Enabled)
+	}
+	cap := "absent"
+	if v.SupplyCap != nil {
+		cap = v.SupplyCap.String()
+	}
+	return fmt.Sprintf("index=%s c_factor=%s l_factor=%s enabled=%s supply_cap=%s", u(v.Index), u(v.CFactor), u(v.LFactor), enabled, cap)
 }

@@ -96,3 +96,24 @@ func TestFormatOracleResolution(t *testing.T) {
 		}
 	}
 }
+
+// An absent configuration field is printed as "absent", never as 0: the contract not
+// returning a field is not the same as returning zero, and a report that blurred the two
+// would show a missing collateral factor as a disabled one.
+func TestFormatReserveConfigNeverShowsAnAbsentFieldAsZero(t *testing.T) {
+	idx, cf, lf := uint32(0), uint32(7500000), uint32(7500000)
+	enabled := true
+	cap := decimal.RequireFromString("10000000000")
+	full := blend.ReserveReading{Index: &idx, CFactor: &cf, LFactor: &lf, Enabled: &enabled, SupplyCap: &cap}
+	if got, want := formatReserveConfig(full), "index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=10000000000"; got != want {
+		t.Errorf("full:\n got %q\nwant %q", got, want)
+	}
+	if got, want := formatReserveConfig(blend.ReserveReading{}), "index=absent c_factor=absent l_factor=absent enabled=absent supply_cap=absent"; got != want {
+		t.Errorf("empty:\n got %q\nwant %q", got, want)
+	}
+	zero := uint32(0)
+	disabled := false
+	if got := formatReserveConfig(blend.ReserveReading{CFactor: &zero, Enabled: &disabled}); !strings.Contains(got, "c_factor=0") || !strings.Contains(got, "enabled=false") {
+		t.Errorf("a real zero and a real false must still be printed as such: %q", got)
+	}
+}
