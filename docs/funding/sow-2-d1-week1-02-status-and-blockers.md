@@ -1,0 +1,72 @@
+# SOW 2, Deliverable 1, Week 1, Part 2: status on 24 November 2026, and what blocks it
+
+**Status:** DRAFT. Claude wrote it; Al reviews.
+**Date:** 24 November 2026
+**Updates:** `sow-2-d1-week1-01-pool-reader.md`, which Al signed on 23 November and which
+is therefore not edited. Where this part disagrees with that one, this part is newer.
+**The SOW itself is not edited.**
+
+## 1. Week 1, item by item
+
+| SOW Week 1 item | State on 24 November | Evidence |
+|---|---|---|
+| Pool reader on Soroban RPC (pools, reserves, supplied, oracle contract) | **Done** | `internal/blend`, 12 pools read |
+| Ledger stamped raw reads, stored | **Done in code, verified on a throwaway database**; not applied to Al's database | migration 0012, `internal/store/blend.go` |
+| Pool count recorded | **Done**: 12 factory pools, none active | statement 01 (unsigned) |
+| Cross-check of at least 10 reserves | **Half done.** 28 of 28 reserves match the Stellar CLI. **The Blend web app comparison is not done** | `docs/evidences/2026-11-24-blend-reserve-crosscheck/` |
+| Classify the oracle source per reserve | **Not done.** The oracle contract is read and stored; the landscape is recorded; the class is not decided | `docs/evidences/2026-11-24-blend-oracle-landscape/` |
+| Document the comparison rule in `docs/methodology` | **Decided, not documented.** DEC-025 records the owner's decisions; the methodology text is Al's to write | DEC-025 |
+| First interviews scheduled | Not started (supporting, not a funded deliverable) | |
+
+Of the three Week 1 outputs in the SOW, "working ingestion for all active Blend pools with
+ledger stamped raw reads" is delivered; "documented comparison rule" is decided and not yet
+written down in the methodology; "first interviews scheduled" is open.
+
+## 2. Progress, on the same basis as before
+
+The eight Deliverable 1 items counted on 23 November, each weighted equally. Equal weights
+ignore effort, and the two items not started are the heaviest, so this overstates progress.
+
+| Item | 23 Nov | 24 Nov |
+|---|---|---|
+| Pool count recorded | done | done |
+| Ledger stamped raw reads | done | done |
+| Oracle contract and source class | half | half (landscape read, class undecided) |
+| Ingestion and storage in Go | done | done |
+| API endpoints and OpenAPI | none | none |
+| Dashboard view | none | none |
+| Comparison rule documented | none | **half** (decided in DEC-025, not written in the methodology) |
+| Cross-check of 10 reserves | none | **half** (CLI done, web app not) |
+| **Deliverable 1** | about 44% | **about 56%** |
+
+Across the three deliverables (D2 at 0, D3 at about 10) that is about **22%** against about
+18% yesterday, on the same caveat.
+
+## 3. What blocks, and who unblocks it
+
+| # | Blocker | Blocks | Whose |
+|---|---|---|---|
+| 1 | The exposure rule written in `docs/methodology/`, including the sentence in `08-collateral.md` that `C_max` is aggregate capacity | the Week 2 endpoint | Al (RED) |
+| 2 | Hand computed expected values in `testdata/fixtures`, before any comparison function exists | the same | Al (RED) |
+| 3 | The one open item of DEC-025: the verdict when exposure cannot be converted to USDC | the verdict logic being complete | Al |
+| 4 | How oracles are classified: the taxonomy (a deterministic bond model and a twelve hour feed fit none of SDEX, external feed, NAV) and who owns the address to class table | the per reserve class | Al, with the planned oracle review |
+| 5 | A zone row for `internal/blend` in `CLAUDE.md`, which is Claude's own brief | a clean P2-9 audit once the files are committed (they now are) | Al |
+| 6 | `make up && make migrate`, then `keel blend` once | the first real ingestion on Al's database | Al |
+| 7 | Statement 01 signature | statement 01 being in force | Al |
+| 8 | Whether pre-sprint work moves the sprint start date: the SOW proposes 1 December and the work began on 22 November | how the 30 day window is reported | Al |
+| 9 | Pushing the branch and opening a pull request | review and merge | Al (nothing is pushed) |
+
+Not blocking, and not Claude's: customer interviews, scheduling `keel blend` on the host,
+and the deploy.
+
+## 4. What Claude can do without a decision
+
+- Compare the readings with the Blend web app, if the app's figures can be read at a stated
+  ledger. Unverified whether that is possible without a wallet.
+- Build the oracle resolver (pool oracle, then `asset_configs`, then `oracles()`, then the
+  underlying oracle), which reads on chain without any classification table, and report
+  each reserve's underlying oracle address. The class itself waits on blocker 4.
+- Re-run `keel blend -coverage` and the cross-check on submission day.
+
+It cannot write the Week 2 endpoint until blockers 1 and 2 are cleared, by the owner's own
+instruction.
