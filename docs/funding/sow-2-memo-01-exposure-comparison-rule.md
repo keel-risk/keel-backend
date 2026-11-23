@@ -37,7 +37,7 @@ Three statements in it bind the comparison whichever way it goes:
 ## 2. The data behind the examples
 
 - **Pools:** `keel blend -dry-run -no-discover` on 23 November 2026, pool ledgers
-  65618051 to 65618054. Amounts are the pool contract's own, floored as it floors them.
+  65618051 to 65618054. Amounts are the pool contract's own, rounded as it rounds them (supply down, debt up).
 - **Keel figures:** `GET https://api.keels.app/v1/asset/{assetId}/depth`, Keel ledgers
   65618006 to 65618019. Exposure in USDC is `supplied × midPrice` from that response.
 - **Ledger gap:** 32 to 48 ledgers between the two reads, which is a few minutes

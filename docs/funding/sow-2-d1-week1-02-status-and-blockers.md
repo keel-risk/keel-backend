@@ -13,7 +13,7 @@ is therefore not edited. Where this part disagrees with that one, this part is n
 | Pool reader on Soroban RPC (pools, reserves, supplied, oracle contract) | **Done** | `internal/blend`, 12 pools read |
 | Ledger stamped raw reads, stored | **Done in code, verified on a throwaway database**; not applied to Al's database | migration 0012, `internal/store/blend.go` |
 | Pool count recorded | **Done**: 12 factory pools, none active | statement 01 (unsigned) |
-| Cross-check of at least 10 reserves | **Half done.** 28 of 28 reserves match the Stellar CLI. **The Blend web app comparison is not done** | `docs/evidences/2026-11-24-blend-reserve-crosscheck/` |
+| Cross-check of at least 10 reserves | **Done for what it covers.** 28 of 28 match the Stellar CLI (raw integers); 24 of 24 reserves the Blend web app shows match (amounts, factors, index, cap). 4 reserves of one frozen pool are not shown by the app. Not at a stated ledger, and no dollar figure was checked | `docs/evidences/2026-11-24-blend-reserve-crosscheck/`, `docs/evidences/2026-11-24-blend-webapp-crosscheck/` |
 | Classify the oracle source per reserve | **Half done, and the class is not decided.** `keel blend -oracles` names the oracle that prices each reserve: 31 of 53 resolved, 17 behind oracles that cannot be read, 2 are the base asset, 3 unconfigured. Nothing is classified | `docs/evidences/2026-11-24-blend-oracle-landscape/` sections 3 and 7 |
 | Document the comparison rule in `docs/methodology` | **Decided, not documented.** DEC-025 records the owner's decisions; the methodology text is Al's to write | DEC-025 |
 | First interviews scheduled | Not started (supporting, not a funded deliverable) | |
@@ -36,11 +36,12 @@ ignore effort, and the two items not started are the heaviest, so this overstate
 | API endpoints and OpenAPI | none | none |
 | Dashboard view | none | none |
 | Comparison rule documented | none | **half** (decided in DEC-025, not written in the methodology) |
-| Cross-check of 10 reserves | none | **half** (CLI done, web app not) |
-| **Deliverable 1** | about 44% | **about 56%** |
+| Cross-check of 10 reserves | none | **done** (CLI and web app) |
+| **Deliverable 1** | about 44% | **about 62%** |
 
-Across the three deliverables (D2 at 0, D3 at about 10) that is about **22%** against about
-18% yesterday, on the same caveat.
+Across the three deliverables (D2 at 0, D3 at about 10) that is about **24%** against about
+18% yesterday, on the same caveat. Weighted by effort (my judgement, and heavier on the
+endpoints and the dashboard) Deliverable 1 is about **43%**.
 
 ## 3. What blocks, and who unblocks it
 
@@ -61,11 +62,26 @@ and the deploy.
 
 ## 4. What Claude can do without a decision
 
-- Compare the readings with the Blend web app, if the app's figures can be read at a stated
-  ledger. Unverified whether that is possible without a wallet.
+- (Done on 24 November: the Blend web app comparison. The app needs no wallet but shows no
+  ledger, so keel's readings bracket it. See `docs/evidences/2026-11-24-blend-webapp-crosscheck/`.)
 - (Done on 24 November: the oracle resolver. It reports each reserve's underlying oracle
   and the asset that oracle is asked for. The class itself waits on blocker 4.)
 - Re-run `keel blend -coverage` and the cross-check on submission day.
 
 It cannot write the Week 2 endpoint until blockers 1 and 2 are cleared, by the owner's own
 instruction.
+
+## 5. Erratum to part 1, which is signed
+
+Part 1 says, under "How a figure is computed", that supplied and borrowed are both floored
+"because the pool contract itself uses `fixed_mul_floor`". **That is wrong for borrowed.** The
+contract rounds what it owes depositors down (`fixed_mul_floor`) and what borrowers owe **up**
+(`fixed_mul_ceil`): `blend-contracts-v2` tag `v2.0.0`, `pool/src/pool/reserve.rs` lines 174 to
+184. keel rounded borrowed down, so its borrowed amounts could be one smallest unit too low. The
+web app comparison found it on two reserves; it is fixed in `internal/blend/reader.go` with a
+hand worked test, and `docs/evidences/2026-11-24-blend-webapp-crosscheck/README.md` section 2
+has the detail.
+
+No stored or published figure was affected: the only database that held readings was a
+throwaway, and the raw integers and the Stellar CLI comparison were never wrong. Part 1 is not
+edited, because Al signed it.
