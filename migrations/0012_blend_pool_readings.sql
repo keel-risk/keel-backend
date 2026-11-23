@@ -92,9 +92,11 @@ CREATE TABLE IF NOT EXISTS blend_reserve_readings (
     asset            TEXT   NOT NULL,
     decimals         INT    NOT NULL CHECK (decimals >= 0),
 
-    -- In whole tokens: floor(b_supply * b_rate / 1e12) scaled by decimals, the
-    -- arithmetic the pool contract does with fixed_mul_floor. NUMERIC, never a
-    -- float. Non negative because a pool cannot hold a negative balance.
+    -- In whole tokens, to the token's decimals. supplied is floor(b_supply * b_rate / 1e12)
+    -- (the contract's fixed_mul_floor) and borrowed is CEIL(d_supply * d_rate / 1e12) (its
+    -- fixed_mul_ceil): what the pool owes depositors rounds down and what borrowers owe
+    -- rounds up. NUMERIC, never a float. Non negative because a pool cannot hold a
+    -- negative balance.
     supplied         NUMERIC NOT NULL CHECK (supplied >= 0),
     borrowed         NUMERIC NOT NULL CHECK (borrowed >= 0),
 
@@ -134,3 +136,5 @@ COMMENT ON COLUMN blend_pool_readings.ledger_consistent IS
     'TRUE when every RPC call of the read reported the same ledger. FALSE readings are kept.';
 COMMENT ON COLUMN blend_reserve_readings.supplied IS
     'Whole tokens: floor(b_supply * b_rate / 1e12) scaled by decimals. See migrations/0012.';
+COMMENT ON COLUMN blend_reserve_readings.borrowed IS
+    'Whole tokens: CEIL(d_supply * d_rate / 1e12) scaled by decimals, rounded up as the pool contract does. See migrations/0012.';

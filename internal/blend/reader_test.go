@@ -204,9 +204,11 @@ func poolFixture() (pool, usdc, xlm string, results map[string]xdr.ScVal) {
 		// 7 decimals. b_supply 5e13 base units at b_rate 1.1 = 5.5e13 = 5,500,000 tokens.
 		// d_supply 2e13 at d_rate 1.25 = 2.5e13 = 2,500,000 tokens.
 		pool + ".get_reserve." + usdc: reserve(usdcV, 7, "50000000000000", "1100000000000", "20000000000000", "1250000000000"),
-		// 7 decimals, deliberately tiny: 3 * 1.5 = 4.5 base units, floored to 4,
-		// which is 0.0000004 tokens; 1 * 1.0 = 1 base unit = 0.0000001 tokens.
-		pool + ".get_reserve." + xlm: reserve(xlmV, 7, "3", "1500000000000", "1", "1000000000000"),
+		// 7 decimals, deliberately tiny, and chosen so the two sides round differently.
+		// Supplied: 3 * 1.5 = 4.5 base units, rounded DOWN to 4 = 0.0000004 tokens.
+		// Borrowed: 3 * 1.5 = 4.5 base units, rounded UP to 5 = 0.0000005 tokens. The pool
+		// contract rounds what it owes the depositors down and what the borrowers owe up.
+		pool + ".get_reserve." + xlm: reserve(xlmV, 7, "3", "1500000000000", "3", "1500000000000"),
 	}
 	return
 }
@@ -236,8 +238,8 @@ func TestReadPoolValues(t *testing.T) {
 	if u.Supplied.String() != "5500000" || u.Borrowed.String() != "2500000" {
 		t.Errorf("usdc supplied/borrowed = %s/%s, want 5500000/2500000", u.Supplied, u.Borrowed)
 	}
-	if x.Supplied.String() != "0.0000004" || x.Borrowed.String() != "0.0000001" {
-		t.Errorf("xlm supplied/borrowed = %s/%s, want 0.0000004/0.0000001 (floored)", x.Supplied, x.Borrowed)
+	if x.Supplied.String() != "0.0000004" || x.Borrowed.String() != "0.0000005" {
+		t.Errorf("xlm supplied/borrowed = %s/%s, want 0.0000004/0.0000005 (supply rounds down, debt rounds up)", x.Supplied, x.Borrowed)
 	}
 	if u.BSupply != "50000000000000" || u.DRate != "1250000000000" {
 		t.Errorf("raw fields not preserved: %+v", u)
@@ -360,5 +362,32 @@ func TestDeployedPoolsAndNewPools(t *testing.T) {
 func TestStatusLabelUnknown(t *testing.T) {
 	if StatusLabel(1) != "active" || StatusLabel(99) != "unknown" {
 		t.Error(fmt.Sprintf("labels: %q %q", StatusLabel(1), StatusLabel(99)))
+	}
+}
+
+// The two conversions are the contract's: to_asset_from_b_token is fixed_mul_floor and
+// to_asset_from_d_token is fixed_mul_ceil (blend-contracts-v2 v2.0.0,
+// pool/src/pool/reserve.rs lines 174 to 184). Expected values worked by hand, in base units
+// of a 7 decimal token written as whole tokens.
+func TestSuppliedRoundsDownAndBorrowedRoundsUp(t *testing.T) {
+	cases := []struct {
+		name                       string
+		amount, rate               string
+		wantSupplied, wantBorrowed string
+	}{
+		{"exact, no rounding", "2000000", "1250000000000", "0.25", "0.25"},    // 2e6 * 1.25 = 2.5e6 = 0.25 tokens
+		{"4.5 base units", "3", "1500000000000", "0.0000004", "0.0000005"},    // floor 4, ceil 5
+		{"just above a unit", "1", "1000000000001", "0.0000001", "0.0000002"}, // 1.000000000001 -> floor 1, ceil 2
+		{"zero", "0", "1000000000000", "0", "0"},
+	}
+	for _, c := range cases {
+		got := suppliedTokens(big10(c.amount), big10(c.rate), 7)
+		if got.String() != c.wantSupplied {
+			t.Errorf("%s: supplied %s, want %s", c.name, got, c.wantSupplied)
+		}
+		got = borrowedTokens(big10(c.amount), big10(c.rate), 7)
+		if got.String() != c.wantBorrowed {
+			t.Errorf("%s: borrowed %s, want %s", c.name, got, c.wantBorrowed)
+		}
 	}
 }

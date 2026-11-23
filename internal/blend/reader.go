@@ -43,9 +43,10 @@ type ReserveReading struct {
 	Index    *uint32 `json:"index,omitempty"`
 	Decimals uint32  `json:"decimals"`
 
-	// Supplied and Borrowed are in whole tokens: b_supply * b_rate and
-	// d_supply * d_rate, floored to the token's own decimals the way the pool
-	// contract floors them (fixed_mul_floor).
+	// Supplied and Borrowed are in whole tokens, to the token's own decimals:
+	// b_supply * b_rate rounded DOWN and d_supply * d_rate rounded UP, which is how the
+	// pool contract converts them (fixed_mul_floor and fixed_mul_ceil). What it owes the
+	// depositors rounds down and what the borrowers owe rounds up.
 	Supplied decimal.Decimal `json:"supplied"`
 	Borrowed decimal.Decimal `json:"borrowed"`
 
@@ -228,7 +229,7 @@ func decodeReserve(asset string, call Invocation) (ReserveReading, error) {
 
 	res := ReserveReading{
 		Asset: asset, Decimals: decimals,
-		Supplied: tokens(bSupply, bRate, decimals), Borrowed: tokens(dSupply, dRate, decimals),
+		Supplied: suppliedTokens(bSupply, bRate, decimals), Borrowed: borrowedTokens(dSupply, dRate, decimals),
 		BSupply: bSupply.String(), BRate: bRate.String(), DSupply: dSupply.String(), DRate: dRate.String(),
 		LedgerSeq: call.LedgerSeq,
 	}
@@ -251,11 +252,25 @@ func decodeReserve(asset string, call Invocation) (ReserveReading, error) {
 	return res, nil
 }
 
-// tokens is floor(supply * rate / 1e12) in the token's smallest unit, expressed
-// in whole tokens. Floor, not round: it is what fixed_mul_floor does in the pool
-// contract, so the figure matches what the contract would pay out.
-func tokens(supply, rate *big.Int, decimals uint32) decimal.Decimal {
-	n := new(big.Int).Mul(supply, rate)
+// suppliedTokens is floor(b_supply * b_rate / 1e12) in the token's smallest unit, written
+// as whole tokens. Down, because that is to_asset_from_b_token in the pool contract
+// (fixed_mul_floor), and a figure that rounded up would claim a unit nobody can withdraw.
+func suppliedTokens(bSupply, bRate *big.Int, decimals uint32) decimal.Decimal {
+	n := new(big.Int).Mul(bSupply, bRate)
 	n.Quo(n, rateScalar) // Quo truncates toward zero, which is floor for the non negative values a reserve holds.
 	return decimal.NewFromBigInt(n, -int32(decimals))
+}
+
+// borrowedTokens is ceil(d_supply * d_rate / 1e12), written as whole tokens. UP, because
+// that is to_asset_from_d_token (fixed_mul_ceil): a debt is rounded in the pool's favour.
+// This function rounded down too until the Blend web app disagreed by one smallest unit
+// on two borrowed amounts on 24 November 2026, which the Stellar CLI comparison could not
+// show because it compares the raw integers and not the converted amounts.
+func borrowedTokens(dSupply, dRate *big.Int, decimals uint32) decimal.Decimal {
+	n := new(big.Int).Mul(dSupply, dRate)
+	q, rem := new(big.Int).QuoRem(n, rateScalar, new(big.Int))
+	if rem.Sign() > 0 {
+		q.Add(q, big.NewInt(1))
+	}
+	return decimal.NewFromBigInt(q, -int32(decimals))
 }
