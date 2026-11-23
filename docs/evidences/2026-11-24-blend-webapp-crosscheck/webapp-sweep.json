@@ -1,0 +1,202 @@
+{
+ "startedAt": "2026-11-23T19:18:11.414Z",
+ "assets": [
+  {
+   "pool": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+   "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+   "readAt": "2026-11-23T19:18:13.783Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nOrbit Pool\n\nV2\n\nAsset CETES\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.0626603\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n610.84\n\nCollateral Factor\n\n85.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.01%\n\nTotal Borrowed\n\n0\n\nLiability Factor\n\n\u221e%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\n100%\nUtilization rate\n0\n0.002\n0.004\n0.006\n0.008\n0.01\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n0.00%\n\nMax Utilization\n\n100.00%\nReserve Configuration\n\nReactivity\n\nNone\n\nReserve Index\n\n2\n\nEmission Indexes\n\nSupply\n\n5\n\nBorrow\n\n4\n\nSupply Cap\n\n10.00M"
+  },
+  {
+   "pool": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "readAt": "2026-11-23T19:18:15.612Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nOrbit Pool\n\nV2\n\nAsset XLM\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.1313092\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n231.31\n\nCollateral Factor\n\n75.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.01%\n\nTotal Borrowed\n\n0\n\nLiability Factor\n\n\u221e%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\n100%\nUtilization rate\n0\n0.002\n0.004\n0.006\n0.008\n0.01\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n0.00%\n\nMax Utilization\n\n100.00%\nReserve Configuration\n\nReactivity\n\nNone\n\nReserve Index\n\n0\n\nEmission Indexes\n\nSupply\n\n1\n\nBorrow\n\n0\n\nSupply Cap\n\n1.00B"
+  },
+  {
+   "pool": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+   "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+   "readAt": "2026-11-23T19:18:17.402Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nOrbit Pool\n\nV2\n\nAsset USTRY\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.08\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n35.24\n\nCollateral Factor\n\n90.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.01%\n\nTotal Borrowed\n\n0\n\nLiability Factor\n\n\u221e%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\n100%\nUtilization rate\n0\n0.002\n0.004\n0.006\n0.008\n0.01\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n0.00%\n\nMax Utilization\n\n100.00%\nReserve Configuration\n\nReactivity\n\nNone\n\nReserve Index\n\n1\n\nEmission Indexes\n\nSupply\n\n3\n\nBorrow\n\n2\n\nSupply Cap\n\n250.00k"
+  },
+  {
+   "pool": "CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC",
+   "asset": "CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ",
+   "readAt": "2026-11-23T19:18:19.439Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nOrbit Pool\n\nV2\n\nAsset oUSD\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.00\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n190.00k\n\nCollateral Factor\n\n0.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.50%\n\nTotal Borrowed\n\n188.75\n\nLiability Factor\n\n100.00%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n5\n10\n15\n20\n25\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.10%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n95.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n3\n\nEmission Indexes\n\nSupply\n\n7\n\nBorrow\n\n6\n\nSupply Cap\n\n1.00B"
+  },
+  {
+   "pool": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "readAt": "2026-11-23T19:18:21.232Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nFixed Pool\n\nV2\n\nAsset XLM\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.1312813\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n698.78M\n\nCollateral Factor\n\n75.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.10%\n\nTotal Borrowed\n\n723.94k\n\nLiability Factor\n\n133.33%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\nUtilization rate\n0\n5\n10\n15\n20\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.10%\n\nTarget Utilization\n\n40.00%\n\nMax Utilization\n\n70.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n0\n\nEmission Indexes\n\nSupply\n\n1\n\nBorrow\n\n0\n\nSupply Cap\n\n10.00B"
+  },
+  {
+   "pool": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "readAt": "2026-11-23T19:18:23.024Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nFixed Pool\n\nV2\n\nAsset USDC\nExplorer\n\nBridge USDC Via Allbridge\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.00\n\nSupply Info\n\nAPY\n\n6.14%\n\nTotal Supplied\n\n39.70M\n\nCollateral Factor\n\n95.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n9.75%\n\nTotal Borrowed\n\n31.80M\n\nLiability Factor\n\n105.26%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n5\n10\n15\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n80.10%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n1\n\nEmission Indexes\n\nSupply\n\n3\n\nBorrow\n\n2\n\nSupply Cap\n\n1.00B"
+  },
+  {
+   "pool": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+   "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+   "readAt": "2026-11-23T19:18:25.046Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nFixed Pool\n\nV2\n\nAsset EURC\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.09\n\nSupply Info\n\nAPY\n\n0.26%\n\nTotal Supplied\n\n73.86k\n\nCollateral Factor\n\n95.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.58%\n\nTotal Borrowed\n\n40.83k\n\nLiability Factor\n\n105.26%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\n10\n12\n14.000000000000002\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n55.29%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n2\n\nEmission Indexes\n\nSupply\n\n5\n\nBorrow\n\n4\n\nSupply Cap\n\n1.00B"
+  },
+  {
+   "pool": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "readAt": "2026-11-23T19:18:35.792Z",
+   "loaded": false,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend."
+  },
+  {
+   "pool": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+   "asset": "CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC",
+   "readAt": "2026-11-23T19:18:46.548Z",
+   "loaded": false,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend."
+  },
+  {
+   "pool": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+   "asset": "CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U",
+   "readAt": "2026-11-23T19:18:57.303Z",
+   "loaded": false,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend."
+  },
+  {
+   "pool": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+   "asset": "CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP",
+   "readAt": "2026-11-23T19:19:08.088Z",
+   "loaded": false,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend."
+  },
+  {
+   "pool": "CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG",
+   "asset": "CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J",
+   "readAt": "2026-11-23T19:19:10.388Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nSolv Pool\n\nV2\n\nAsset xSolvBTC\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$61.79k\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n0.0001000\n\nCollateral Factor\n\n78.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.01%\n\nTotal Borrowed\n\n0\n\nLiability Factor\n\n\u221e%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\n10\n12\n14.000000000000002\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n95.00%\nReserve Configuration\n\nReactivity\n\nNone\n\nReserve Index\n\n1\n\nEmission Indexes\n\nSupply\n\n3\n\nBorrow\n\n2\n\nSupply Cap\n\n150.00"
+  },
+  {
+   "pool": "CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG",
+   "asset": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+   "readAt": "2026-11-23T19:19:12.185Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nSolv Pool\n\nV2\n\nAsset SolvBTC\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$61.79k\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n0.0019667\n\nCollateral Factor\n\n78.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.01%\n\nTotal Borrowed\n\n0\n\nLiability Factor\n\n\u221e%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\n10\n12\n14.000000000000002\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n95.00%\nReserve Configuration\n\nReactivity\n\nNone\n\nReserve Index\n\n0\n\nEmission Indexes\n\nSupply\n\n1\n\nBorrow\n\n0\n\nSupply Cap\n\n150.00"
+  },
+  {
+   "pool": "CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "readAt": "2026-11-23T19:19:13.995Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nSolv Pool\n\nV2\n\nAsset USDC\nExplorer\n\nBridge USDC Via Allbridge\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.9998690\n\nSupply Info\n\nAPY\n\n13.13%\n\nTotal Supplied\n\n12.32\n\nCollateral Factor\n\n90.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n14.81%\n\nTotal Borrowed\n\n12.25\n\nLiability Factor\n\n105.26%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\n100%\nUtilization rate\n0\n2\n4\n6\n8\n10\n12\n14.000000000000002\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n99.40%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n100.00%\nReserve Configuration\n\nReactivity\n\nNone\n\nReserve Index\n\n2\n\nEmission Indexes\n\nSupply\n\n5\n\nBorrow\n\n4\n\nSupply Cap\n\n100.00M"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+   "readAt": "2026-11-23T19:19:16.266Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nAsset CETES\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.0626602\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n30.96k\n\nCollateral Factor\n\n0.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.11%\n\nTotal Borrowed\n\n496.65\n\nLiability Factor\n\n125.00%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\n10\n12\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n1.60%\n\nTarget Utilization\n\n50.00%\n\nMax Utilization\n\n80.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n6\n\nEmission Indexes\n\nSupply\n\n13\n\nBorrow\n\n12\n\nSupply Cap\n\n20.00M"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "readAt": "2026-11-23T19:19:18.291Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nAsset XLM\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.1313091\n\nSupply Info\n\nAPY\n\n0.01%\n\nTotal Supplied\n\n657.40k\n\nCollateral Factor\n\n75.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.16%\n\nTotal Borrowed\n\n50.28k\n\nLiability Factor\n\n133.33%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\nUtilization rate\n0\n5\n10\n15\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n7.65%\n\nTarget Utilization\n\n50.00%\n\nMax Utilization\n\n70.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n0\n\nEmission Indexes\n\nSupply\n\n1\n\nBorrow\n\n0\n\nSupply Cap\n\n1.00B"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+   "readAt": "2026-11-23T19:19:20.551Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nAsset AQUA\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.0002135\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n1.70M\n\nCollateral Factor\n\n0.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.11%\n\nTotal Borrowed\n\n11.60k\n\nLiability Factor\n\n200.00%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\nUtilization rate\n0\n5\n10\n15\n20\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.68%\n\nTarget Utilization\n\n40.00%\n\nMax Utilization\n\n70.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n3\n\nEmission Indexes\n\nSupply\n\n7\n\nBorrow\n\n6\n\nSupply Cap\n\n1.00B"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+   "readAt": "2026-11-23T19:19:22.588Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nAsset USDGLO\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.00\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n669.97\n\nCollateral Factor\n\n0.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.30%\n\nTotal Borrowed\n\n0.0094427\n\nLiability Factor\n\n111.11%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n5\n10\n15\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n75.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n4\n\nEmission Indexes\n\nSupply\n\n9\n\nBorrow\n\n8\n\nSupply Cap\n\n100.00k"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+   "readAt": "2026-11-23T19:19:24.612Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nAsset USTRY\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.08\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n36.68\n\nCollateral Factor\n\n0.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.10%\n\nTotal Borrowed\n\n0.2770708\n\nLiability Factor\n\n111.11%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.76%\n\nTarget Utilization\n\n50.00%\n\nMax Utilization\n\n80.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n5\n\nEmission Indexes\n\nSupply\n\n11\n\nBorrow\n\n10\n\nSupply Cap\n\n250.00k"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+   "readAt": "2026-11-23T19:19:26.879Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nC\nAsset CCCR...HGU2\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.00\n\nSupply Info\n\nAPY\n\n13.25%\n\nTotal Supplied\n\n1290.41\n\nCollateral Factor\n\n90.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n17.02%\n\nTotal Borrowed\n\n1023.54\n\nLiability Factor\n\n111.11%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n5\n10\n15\n20\n25\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n79.32%\n\nTarget Utilization\n\n75.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n7\n\nEmission Indexes\n\nSupply\n\n15\n\nBorrow\n\n14\n\nSupply Cap\n\n5.00M"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "readAt": "2026-11-23T19:19:28.903Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nAsset USDC\nExplorer\n\nBridge USDC Via Allbridge\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.00\n\nSupply Info\n\nAPY\n\n6.79%\n\nTotal Supplied\n\n42.10k\n\nCollateral Factor\n\n95.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n8.49%\n\nTotal Borrowed\n\n34.00k\n\nLiability Factor\n\n105.26%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n5\n10\n15\n20\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n80.76%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n95.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n1\n\nEmission Indexes\n\nSupply\n\n3\n\nBorrow\n\n2\n\nSupply Cap\n\n200.00M"
+  },
+  {
+   "pool": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+   "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+   "readAt": "2026-11-23T19:19:31.153Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nYieldBlox Pool\n\nV2\n\nAsset EURC\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.09\n\nSupply Info\n\nAPY\n\n1.70%\n\nTotal Supplied\n\n777.75\n\nCollateral Factor\n\n0.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n2.04%\n\nTotal Borrowed\n\n651.30\n\nLiability Factor\n\n111.11%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n5\n10\n15\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n83.74%\n\nTarget Utilization\n\n75.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n2\n\nEmission Indexes\n\nSupply\n\n5\n\nBorrow\n\n4\n\nSupply Cap\n\n10.00M"
+  },
+  {
+   "pool": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+   "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+   "readAt": "2026-11-23T19:19:32.948Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nEtherfuse Pool\n\nV2\n\nAsset CETES\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.0622442\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n108.80k\n\nCollateral Factor\n\n80.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.10%\n\nTotal Borrowed\n\n23.52\n\nLiability Factor\n\n125.00%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\n10\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.02%\n\nTarget Utilization\n\n50.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n2\n\nEmission Indexes\n\nSupply\n\n5\n\nBorrow\n\n4\n\nSupply Cap\n\n160.00M"
+  },
+  {
+   "pool": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "readAt": "2026-11-23T19:19:34.962Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nEtherfuse Pool\n\nV2\n\nAsset XLM\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.1312814\n\nSupply Info\n\nAPY\n\n0.14%\n\nTotal Supplied\n\n8135.33\n\nCollateral Factor\n\n75.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.43%\n\nTotal Borrowed\n\n3334.29\n\nLiability Factor\n\n133.33%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\nUtilization rate\n0\n5\n10\n15\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n40.99%\n\nTarget Utilization\n\n50.00%\n\nMax Utilization\n\n70.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n0\n\nEmission Indexes\n\nSupply\n\n1\n\nBorrow\n\n0\n\nSupply Cap\n\n190.00M"
+  },
+  {
+   "pool": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+   "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+   "readAt": "2026-11-23T19:19:36.990Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nEtherfuse Pool\n\nV2\n\nAsset USTRY\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.08\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n619.18\n\nCollateral Factor\n\n90.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.10%\n\nTotal Borrowed\n\n3.10\n\nLiability Factor\n\n111.11%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\n10\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.50%\n\nTarget Utilization\n\n50.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n3\n\nEmission Indexes\n\nSupply\n\n7\n\nBorrow\n\n6\n\nSupply Cap\n\n9.50M"
+  },
+  {
+   "pool": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "readAt": "2026-11-23T19:19:39.014Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nEtherfuse Pool\n\nV2\n\nAsset USDC\nExplorer\n\nBridge USDC Via Allbridge\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.00\n\nSupply Info\n\nAPY\n\n0.05%\n\nTotal Supplied\n\n5474.88\n\nCollateral Factor\n\n95.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.38%\n\nTotal Borrowed\n\n823.11\n\nLiability Factor\n\n105.26%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n5\n10\n15\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n15.03%\n\nTarget Utilization\n\n80.00%\n\nMax Utilization\n\n95.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n1\n\nEmission Indexes\n\nSupply\n\n3\n\nBorrow\n\n2\n\nSupply Cap\n\n10.00M"
+  },
+  {
+   "pool": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+   "asset": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+   "readAt": "2026-11-23T19:19:40.814Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nEtherfuse Pool\n\nV2\n\nAsset TESOURO\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$0.2155657\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n3157.33\n\nCollateral Factor\n\n80.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n1.13%\n\nTotal Borrowed\n\n0\n\nLiability Factor\n\n125.00%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n2\n4\n6\n8\n10\n12\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n50.00%\n\nMax Utilization\n\n90.00%\nReserve Configuration\n\nReactivity\n\nLow\n\nReserve Index\n\n4\n\nEmission Indexes\n\nSupply\n\n9\n\nBorrow\n\n8\n\nSupply Cap\n\n23.90M"
+  },
+  {
+   "pool": "CDZVHCO7LDUJZSME3PJPJXAKT7F6W5IXSOXTJ2QEK3Y2X2CDUREBUMUY",
+   "asset": "CCXU7Z4FUOG4PV7GMXI5IF4YIN52I3XKDIJCKFYWBELBPJTUG7OSU2Y7",
+   "readAt": "2026-11-23T19:19:43.070Z",
+   "loaded": true,
+   "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nSpectra PTs Pool\n\nV2\n\nC\nAsset CCXU...U2Y7\nExplorer\n\nStatus\n\nEnabled\n\nOracle Price\n\n$1.00\n\nSupply Info\n\nAPY\n\n0.00%\n\nTotal Supplied\n\n10.00\n\nCollateral Factor\n\n90.00%\n\nSupply\n\nBorrow Info\n\nAPY\n\n0.50%\n\nTotal Borrowed\n\n0\n\nLiability Factor\n\n\u221e%\n\nBorrow\nInterest Rate Model\n0%\n20%\n40%\n60%\n80%\nUtilization rate\n0\n20\n40\n60\nBorrow APR (%)\nCurrent APR\nBase APR\nCurrent Utilization\n\nShow all\n\nUtilization\n\n0.00%\n\nTarget Utilization\n\n90.00%\n\nMax Utilization\n\n98.00%\nReserve Configuration\n\nReactivity\n\nHigh\n\nReserve Index\n\n0\n\nEmission Indexes\n\nSupply\n\n1\n\nBorrow\n\n0\n\nSupply Cap\n\n922.34B"
+  }
+ ],
+ "finishedAt": "2026-11-23T19:19:43.471Z"
+}

@@ -1,0 +1,24 @@
+{
+  "readAt": "2026-11-23T19:21:51.037Z",
+  "pages": [
+    {
+      "label": "Forex Pool, status frozen",
+      "pool": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+      "readAt": "2026-11-23T19:22:22.621Z",
+      "marketSizeFilledWithin30s": false,
+      "consoleErrors": [
+        "Price fetcher call failed:  Error: Price fetcher simulation not successful\n    at em (https://mainnet.blend.capital/_next/static/chunks/pages/_app-1433dd28c5e97497.js:425:14637)\n    at async queryFn (https://mainnet.blend.capital/_next/static/chunks/pages/_app-1433dd28c5e97497.js:425:17193)",
+        "Price fetcher call failed:  Error: Price fetcher simulation not successful\n    at em (https://mainnet.blend.capital/_next/static/chunks/pages/_app-1433dd28c5e97497.js:425:14637)\n    at async queryFn (https://mainnet.blend.capital/_next/static/chunks/pages/_app-1433dd28c5e97497.js:425:17193)"
+      ],
+      "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nThis pool is frozen. Supplying and borrowing are suspended. You CAN withdraw and repay.\n\nThis pool's oracle is currently experiencing issues. Please check back later.\n\nForex Pool\n\nV2\n\nExplore Pools\n\nPool Status\n\nFrozen\n\nTotal Backstop Size\n\n$0.0000000\n\nYour Backstop Balance\n\n$0\nYour positions\n\nPositions used\n\n0/6\n\nNet APY\n\n--\n\nBorrow Capacity\n\n$--\n0\n\nClaim Pool Emissions\n\n0 BLND\nSupply\nBorrow\n\nAssets to supply\n\nMarket size:\n\n$0\n\nAsset\n\nWallet Balance\n\nAPY\n\nCollateral Factor\n\nXLM\n\nstellar.org\n\n--\n\n0.00%\n\n0.00%\n\nUSDx\n\nassets.fxdao.io\n\n--\n\n3,466.94%\n\n0.00%\n\nEURx\n\nassets.fxdao.io\n\n--\n\n0.00%\n\n0.00%\n\nGBPx\n\nassets.fxdao.io\n\n--\n\n0.00%\n\n0.00%"
+    },
+    {
+      "label": "Fixed Pool, status on-ice (control)",
+      "pool": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+      "readAt": "2026-11-23T19:22:25.536Z",
+      "marketSizeFilledWithin30s": true,
+      "consoleErrors": [],
+      "text": "Markets\nDashboard\nBackstop\nConnect Wallet\n\nNo account connected. Please connect your wallet to use Blend.\n\nThis pool is on-ice. Borrowing is suspended. You CAN supply, withdraw, and repay.\n\nFixed Pool\n\nV2\n\nExplore Pools\n\nBridge USDC Via Allbridge\n\nPool Status\n\nOn-Ice\n\nTotal Backstop Size\n\n$0.0000000\n\nYour Backstop Balance\n\n$0\nYour positions\n\nPositions used\n\n0/6\n\nNet APY\n\n0.00%\n\nBorrow Capacity\n\n$0\n0\n\nClaim Pool Emissions\n\n0 BLND\nSupply\nBorrow\n\nAssets to supply\n\nMarket size:\n\n$131.58M\n\nAsset\n\nWallet Balance\n\nAPY\n\nCollateral Factor\n\nXLM\n\nstellar.org\n\n--\n\n0.00%\n\n75.00%\n\nUSDC\n\ncircle.com\n\n--\n\n6.14%\n\n95.00%\n\nEURC\n\ncircle.com\n\n--\n\n0.26%\n\n95.00%"
+    }
+  ]
+}

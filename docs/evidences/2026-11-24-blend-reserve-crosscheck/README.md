@@ -11,8 +11,9 @@ the Blend web app at the same ledger."
 
 **28 of 28 reserves that hold supply match**, across 7 pools, with 0 differences and 0
 inconclusive. That covers the "at least 10 reserves" against the contract getter. **The
-second half of the target, the Blend web app, is NOT done here.** Nothing below should be
-read as having satisfied it.
+second half of the target, the Blend web app, is NOT done here;** it was done later the same day
+and is in `docs/evidences/2026-11-24-blend-webapp-crosscheck/`. Nothing below should be read as
+having satisfied it.
 
 | Pool | Status | Reserves compared | keel ledgers |
 |---|---|---:|---|
