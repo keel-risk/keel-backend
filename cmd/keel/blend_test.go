@@ -2,6 +2,7 @@ package main
 
 import (
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -67,5 +68,31 @@ func TestToStoreReadingCopiesWithoutChangingAFigure(t *testing.T) {
 	}
 	if b.CFactor != nil || b.LFactor != nil || b.ReserveIndex != nil || b.Enabled != nil || b.SupplyCap != nil || b.LedgerSeq != 65617371 {
 		t.Errorf("an absent optional must stay nil, and a reserve keeps its own ledger: %+v", b)
+	}
+}
+
+func TestFormatOracleResolution(t *testing.T) {
+	idx, dev := uint32(1), uint32(10)
+	resolved := blend.OracleResolution{
+		Reserve: "CRES", Oracle: "CAGG", Status: blend.OracleResolved, Underlying: "CLEAF",
+		OracleIndex: &idx, MaxDev: &dev, LeafAsset: "Other:XLM", LeafBase: "Other:USD", LedgerSeq: 65634640,
+	}
+	want := "resolve CRES resolved underlying=CLEAF asked_as=Other:XLM index=1 max_dev=10 leaf_base=Other:USD ledger=65634640"
+	if got := formatOracleResolution(resolved); got != want {
+		t.Errorf("resolved:\n got %q\nwant %q", got, want)
+	}
+	resolved.LeafBase = ""
+	if got := formatOracleResolution(resolved); !strings.Contains(got, "leaf_base=unreadable") {
+		t.Errorf("an unreadable base must be said, not left blank: %q", got)
+	}
+	not := blend.OracleResolution{Reserve: "CRES", Status: blend.OracleNotAggregator, Detail: "no oracles()"}
+	if got := formatOracleResolution(not); got != "resolve CRES not-aggregator (no oracles())" {
+		t.Errorf("not resolved: %q", got)
+	}
+	// Nothing in the report names a class: classification is a methodology decision.
+	for _, word := range []string{"SDEX", "NAV", "external"} {
+		if strings.Contains(formatOracleResolution(resolved), word) {
+			t.Errorf("the report must not classify, but contains %q", word)
+		}
 	}
 }

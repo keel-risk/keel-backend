@@ -54,6 +54,7 @@ func runBlend(args []string) error {
 	timeout := fs.Duration("timeout", 10*time.Minute, "bound for the whole pass")
 	coverage := fs.Bool("coverage", false, "report which census reserves are assets Keel monitors, then exit; no RPC and no database")
 	apiBase := fs.String("api", "https://api.keels.app/v1", "with -coverage, the Keel API the monitored assets are read from")
+	oracles := fs.Bool("oracles", false, "also follow each reserve to the oracle that prices it; report only, implies -dry-run")
 
 	fs.Usage = func() {
 		fmt.Fprint(os.Stderr, `keel blend - read the Blend v2 lending pools from Soroban RPC
@@ -62,6 +63,7 @@ func runBlend(args []string) error {
   keel blend -dry-run        read and print only, no database
   keel blend -no-discover    skip the search for newly deployed pools
   keel blend -coverage       which reserves are assets Keel monitors (report only)
+  keel blend -oracles        which oracle prices each reserve, no classification (report only)
 
 Needs no API key. Every call is a simulation; nothing is ever signed or sent.
 Run it at least once a week: new pools are found from factory events, and the RPC
@@ -72,6 +74,11 @@ keeps events for about seven days.
 	}
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	if *oracles {
+		// Resolving oracles stores nothing: the class is not decided, so there is
+		// nothing yet that belongs in a table.
+		*dryRun = true
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
@@ -130,6 +137,7 @@ keeps events for about seven days.
 	}
 
 	reader := &blend.Reader{RPC: client, MethodologyVersion: domain.MethodologyVersion}
+	resolver := blend.NewOracleResolver(client, domain.MethodologyVersion)
 	ok, failed, inconsistent := 0, 0, 0
 	for _, pool := range pools {
 		reading, err := reader.ReadPool(ctx, pool)
@@ -150,6 +158,18 @@ keeps events for about seven days.
 			for _, v := range reading.Reserves {
 				fmt.Printf("         reserve %s supplied=%s borrowed=%s ledger=%d b_supply=%s b_rate=%s d_supply=%s d_rate=%s\n",
 					v.Asset, v.Supplied, v.Borrowed, v.LedgerSeq, v.BSupply, v.BRate, v.DSupply, v.DRate)
+			}
+			if *oracles {
+				fmt.Printf("         oracle %s\n", reading.Oracle)
+				resolved, err := resolver.ResolvePool(ctx, reading)
+				if err != nil {
+					failed++
+					fmt.Printf("FAIL  %s: oracles: %v\n", pool, err)
+					continue
+				}
+				for _, o := range resolved {
+					fmt.Println("         " + formatOracleResolution(o))
+				}
 			}
 			ok++
 			continue
@@ -253,4 +273,29 @@ func intPtr(v *uint32) *int {
 	}
 	n := int(*v)
 	return &n
+}
+
+// formatOracleResolution is one line for a report. It states what the chain returned
+// and classifies nothing: no field of it says SDEX, external feed or NAV.
+func formatOracleResolution(o blend.OracleResolution) string {
+	if o.Status != blend.OracleResolved {
+		return fmt.Sprintf("resolve %s %s (%s)", o.Reserve, o.Status, o.Detail)
+	}
+	idx, dev := "?", "?"
+	if o.OracleIndex != nil {
+		idx = fmt.Sprint(*o.OracleIndex)
+	}
+	if o.MaxDev != nil {
+		dev = fmt.Sprint(*o.MaxDev)
+	}
+	base := o.LeafBase
+	if base == "" {
+		base = "unreadable"
+	}
+	asked := o.LeafAsset
+	if asked == "" {
+		asked = "unreadable"
+	}
+	return fmt.Sprintf("resolve %s %s underlying=%s asked_as=%s index=%s max_dev=%s leaf_base=%s ledger=%d",
+		o.Reserve, o.Status, o.Underlying, asked, idx, dev, base, o.LedgerSeq)
 }
