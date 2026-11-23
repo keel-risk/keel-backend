@@ -30,7 +30,7 @@ section 10 is the decision and `docs/methodology/README.md` states both in its h
 
 ## 1.1 What you need
 
-Docker with the compose plugin, Go 1.23 or newer, `curl`, and `jq` for reading the
+Docker with the compose plugin, Go 1.25 or newer, `curl`, and `jq` for reading the
 responses. Nothing else. No Stellar key, no API token: Keel is permanently read
 only, it never signs and never submits a transaction.
 
