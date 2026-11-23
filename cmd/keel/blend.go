@@ -148,7 +148,8 @@ keeps events for about seven days.
 			// A dry run is how a person looks at the figures, so it shows them. Each
 			// reserve is on its own line, in the order the contract listed them.
 			for _, v := range reading.Reserves {
-				fmt.Printf("         reserve %s supplied=%s borrowed=%s ledger=%d\n", v.Asset, v.Supplied, v.Borrowed, v.LedgerSeq)
+				fmt.Printf("         reserve %s supplied=%s borrowed=%s ledger=%d b_supply=%s b_rate=%s d_supply=%s d_rate=%s\n",
+					v.Asset, v.Supplied, v.Borrowed, v.LedgerSeq, v.BSupply, v.BRate, v.DSupply, v.DRate)
 			}
 			ok++
 			continue
