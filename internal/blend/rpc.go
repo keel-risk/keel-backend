@@ -132,6 +132,21 @@ type Invocation struct {
 	LedgerSeq uint32
 }
 
+// SimulationError is a contract call the RPC simulated and the contract refused. It
+// carries the whole message, which Error() shortens: the part a caller needs to tell
+// "the contract has no such function" from "the contract failed" can sit after the
+// first two hundred characters, so a caller that must decide reads Message and not
+// the string.
+type SimulationError struct {
+	Contract string
+	Fn       string
+	Message  string
+}
+
+func (e *SimulationError) Error() string {
+	return fmt.Sprintf("blend: %s.%s: simulation failed: %.200s", e.Contract, e.Fn, e.Message)
+}
+
 type simulateResult struct {
 	LatestLedger json.Number `json:"latestLedger"`
 	Error        string      `json:"error"`
@@ -157,7 +172,7 @@ func (c *Client) Invoke(ctx context.Context, contract, fn string, args ...xdr.Sc
 		return Invocation{}, err
 	}
 	if sim.Error != "" {
-		return Invocation{}, fmt.Errorf("blend: %s.%s: simulation failed: %.200s", contract, fn, sim.Error)
+		return Invocation{}, &SimulationError{Contract: contract, Fn: fn, Message: sim.Error}
 	}
 	if len(sim.Results) != 1 {
 		return Invocation{}, fmt.Errorf("blend: %s.%s: expected one result, got %d", contract, fn, len(sim.Results))

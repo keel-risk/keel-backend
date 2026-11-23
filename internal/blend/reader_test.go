@@ -89,6 +89,7 @@ func big10(s string) *big.Int {
 type fakeRPC struct {
 	mu      sync.Mutex
 	results map[string]xdr.ScVal // "<contract>.<fn>" or "<contract>.<fn>.<asset>"
+	errs    map[string]string    // a simulation error to return for a key, checked before results
 	ledgers []uint32             // ledger reported by successive simulate calls; the last repeats
 	calls   int
 	methods []string
@@ -139,7 +140,12 @@ func (f *fakeRPC) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		ledger := f.ledgers[idx]
 		simErr := f.simErr
 		val, ok := f.results[key]
+		keyErr, hasKeyErr := f.errs[key]
 		f.mu.Unlock()
+		if hasKeyErr {
+			reply(map[string]interface{}{"latestLedger": ledger, "error": keyErr})
+			return
+		}
 		if simErr != "" {
 			reply(map[string]interface{}{"latestLedger": ledger, "error": simErr})
 			return

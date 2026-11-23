@@ -52,3 +52,47 @@ func TestLiveReadPoolAgainstPublicRPC(t *testing.T) {
 		}
 	}
 }
+
+// A live probe of the oracle resolver, under the same KEEL_BLEND_LIVE gate.
+//
+// WHY THESE TWO CASES. The fake answers with the error text the resolver was written to
+// expect, so it could pass for ever while the real RPC said something else. The first
+// case reads an oracle whose interface has no `oracles()` and requires a RESULT, which
+// is what pins the real message (`HostError: Error(WasmVm, MissingValue)`, seen on
+// 24 November 2026). The second follows the YieldBlox pool's oracle to the oracle that
+// prices USTRY.
+//
+// BOTH ARE FACTS ABOUT ADMIN CONFIGURED CONTRACTS and hold until an admin changes them.
+// A failure here means the chain changed or the RPC's wording did; it is not
+// necessarily a defect, and the two addresses are in
+// docs/evidences/2026-11-24-blend-oracle-landscape/README.md.
+func TestLiveResolveOraclesAgainstPublicRPC(t *testing.T) {
+	if os.Getenv("KEEL_BLEND_LIVE") == "" {
+		t.Skip("set KEEL_BLEND_LIVE=1 to read oracles from public Soroban RPC")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	r := NewOracleResolver(NewClient(os.Getenv("KEEL_SOROBAN_RPC")), "live-test")
+
+	const (
+		setterOnlyOracle = "CAD2MCFUXSNE4NU3G3YQUIWRZYPAUIPN45NHQCEBGJXRGFXU62JQOTUU"
+		yieldBloxOracle  = "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR"
+		ustry            = "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+	)
+	got, err := r.Resolve(ctx, setterOnlyOracle, ustry)
+	if err != nil {
+		t.Fatalf("an oracle with no oracles() must be a result, not an error: %v", err)
+	}
+	if got.Status != OracleNotAggregator {
+		t.Errorf("setter only oracle: status %q, want %q", got.Status, OracleNotAggregator)
+	}
+
+	got, err = r.Resolve(ctx, yieldBloxOracle, ustry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("YieldBlox oracle, USTRY: status=%s underlying=%s base=%s ledger=%d", got.Status, got.Underlying, got.LeafBase, got.LedgerSeq)
+	if got.Status != OracleResolved || got.Underlying == "" || got.LeafBase == "" || got.LedgerSeq == 0 {
+		t.Errorf("incomplete resolution: %+v", got)
+	}
+}
