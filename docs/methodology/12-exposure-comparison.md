@@ -1,8 +1,8 @@
 # Keel: Comparing a Blend Reserve's Exposure with `C_max`
 
 **Methodology version:** 1.3.0-draft
-**Status:** DRAFT. Transcribes DEC-025 (ACCEPTED, 2026-11-23). Written by Claude under
-DEC-026 section 2.3. Two kinds of mark, and every unmarked sentence cites the decision that
+**Status:** DRAFT. Transcribes DEC-025 (ACCEPTED, 2026-11-23) as amended by DEC-027
+(ACCEPTED, 2026-11-24). Written by Claude under DEC-026 section 2.3. Two kinds of mark, and every unmarked sentence cites the decision that
 states it:
 
 - `[OWNER TO CHOOSE]`: a choice no accepted decision makes. Section 3 (precision and
@@ -10,7 +10,8 @@ states it:
   DEC-025 section 3 leaves open). Each has options and one recommendation.
 - `[OWNER TO CONFIRM]`: a sentence Claude drafted that no accepted decision states, though
   it follows from one or from a signed statement. The owner confirms it or deletes it.
-  Sections 1, 2, 4, 5 and 8, listed in section 9 items 8 to 13.
+  Sections 1, 4 and 8, and the unmonitored-asset paragraph of section 1, listed in
+  section 9 items 8, 9, 10 and 12. Items 11 and 13 were closed by DEC-027.
 
 An oracle says what the price is. `C_max` (`08-collateral.md`) says what size of
 collateral that price can safely support. This file defines the one comparison that sets a
@@ -31,6 +32,10 @@ exposure_USDC = sum over pools p holding the asset of ( supplied_p × P_mid )
 R_A           = exposure_USDC / C_max
 ```
 
+- `exposure_USDC`, and each per-pool exposure `supplied_p × P_mid`, **exists only when
+  `P_mid` exists**. With no price it is absent, including when total supplied is 0. A ratio
+  built on an absent `exposure_USDC` (`R_A`, `R_liq`, `R_man`) is absent too. A `P_mid` of 0
+  is no price (DEC-027, D3 and D2).
 - `supplied_p` is the reserve's total supplied amount in that pool (DEC-025, D1: total
   supplied, not total collateral). It is labelled **"upper bound"**, wherever it is shown,
   because a pool's reserve keeps one `b_supply` that includes supply no user has enabled as
@@ -63,7 +68,7 @@ Evaluated in this order. **The first match wins** (DEC-025, D4).
 
 | # | Condition | Verdict | Ratio |
 |---|---|---|---|
-| 1 | total supplied over all pools = 0 (`exposure_USDC` = 0 whenever a price exists) | `NO EXPOSURE`, whatever `C_max` is, including absent. `C_max` is still shown beside it, so a `C_max` of 0 stays visible | absent |
+| 1 | total supplied over all pools = 0 (DEC-027, D1) | `NO EXPOSURE`, whatever `C_max` is, including absent. `C_max` is still shown beside it, so a `C_max` of 0 stays visible | absent |
 | 2 | `C_max` is absent (nil) | `UNKNOWN`. Never `EXCEEDS`, and never treated as 0 | absent |
 | 3 | `C_max` = 0 | `EXCEEDS (C_max = 0)` | absent, no ratio |
 | 4 | `R_A` > 1 | `EXCEEDS` | shown |
@@ -82,13 +87,14 @@ example: it is correct, so it is not capped, hidden or replaced by a category.
 **Hiding zero-exposure rows was considered and rejected.** An empty reserve can receive
 deposits, so its `C_max` is still informative.
 
-Row 1 is stated on the supplied amount and not on `exposure_USDC`. `[OWNER TO CONFIRM]`
-DEC-025 writes "exposure = 0", which is the same thing whenever a price exists, and stating
-it on supply means it needs no price. Without that, a reserve with supply and a price of 0
-would match row 1 first and read `NO EXPOSURE`, which section 5 says must not happen. Row 3
-needs no price either, because any positive supply exceeds a capacity of 0. Both are
-consequences of the order in DEC-025 and are stated here so that they are not rediscovered
-as a special case. Section 5 inserts one more row, which needs a price, after row 3.
+Row 1 is stated on the total supplied amount and not on `exposure_USDC` (DEC-027, D1,
+which amends DEC-025 section 1.5 item 1). It therefore needs no price, so a reserve with no
+supply is `NO EXPOSURE` whether or not it has a price, and a reserve with supply and a price
+of 0 does not reach it: a price of 0 is no price (DEC-027, D2), and such a reserve reaches
+the unpriced row of section 5. Row 3 needs no price either, because any positive supply
+exceeds a capacity of 0. Both follow from the order in DEC-025 and are stated here so that
+they are not rediscovered as a special case. Section 5 inserts one more row, which needs a
+price, after row 3.
 
 ## 3. Precision and rounding of `R_A`  `[OWNER TO CHOOSE]`
 
@@ -148,8 +154,8 @@ absent when the manipulation term is unreachable (DEC-025, D4 and section 6).
 
 DEC-025 section 3 leaves this open and says the four verdicts "are not to be stretched
 to cover it". This happens when `P_mid` is unavailable, for example when `priceSource` is
-`none` (`03-reference-price.md`), or when it is 0, which is not a price. `[OWNER TO CONFIRM]`
-The case of a price of 0 is Claude's drafting; DEC-025 mentions only a missing price.
+`none` (`03-reference-price.md`), or when it is 0, which is not a price (DEC-027, D2). In both cases `exposure_USDC` is absent
+(DEC-027, D3).
 
 The new case sits **after row 3 and before row 4** of section 2. Rows 1 to 3 do not need a
 price, so a reserve with no supply, or with a `C_max` that is absent or 0, keeps the
@@ -218,11 +224,12 @@ describes itself as "for later reference only ... not a decision". It is recorde
 statement of what the output must be able to show, and the contract is not specified.
 
 All amounts and ratios are decimal strings. A ratio is **absent, not 0**, when its
-denominator is 0, when the manipulation term is unreachable, or when no verdict row that
-produces a ratio was reached. An absent ratio is never read as 0 and never derived by the
+denominator is 0, when the manipulation term is unreachable, when `exposure_USDC` is absent
+because there is no price (DEC-027, D3), or when no verdict row that produces a ratio was
+reached. An absent ratio is never read as 0 and never derived by the
 reader from another figure.
 
-Per asset: `exposure_USDC` (labelled upper bound), the supplied amount in units of the
+Per asset: `exposure_USDC` (labelled upper bound, absent when there is no price), the supplied amount in units of the
 asset, `C_max`, `R_A`, the binding term, the verdict, both ledger numbers and the gap, the
 three caveats, `LedgerSeq` and `MethodologyVersion`. Per pool row: the same quantities for
 that pool, and no verdict. The contract that carries these belongs to `docs/api/` under
@@ -254,13 +261,13 @@ DEC-003 and is not specified here.
    not from a DEC.
 10. **`[OWNER TO CONFIRM]` The field list of section 8**, taken from a section of DEC-025
     that says it is not a decision.
-11. **`[OWNER TO CONFIRM]` A price of 0 is not a price** (section 5), which makes it the
-    unpriced case and not `NO EXPOSURE`.
+11. **CLOSED by DEC-027, D2.** A price of 0 is no price (section 5), which makes it the
+    unpriced case and not `NO EXPOSURE`. The number is kept so that references to it hold.
 12. **`[OWNER TO CONFIRM]` Reserves of assets Keel does not monitor** (section 1): 15 of the
     28 census reserves that hold supply, USDC among them. Statement 02 governs them and is
     not a DEC. Whether a DEC should record it is the owner's.
-13. **`[OWNER TO CONFIRM]` Row 1 of section 2 stated on total supplied** and not on
-    `exposure_USDC`, which DEC-025 uses.
+13. **CLOSED by DEC-027, D1.** Row 1 of section 2 is stated on total supplied and not on
+    `exposure_USDC`, which DEC-025 used. The number is kept so that references to it hold.
 
 ---
 
@@ -268,4 +275,4 @@ DEC-003 and is not specified here.
 
 | Version | Change |
 |---|---|
-| 1.3.0-draft | Written, 24 November 2026, as the transcription of DEC-025 under DEC-026. New definition: the comparison of a Blend reserve's exposure with `C_max`. **Two choices are open** (`[OWNER TO CHOOSE]`, sections 3 and 5) and six drafted sentences await confirmation (`[OWNER TO CONFIRM]`, section 9 items 8 to 13). Revised the same day after a review: row 1 of section 2 restated on supply, the bToken conversion item corrected, section 9 renumbered into order. No change to `08`'s formulas, no new threshold constant |
+| 1.3.0-draft | Written, 24 November 2026, as the transcription of DEC-025 under DEC-026. New definition: the comparison of a Blend reserve's exposure with `C_max`. **Two choices are open** (`[OWNER TO CHOOSE]`, sections 3 and 5) and drafted sentences await confirmation (`[OWNER TO CONFIRM]`, section 9 items 8 to 13, of which 11 and 13 are now closed). Revised the same day after a review: row 1 of section 2 restated on supply, the bToken conversion item corrected, section 9 renumbered into order. Revised again the same day to follow DEC-027 (priced-exposure package): `exposure_USDC` exists only with a price, row 1 on total supplied, a price of 0 is no price; section 9 items 11 and 13 closed, four `[OWNER TO CONFIRM]` sentences remain (items 8, 9, 10, 12). The version stays 1.3.0-draft because the draft has not been ratified; whether a ratified change to a verdict rule bumps it is DEC-014's rule and the owner's call. No change to `08`'s formulas, no new threshold constant |
