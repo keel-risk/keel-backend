@@ -1,0 +1,185 @@
+seed: 12 pool(s) from docs/evidences/2026-11-04-blend-v2-pool-census/pools.json
+read   CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY status=setup reserves=5 ledger=65635162 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635162 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=190000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635162 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=10000000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635162 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=160000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635162 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=9500000
+         reserve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS supplied=0 borrowed=0 ledger=65635162 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=4 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=23900000
+         oracle CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:XLM index=1 max_dev=10 leaf_base=Other:USD ledger=65635163
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:USDC index=1 max_dev=5 leaf_base=Other:USD ledger=65635163
+         resolve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV resolved underlying=CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK asked_as=Stellar:CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV index=0 max_dev=5 leaf_base=Other:USD ledger=65635163
+         resolve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR resolved underlying=CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK asked_as=Stellar:CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR index=0 max_dev=5 leaf_base=Other:USD ledger=65635163
+         resolve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS resolved underlying=CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK asked_as=Stellar:CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS index=0 max_dev=5 leaf_base=Other:USD ledger=65635163
+read   CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC status=admin frozen reserves=4 ledger=65635163 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=231.3144997 borrowed=0 ledger=65635163 b_supply=2313144997 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=0 enabled=true supply_cap=1000000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=35.2388289 borrowed=0 ledger=65635163 b_supply=352388289 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9000000 l_factor=0 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=610.8424579 borrowed=0 ledger=65635163 b_supply=6108424579 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8500000 l_factor=0 enabled=true supply_cap=10000000
+         reserve CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ supplied=190000.0039904 borrowed=188.7455785 ledger=65635163 b_supply=1899914741775 b_rate=1000044895767 d_supply=1873940722 d_rate=1007212107817
+                 config index=3 c_factor=0 l_factor=10000000 enabled=true supply_cap=1000000000
+         oracle CAD2MCFUXSNE4NU3G3YQUIWRZYPAUIPN45NHQCEBGJXRGFXU62JQOTUU
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+read   CAIYBZSBI6XXI3W7EDXDRWLUBK3RCAPHTK4DNX74DZGWE53KYWBHE236 status=setup reserves=3 ledger=65635164 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635164 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=10000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635164 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=0 borrowed=0 ledger=65635164 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+         oracle CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:XLM index=0 max_dev=60 leaf_base=Other:USD ledger=65635164
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:USDC index=0 max_dev=20 leaf_base=Other:USD ledger=65635164
+         resolve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:EURC index=0 max_dev=20 leaf_base=Other:USD ledger=65635164
+read   CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD status=on-ice reserves=3 ledger=65635164 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=698778737.0789216 borrowed=723936.8190453 ledger=65635164 b_supply=6987630024573134 b_rate=1000022517823 d_supply=7226430319113 d_rate=1001790354403
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=10000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=39697640.6474735 borrowed=31797521.431261 ledger=65635164 b_supply=342065215535188 b_rate=1160528426878 d_supply=252833577392372 d_rate=1257646304704
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=73860.5502918 borrowed=40833.8204152 ledger=65635164 b_supply=646490334473 b_rate=1142484989386 d_supply=332019479244 d_rate=1229862190861
+                 config index=2 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+         oracle CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:XLM index=0 max_dev=60 leaf_base=Other:USD ledger=65635164
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:USDC index=0 max_dev=20 leaf_base=Other:USD ledger=65635164
+         resolve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:EURC index=0 max_dev=20 leaf_base=Other:USD ledger=65635164
+read   CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI status=setup reserves=5 ledger=65635165 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635165 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=190000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635165 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=10000000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635165 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=160000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635165 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=9500000
+         reserve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS supplied=0 borrowed=0 ledger=65635165 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=4 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=23900000
+         oracle CCCG2Q67D245Q74D2IJXOLEBJVV4Z26C727G4SSMBSGDJRMQVHJK7XIZ
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:XLM index=1 max_dev=1 leaf_base=Other:USD ledger=65635165
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:USDC index=1 max_dev=1 leaf_base=Other:USD ledger=65635165
+         resolve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV resolved underlying=CCXUCI36ZMUPHAQENQURA4R6QMXA7F4KYWUGNFLQ7ADJ5YEMPJV7PNPL asked_as=Stellar:CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV index=0 max_dev=1 leaf_base=Other:USD ledger=65635165
+         resolve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR resolved underlying=CCXUCI36ZMUPHAQENQURA4R6QMXA7F4KYWUGNFLQ7ADJ5YEMPJV7PNPL asked_as=Stellar:CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR index=0 max_dev=1 leaf_base=Other:USD ledger=65635165
+         resolve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS resolved underlying=CCXUCI36ZMUPHAQENQURA4R6QMXA7F4KYWUGNFLQ7ADJ5YEMPJV7PNPL asked_as=Stellar:CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS index=0 max_dev=1 leaf_base=Other:USD ledger=65635165
+read   CB4OFHAY2TAEYUVPOJS36S657C6NYMSIFUNCCA5AHYT46Y5XUID3O2ED status=setup reserves=4 ledger=65635166 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=0 enabled=true supply_cap=1000000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9000000 l_factor=0 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8500000 l_factor=0 enabled=true supply_cap=10000000
+         reserve CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=0 l_factor=10000000 enabled=true supply_cap=1000000000
+         oracle CBRSGBE2NV7ACJS7RPMN5LDAFAB2NMDMXCJDJIIZKIWTXCBNZYEMCVE6
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+read   CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3 status=setup reserves=7 ledger=65635166 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=1000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=200000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=10000000
+         reserve CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=0 l_factor=5000000 enabled=true supply_cap=1000000000
+         reserve CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=4 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=100000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=5 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635166 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=6 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=5000000
+         oracle CDWVDWLUO37EGDQASENM7KQS5CM656I5KPQ2CMUBEXVFBQM5XAUDOMTT
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA index=0 max_dev=0 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635166
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 base-asset (the reserve is the aggregator's base asset, so it has no entry in asset_configs())
+         resolve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV index=0 max_dev=10 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635166
+         resolve CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK index=0 max_dev=0 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635166
+         resolve CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE asset-not-configured (the aggregator's asset_configs() has no entry for this reserve)
+         resolve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR index=0 max_dev=10 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635166
+         resolve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV index=0 max_dev=10 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635166
+read   CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF status=frozen reserves=4 ledger=65635167 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=2725.0241235 borrowed=0 ledger=65635167 b_supply=27246006347 b_rate=1000155431537 d_supply=0 d_rate=1001273987628
+                 config index=0 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+         reserve CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP supplied=645.1871258 borrowed=2289.6417235 ledger=65635167 b_supply=52362783699 b_rate=123214825554 d_supply=3499953300 d_rate=6541920783430
+                 config index=1 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+         reserve CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U supplied=25.4108125 borrowed=0.002469 ledger=65635167 b_supply=313810229 b_rate=809750933899 d_supply=23444 d_rate=1053107855098
+                 config index=2 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+         reserve CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC supplied=42.4939106 borrowed=0.660397 ledger=65635167 b_supply=416729128 b_rate=1019700996278 d_supply=5961598 d_rate=1107751602494
+                 config index=3 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+         oracle CDCFT5QDCNRJFRXWTTQJSJPEILIKTH2AYBFBM5HJEXMEVRHT5CEM52D6
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+read   CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG status=on-ice reserves=4 ledger=65635167 consistent=true
+         reserve CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN supplied=0.00196668 borrowed=0 ledger=65635167 b_supply=196668 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7800000 l_factor=0 enabled=true supply_cap=150
+         reserve CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J supplied=0.0001 borrowed=0 ledger=65635167 b_supply=10000 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=7800000 l_factor=0 enabled=true supply_cap=150
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=12.3246199 borrowed=12.2501521 ledger=65635167 b_supply=119244942 b_rate=1033554949441 d_supply=118052493 d_rate=1037686857727
+                 config index=2 c_factor=9000000 l_factor=9500000 enabled=true supply_cap=100000000
+         reserve CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2 supplied=0 borrowed=0 ledger=65635167 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=9000000 l_factor=9500000 enabled=true supply_cap=100000000
+         oracle CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF
+         resolve CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+         resolve CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2 not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+read   CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS status=on-ice reserves=8 ledger=65635168 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=657397.3286936 borrowed=50277.6135683 ledger=65635168 b_supply=13821792802002 b_rate=475623776243 d_supply=500339966598 d_rate=1004869027556
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=1000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=42104.6520594 borrowed=34005.0095994 ledger=65635168 b_supply=425725779241 b_rate=989008749589 d_supply=277132213233 d_rate=1227032007670
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=200000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=777.7459881 borrowed=651.2961303 ledger=65635168 b_supply=7322123423 b_rate=1062186394942 d_supply=5616582400 d_rate=1159595077348
+                 config index=2 c_factor=0 l_factor=9000000 enabled=true supply_cap=10000000
+         reserve CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK supplied=1703318.2564106 borrowed=11601.7358631 ledger=65635168 b_supply=16840058432260 b_rate=1011468139058 d_supply=112281968416 d_rate=1033267943797
+                 config index=3 c_factor=0 l_factor=5000000 enabled=true supply_cap=1000000000
+         reserve CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE supplied=669.9655723 borrowed=0.0094427 ledger=65635168 b_supply=5518073046 b_rate=1214129582582 d_supply=71828 d_rate=1314614965666
+                 config index=4 c_factor=0 l_factor=9000000 enabled=true supply_cap=100000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=36.6800245 borrowed=0.2770708 ledger=65635168 b_supply=357398709 b_rate=1026305458758 d_supply=2618483 d_rate=1058134565051
+                 config index=5 c_factor=0 l_factor=9000000 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=30964.7720668 borrowed=496.645232 ledger=65635168 b_supply=266213793012 b_rate=1163154309795 d_supply=3650561634 d_rate=1360462530847
+                 config index=6 c_factor=0 l_factor=8000000 enabled=true supply_cap=20000000
+         reserve CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2 supplied=1290.4096123 borrowed=1023.5407018 ledger=65635168 b_supply=10729196955 b_rate=1202708476517 d_supply=8334726554 d_rate=1228043529782
+                 config index=7 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=5000000
+         oracle CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA index=0 max_dev=0 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635169
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 base-asset (the reserve is the aggregator's base asset, so it has no entry in asset_configs())
+         resolve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV index=0 max_dev=10 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635169
+         resolve CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK index=0 max_dev=0 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635169
+         resolve CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE asset-not-configured (the aggregator's asset_configs() has no entry for this reserve)
+         resolve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR index=0 max_dev=10 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635169
+         resolve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV resolved underlying=CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M asked_as=Stellar:CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV index=0 max_dev=10 leaf_base=Stellar:CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 ledger=65635169
+         resolve CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2 asset-not-configured (the aggregator's asset_configs() has no entry for this reserve)
+read   CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI status=admin frozen reserves=5 ledger=65635169 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=8135.3270858 borrowed=3334.2893857 ledger=65635169 b_supply=81297242506 b_rate=1000689179008 d_supply=33235568075 d_rate=1003229244682
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=190000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=5474.8798811 borrowed=823.1085689 ledger=65635169 b_supply=53843543495 b_rate=1016812699503 d_supply=8025161630 d_rate=1025659802020
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=10000000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=108798.3618558 borrowed=23.5213077 ledger=65635169 b_supply=1084817579948 b_rate=1002918498620 d_supply=233890520 d_rate=1005654594750
+                 config index=2 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=160000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=619.1792402 borrowed=3.1021848 ledger=65635169 b_supply=6162086579 b_rate=1004820741094 d_supply=30682257 d_rate=1011067967074
+                 config index=3 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=9500000
+         reserve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS supplied=3157.3338445 borrowed=0 ledger=65635169 b_supply=31410780364 b_rate=1005175232180 d_supply=0 d_rate=1012033072631
+                 config index=4 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=23900000
+         oracle CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS
+         resolve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:XLM index=1 max_dev=10 leaf_base=Other:USD ledger=65635163
+         resolve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 resolved underlying=CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN asked_as=Other:USDC index=1 max_dev=5 leaf_base=Other:USD ledger=65635163
+         resolve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV resolved underlying=CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK asked_as=Stellar:CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV index=0 max_dev=5 leaf_base=Other:USD ledger=65635163
+         resolve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR resolved underlying=CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK asked_as=Stellar:CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR index=0 max_dev=5 leaf_base=Other:USD ledger=65635163
+         resolve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS resolved underlying=CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK asked_as=Stellar:CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS index=0 max_dev=5 leaf_base=Other:USD ledger=65635163
+read   CDZVHCO7LDUJZSME3PJPJXAKT7F6W5IXSOXTJ2QEK3Y2X2CDUREBUMUY status=admin on-ice reserves=1 ledger=65635169 consistent=true
+         reserve CCXU7Z4FUOG4PV7GMXI5IF4YIN52I3XKDIJCKFYWBELBPJTUG7OSU2Y7 supplied=10 borrowed=0 ledger=65635169 b_supply=100000000 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=9000000 l_factor=0 enabled=true supply_cap=922337203685.4775807
+         oracle CC4VF5DWLP7BITBPT4VMXP3SZ3FSTVMHG2B73Q4ZACAL7DMNVUX3EGL4
+         resolve CCXU7Z4FUOG4PV7GMXI5IF4YIN52I3XKDIJCKFYWBELBPJTUG7OSU2Y7 not-aggregator (the oracle does not expose oracles(), so what it wraps is not readable through its interface)
+pass: 12 pool(s) read, 0 failed, 0 on an inconsistent ledger; rpc https://mainnet.sorobanrpc.com

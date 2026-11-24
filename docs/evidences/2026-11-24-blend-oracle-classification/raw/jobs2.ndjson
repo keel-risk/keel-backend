@@ -1,0 +1,26 @@
+{"label":"wrapperCAD2MCFU","oracle":"CAD2MCFU","asked":"Stellar:CAS3J7GY","lastprice":{"price":"13110187097140","timestamp":"1795462200"},"ledger":65635254,"cad":null}
+{"label":"refDEX","oracle":"CALI2BYU","asked":"Stellar:CAS3J7GY","lastprice":{"price":"13110187097140","timestamp":"1795462200"},"ledger":65635254,"cad":{"n":4,"newest":1795462200,"oldest":1795461300,"deltas_s":[300,300,300]}}
+{"label":"wrapperCAD2MCFU","oracle":"CAD2MCFU","asked":"Stellar:CBLV4ATS","lastprice":{"price":"107942067676234","timestamp":"1795462200"},"ledger":65635254,"cad":null}
+{"label":"refDEX","oracle":"CALI2BYU","asked":"Stellar:CBLV4ATS","lastprice":{"price":"107942067676234","timestamp":"1795462200"},"ledger":65635254,"cad":{"n":4,"newest":1795462200,"oldest":1795461300,"deltas_s":[300,300,300]}}
+{"label":"wrapperCAD2MCFU","oracle":"CAD2MCFU","asked":"Stellar:CAL6ER2T","lastprice":{"price":"6266026073612","timestamp":"1795462200"},"ledger":65635254,"cad":null}
+{"label":"refDEX","oracle":"CALI2BYU","asked":"Stellar:CAL6ER2T","lastprice":{"price":"6266026073612","timestamp":"1795462200"},"ledger":65635255,"cad":{"n":4,"newest":1795462200,"oldest":1795461300,"deltas_s":[300,300,300]}}
+{"label":"wrapperCAD2MCFU","oracle":"CAD2MCFU","asked":"Stellar:CBZPEXQL","lastprice":{"price":"100000000000000","timestamp":"1795462321"},"ledger":65635255,"cad":null}
+{"label":"refDEX","oracle":"CALI2BYU","asked":"Stellar:CBZPEXQL","ledger":65635255,"cad":null}
+{"label":"fxUSD","oracle":"CBKGPWGK","asked":"Other:USD","lastprice":{"price":"100000000000000","timestamp":"1795462200"},"ledger":65635255,"cad":{"n":4,"newest":1795462200,"oldest":1795461300,"deltas_s":[300,300,300]}}
+{"label":"wrapperCBRSGBE2","oracle":"CBRSGBE2","asked":"Stellar:CAS3J7GY","lastprice":{"price":"13110187097140","timestamp":"1795462200"},"ledger":65635255,"cad":null}
+{"label":"wrapperCBRSGBE2","oracle":"CBRSGBE2","asked":"Stellar:CBLV4ATS","lastprice":{"price":"107942067676234","timestamp":"1795462200"},"ledger":65635255,"cad":null}
+{"label":"wrapperCBRSGBE2","oracle":"CBRSGBE2","asked":"Stellar:CAL6ER2T","lastprice":{"price":"6266026073612","timestamp":"1795462200"},"ledger":65635255,"cad":null}
+{"label":"wrapperCBRSGBE2","oracle":"CBRSGBE2","asked":"Stellar:CBKGPWGK","lastprice":{"price":"100000000000000","timestamp":"1795462321"},"ledger":65635255,"cad":null}
+{"label":"proxyCDCFT5QD","oracle":"CDCFT5QD","asked":"Stellar:CAS3J7GY","lastprice":{"price":"1309470","timestamp":"1795462200"},"ledger":65635255,"cad":null}
+{"label":"proxyCDCFT5QD","oracle":"CDCFT5QD","asked":"Stellar:CDIKURWH","lastprice":"HostError: Error(Contract, #2)","ledger":65635256,"cad":null}
+{"label":"proxyCDCFT5QD","oracle":"CDCFT5QD","asked":"Stellar:CBN3NCJS","lastprice":"HostError: Error(Contract, #2)","ledger":65635256,"cad":null}
+{"label":"proxyCDCFT5QD","oracle":"CDCFT5QD","asked":"Stellar:CBCO65UO","lastprice":"HostError: Error(Contract, #2)","ledger":65635256,"cad":null}
+{"label":"extXLM","oracle":"CAFJZQWS","asked":"Other:XLM","lastprice":{"price":"13094709544152","timestamp":"1795462200"},"ledger":65635256,"cad":{"n":4,"newest":1795462200,"oldest":1795461300,"deltas_s":[300,300,300]}}
+{"label":"fxdao","oracle":"CB5OTV4G","asked":"Stellar:CDIKURWH","lastprice":"HostError: Error(WasmVm, UnexpectedSize)","ledger":65635256,"cad":null}
+{"label":"fxdao","oracle":"CB5OTV4G","asked":"Stellar:CBN3NCJS","lastprice":"HostError: Error(WasmVm, UnexpectedSize)","ledger":65635256,"cad":null}
+{"label":"fxdao","oracle":"CB5OTV4G","asked":"Stellar:CBCO65UO","lastprice":"HostError: Error(WasmVm, UnexpectedSize)","ledger":65635256,"cad":null}
+{"label":"redstone","oracle":"CBMGLKUQ","asked":"Stellar:CBIJBDNZ","lastprice":{"price":"6156517035029","timestamp":"1795462310"},"ledger":65635256,"cad":{"n":10,"newest":1795462130,"oldest":1795462310,"deltas_s":[-10,-10,-30,-10,-40,-30,-20,-10,-20]}}
+{"label":"redstone","oracle":"CBMGLKUQ","asked":"Stellar:CAUP7NFA","lastprice":{"price":"6156517035029","timestamp":"1795462310"},"ledger":65635256,"cad":{"n":10,"newest":1795462130,"oldest":1795462310,"deltas_s":[-10,-10,-30,-10,-40,-30,-20,-10,-20]}}
+{"label":"redstone","oracle":"CBMGLKUQ","asked":"Stellar:CCW67TSZ","lastprice":{"price":"99991898","timestamp":"1795462200"},"ledger":65635256,"cad":{"n":10,"newest":1795459454,"oldest":1795462200,"deltas_s":[-302,-304,-308,-302,-310,-308,-302,-308,-302]}}
+{"label":"redstone","oracle":"CBMGLKUQ","asked":"Stellar:CCCRWH6Q","lastprice":{"price":"99963964","timestamp":"1795450180"},"ledger":65635256,"cad":{"n":10,"newest":1795379670,"oldest":1795450180,"deltas_s":[-50,-3670,-70,-23140,-3840,-13990,-1410,-7410,-16930]}}
+{"label":"spectra","oracle":"CC4VF5DW","asked":"Stellar:CCXU7Z4F","lastprice":{"price":"1000000000000000000","timestamp":"1795462331"},"ledger":65635257,"cad":null}
