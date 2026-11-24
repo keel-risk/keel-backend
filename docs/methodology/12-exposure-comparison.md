@@ -1,22 +1,22 @@
 # Keel: Comparing a Blend Reserve's Exposure with `C_max`
 
 **Methodology version:** 1.3.0-draft
-**Status:** DRAFT. Transcribes DEC-025 (ACCEPTED, 2026-11-23) as amended by DEC-027
-(ACCEPTED, 2026-11-24). Written by Claude under DEC-026 section 2.3. Two kinds of mark, and every unmarked sentence cites the decision that
-states it:
+**Status:** DRAFT, not ratified. Transcribes DEC-025 (ACCEPTED, 2026-11-23) as amended by
+DEC-025 sections 3.1 and 3.2, DEC-027 (both 2026-11-24), and DEC-028 (ACCEPTED,
+2026-11-24). Written by Claude under DEC-026 section 2.3. Every sentence cites the decision
+that states it. One citation is not a DEC and is marked as such where it appears:
+**Memo 01** is `docs/funding/sow-2-memo-01-exposure-comparison-rule.md`, which supplies the
+formulas of `R_liq` and `R_man` (section 4), confirmed by DEC-025 section 3.2 (item C9).
 
-- `[OWNER TO CHOOSE]`: a choice no accepted decision makes. Section 3 (precision and
-  rounding) and section 5 (the verdict when exposure cannot be converted to USDC, which
-  DEC-025 section 3 leaves open). Each has options and one recommendation.
-- `[OWNER TO CONFIRM]`: a sentence Claude drafted that no accepted decision states, though
-  it follows from one or from a signed statement. The owner confirms it or deletes it.
-  Sections 1, 4 and 8, and the unmonitored-asset paragraph of section 1, listed in
-  section 9 items 8, 9, 10 and 12. Items 11 and 13 were closed by DEC-027.
+There is no `[OWNER TO CHOOSE]`, no `[OWNER TO CONFIRM]` and no open item left. The draft
+stays unratified until the owner ratifies it by commit, and the version stays 1.3.0-draft
+until then.
 
 An oracle says what the price is. `C_max` (`08-collateral.md`) says what size of
 collateral that price can safely support. This file defines the one comparison that sets a
 lender's actual exposure against that size, for an asset that appears as a reserve in a
-Blend v2 pool.
+Blend v2 pool. Every reserve of every pool Keel reads is in scope of the response, and the
+comparison itself is made for the reserves of assets Keel monitors (DEC-028, points 1 to 3).
 
 It defines no new formula for `C_max`, introduces no threshold constant other than the
 value 1 that is part of the definition of a ratio, and changes no existing definition.
@@ -41,41 +41,63 @@ R_A           = exposure_USDC / C_max
   because a pool's reserve keeps one `b_supply` that includes supply no user has enabled as
   collateral, and reserve level data cannot separate the two (DEC-025 section 2).
 - `P_mid` is the USDC mid price of the asset at the Keel ledger (`03-reference-price.md`).
-  Every absolute figure is in USDC (`02-pair-selection.md`, Q7). `[OWNER TO CONFIRM]`
-  DEC-025 says exposure is "converted to USDC" and, in its open item, speaks of "no mid
-  price because `priceSource` is none". That implies Keel's own mid price and does not name
-  it.
+  Every absolute figure is in USDC (`02-pair-selection.md`, Q7). It is Keel's own mid
+  price, not the price of the oracle a Blend pool is configured with (DEC-025 section 3.2,
+  item C8).
 - `C_max` is `08-collateral.md`, read and not changed. It is the aggregate capacity of the
   whole market for the asset, so it is compared with the total, never with one position
   (`08` section 2; DEC-025, D2 and D5).
 - The headline is per asset (D2). Per-pool rows are a breakdown, **never a verdict**.
 
-**Stated assumption.** `supplied_p` here is the amount in units of the asset. Converting
-Blend's reserve `b_supply`, which is counted in bTokens, to underlying units happens before
-this rule. As implemented it is `floor(b_supply × b_rate / 10^12)` in the token's smallest
-unit, so **supply is rounded down** (`internal/blend/reader.go`, `suppliedTokens`; migration
-`0012`). No methodology file defines it and no DEC states it. See section 9, item 4.
+**From bTokens to units of the asset (a definition).** `supplied_p` is the amount in units
+of the asset. Blend's reserve `b_supply` is counted in bTokens, and the conversion is
 
-**Reserves of assets Keel does not monitor.** `[OWNER TO CONFIRM]` For such a reserve no
-`C_max` exists and this comparison is not made. What the response shows for it is not defined
-here. Statement 02 (`docs/funding/`, signed 23 November 2026) says it is shown with an
-explicit status and the reason, never blank and never zero, but a signed statement is not an
-accepted DEC, so it is not written here as a definition. See section 9, item 12.
+```
+supplied_units = floor( b_supply × b_rate / 10^12 )     in the token's smallest unit
+```
 
-## 2. The four verdicts
+written in whole tokens afterwards. **Supply is rounded down** (DEC-025 section 3.1, item
+2). A borrowed amount is not used by this rule. The implementation is
+`internal/blend/reader.go`, `suppliedTokens`.
 
-Evaluated in this order. **The first match wins** (DEC-025, D4).
+**Which reserves are compared.** Every reserve of every Blend v2 pool Keel reads appears in
+the response. Each asset row carries a required `coverage`, exactly one of `MONITORED`
+(Keel monitors the asset, so the comparison of this file is made), `QUOTE_ASSET` (the asset
+is the global quote asset, in which every absolute figure is denominated, so comparing it
+with a capacity measured in itself has no meaning) and `NOT_MONITORED` (no `C_max` and no
+`P_mid` exist) (DEC-028, points 1 and 2).
+
+- A verdict exists if and only if `coverage` is `MONITORED`. The same holds for `C_max`,
+  `R_A`, `R_liq`, `R_man`, the binding term, the three caveats of section 6, `L_keel` and
+  `ledgerGap` (DEC-028, point 3).
+- A row that is not `MONITORED` still shows the supplied amount in units of the asset, in
+  total and per pool, labelled "upper bound", with `L_pool`, `LedgerSeq` and
+  `MethodologyVersion`. `exposure_USDC` is absent (DEC-028, point 4; DEC-027 D3).
+- `QUOTE_ASSET` is decided by the asset's (code, issuer) pair and never by its ticker. An
+  asset with the quote asset's code and another issuer is `NOT_MONITORED` (DEC-028,
+  point 5).
+
+## 2. The five verdicts
+
+Evaluated in this order, for a row whose `coverage` is `MONITORED` (DEC-028, point 3). **The
+first match wins** (DEC-025, D4). The fifth verdict and its position are DEC-025 section 3.1.
 
 | # | Condition | Verdict | Ratio |
 |---|---|---|---|
 | 1 | total supplied over all pools = 0 (DEC-027, D1) | `NO EXPOSURE`, whatever `C_max` is, including absent. `C_max` is still shown beside it, so a `C_max` of 0 stays visible | absent |
 | 2 | `C_max` is absent (nil) | `UNKNOWN`. Never `EXCEEDS`, and never treated as 0 | absent |
 | 3 | `C_max` = 0 | `EXCEEDS (C_max = 0)` | absent, no ratio |
+| after 3 | supply, `C_max` > 0, and no price (DEC-025 section 3.1; a price of 0 is no price, DEC-027 D2) | `EXPOSURE UNPRICED` | absent |
 | 4 | `R_A` > 1 | `EXCEEDS` | shown |
 | 4 | `R_A` <= 1 | `WITHIN` | shown |
 
-Every output carries exactly one of these values. A verdict is never blank. There is no
-floor on `C_max` and no threshold other than 1 (DEC-025, D4, and the rejection of a floor).
+Every `MONITORED` row carries exactly one of these values. A verdict is never blank. A row
+that is not `MONITORED` has no verdict at all, and that is not a blank (DEC-028, point 3).
+There is no floor on `C_max` and no threshold other than 1 (DEC-025, D4, and the rejection
+of a floor).
+
+**`R_A` exists only when row 4 is reached.** Under `NO EXPOSURE` it is absent, even when
+`C_max` is positive and the ratio would compute to 0 (DEC-025 section 3.2, item B7).
 
 **Where `R_A` = 1 falls.** On the `WITHIN` side. The boundary is inclusive, because `C_max`
 is the maximum *safe* amount: an exposure exactly equal to it does not exceed it
@@ -93,38 +115,43 @@ supply is `NO EXPOSURE` whether or not it has a price, and a reserve with supply
 of 0 does not reach it: a price of 0 is no price (DEC-027, D2), and such a reserve reaches
 the unpriced row of section 5. Row 3 needs no price either, because any positive supply
 exceeds a capacity of 0. Both follow from the order in DEC-025 and are stated here so that
-they are not rediscovered as a special case. Section 5 inserts one more row, which needs a
-price, after row 3.
+they are not rediscovered as a special case. The row after row 3 is the one that needs a
+price (section 5).
 
-## 3. Precision and rounding of `R_A`  `[OWNER TO CHOOSE]`
+## 3. Precision and rounding of the three ratios
 
-DEC-025 says `R_A` exactly 1 is `WITHIN`. It does not say how many decimals `R_A` carries
-or how it is rounded. The question is not cosmetic: a ratio of 1.0000000001 rounded to six
-decimals reads 1.000000, and a reader sees `1.000000` beside `EXCEEDS`.
+DEC-025 says `R_A` exactly 1 is `WITHIN`. It does not say how many decimals a ratio carries
+or how it is rounded. **`R_A`, `R_liq` and `R_man` are each shown to 6 decimal places,
+rounded up (towards the larger value, ceiling)** (DEC-025 section 3.2, items A1 and 2, option
+P1).
 
-**Whichever option is chosen, one rule holds and is stated here because it follows from
-D4 without any choice:** the verdict is decided by comparing `exposure_USDC` with `C_max`
-exactly, as decimals, without dividing and without rounding. `R_A` is a figure shown to
-the reader. It is never the input of the verdict, and nothing downstream may recompute the
-verdict from it (DEC-025 section 6).
+**The ceiling is taken from the exact quotient.** The rounding is applied to the exact
+result of the division, never to a quotient that was first computed at a limited precision
+and then rounded. A quotient cut at the default precision of the decimal library can lose an
+excess smaller than that precision before the ceiling sees it, and the ceiling of what is
+left reads `1.000000` beside `EXCEEDS` for a ratio such as 1 + 1e-20 (DEC-025 section 3.2,
+item 3). The same applies to `R_liq` and `R_man`.
 
-| | Option P1 (recommended) | Option P2 |
+**The verdict never depends on the shown figure.** It is decided by comparing
+`exposure_USDC` with `C_max` exactly, as decimals, without dividing and without rounding
+(DEC-025, D4). `R_A` is a figure shown to the reader. It is never the input of the verdict,
+and nothing downstream may recompute the verdict from it (DEC-025 section 6).
+
+| Ratio | Shown | Verdict |
 |---|---|---|
-| Shown precision | 6 decimal places | 6 decimal places |
-| Rounding mode | **up** (towards the larger value, ceiling) | half up (round half away from zero) |
-| Ratio exactly 1 | `1.000000`, `WITHIN` | `1.000000`, `WITHIN` |
-| Ratio 1.0000000001 | `1.000001`, `EXCEEDS` | `1.000000`, `EXCEEDS` |
-| Ratio 0.9999999999 | `1.000000`, `WITHIN` | `1.000000`, `WITHIN` |
+| exactly 1 | `1.000000` | `WITHIN` |
+| 1.0000000001 | `1.000001` | `EXCEEDS` |
+| 1 + 1e-20 | `1.000001` | `EXCEEDS` |
+| 0.9999999999 | `1.000000` | `WITHIN` |
 
-Recommendation: **P1.** It follows `11-limitations.md` principle 1 (in every ambiguous
-case choose the interpretation with the higher risk assessment). Under P1 the displayed
-`R_A` can never read 1.000000 or less beside `EXCEEDS`, and can never read above 1 beside
-`WITHIN`. The cost is that a ratio just under 1 can display as `1.000000` beside
-`WITHIN`, as in the last row. Under P2, `1.000000` can appear beside `EXCEEDS`, as in the
-middle row.
+Why up: `11-limitations.md` principle 1 says that in every ambiguous case the interpretation
+with the higher risk assessment is chosen. The displayed `R_A` can therefore never read
+1.000000 or less beside `EXCEEDS`, and can never read above 1 beside `WITHIN`. The cost is
+that a ratio just under 1 can display as `1.000000` beside `WITHIN`, as in the last row.
 
-The number of places (6) is **chosen, not calibrated.** Al may choose a different count;
-the property above does not depend on it. Whatever is chosen is stated in the response.
+The number of places (6) is **chosen, not calibrated** (DEC-025 section 3.2, item A1), and
+the property above does not depend on it. The count and the rounding mode are stated in the
+response. They apply to all three ratios.
 
 ## 4. The binding term and the Detail view
 
@@ -135,58 +162,59 @@ The headline always names the binding term (DEC-025, 1.1):
 - **manipulation**, when `MC_orderbookOnly(δ_critical) × m` is the smaller term.
 
 Where the two terms are equal, liquidation is named, because it is the term that always
-exists. **This tie rule is Claude's drafting and is not in DEC-025.** See section 9.
+exists (DEC-025 section 3.2, item B3b). Both terms are still reported
+separately, so a tie is visible as two equal figures and not hidden by the name.
 
 The Detail view shows two raw ratios as information only. They have **no thresholds**.
-`[OWNER TO CONFIRM]` DEC-025 names `R_liq` and `R_man` but gives no formula for them. These
-are the ones of memo 01 section 3 (a memo, not a DEC):
+DEC-025 names `R_liq` and `R_man`. Their formulas are those of memo 01 section 3,
+confirmed by the owner (DEC-025 section 3.2, item C9):
 
 ```
 R_liq = exposure_USDC / D_sell(δ_liquidation)
 R_man = exposure_USDC / MC_orderbookOnly(δ_critical)
 ```
 
+**These raw ratios are not comparable with `R_A`.** The factors `h` and `m` separate them:
+`R_A` divides by `C_max`, which is the smaller of `D_sell × h` and `MC_orderbookOnly × m`,
+and the raw ratios divide by `D_sell` and `MC_orderbookOnly` themselves. A value of 0.4 in
+`R_liq` is not a value of 0.4 in `R_A`. They must not be shown on the same scale (DEC-025
+section 3.2, item C9). They share the display rule of `R_A`, 6 places rounded up from the
+exact quotient (section 3), and that shared rule is a rounding rule only, not a shared scale.
+
 A ratio whose denominator is 0 is absent and shown categorically. A manipulation cost of 0
 with `Reachable` true is shown as "can be moved for free", not as a ratio. `R_man` is also
 absent when the manipulation term is unreachable (DEC-025, D4 and section 6).
 
-## 5. When exposure cannot be converted to USDC  `[OWNER TO CHOOSE]`
+## 5. When exposure cannot be converted to USDC
 
-DEC-025 section 3 leaves this open and says the four verdicts "are not to be stretched
-to cover it". This happens when `P_mid` is unavailable, for example when `priceSource` is
-`none` (`03-reference-price.md`), or when it is 0, which is not a price (DEC-027, D2). In both cases `exposure_USDC` is absent
-(DEC-027, D3).
+DEC-025 section 3 left this open. DEC-025 section 3.1 closes it with a fifth verdict,
+**`EXPOSURE UNPRICED`** (item A2, option B). This happens
+when `P_mid` is unavailable, for example when `priceSource` is `none`
+(`03-reference-price.md`), or when it is 0, which is not a price (DEC-027, D2). In both cases
+`exposure_USDC` is absent (DEC-027, D3).
 
-The new case sits **after row 3 and before row 4** of section 2. Rows 1 to 3 do not need a
-price, so a reserve with no supply, or with a `C_max` that is absent or 0, keeps the
-verdict it would have had. Only a reserve that has supply, a positive `C_max`, and no
-price reaches this row. **This placement is Claude's drafting.** See section 9.
+The verdict sits **after row 3 and before row 4** of section 2 (DEC-025 section 3.1; owner
+section 3.2, item B3a). Rows 1 to 3 do not need a price, so a reserve with no supply, or with a
+`C_max` that is absent or 0, keeps the verdict it would have had. Only a reserve that has
+supply, a positive `C_max`, and no price reaches it, and only when its `coverage` is
+`MONITORED` (DEC-025 section 3.1; DEC-028, point 3). When there is no price and no `C_max`,
+row 2 comes first and the verdict is `UNKNOWN`.
 
-Whichever option is chosen, the outcome is an **explicit value in the response**, never a
-blank. The supplied amount in units of the asset is always shown, so the reader still
-sees the quantity that could not be priced.
+`exposure_USDC` and `R_A` are absent. The supplied amount in units of the asset is always
+shown, so the reader still sees the quantity that could not be priced.
 
-| | Option A: reuse `UNKNOWN`, add a reason | Option B (recommended): a fifth verdict |
-|---|---|---|
-| Verdict value | `UNKNOWN` | `EXPOSURE UNPRICED` |
-| What tells the cases apart | a separate reason value: `C_MAX_ABSENT` or `EXPOSURE_NOT_PRICED` | the verdict itself |
-| `exposure_USDC`, `R_A` | absent | absent |
-| Number of verdicts | four, as DEC-025 | five |
-| What it needs | a reason field in the contract | a DEC-025 amendment (fifth verdict) and a contract enum value |
+Neither `EXCEEDS` nor `WITHIN` applies. A missing price is a missing number, not evidence in
+either direction, and treating it as 0 would report `NO EXPOSURE` for a reserve that has
+supply.
 
-Recommendation: **B.** DEC-025 section 3 says the four verdicts are not to be stretched,
-and Option A stretches `UNKNOWN`, which today means one thing: `C_max` was not produced.
-Under A a reader who looks only at the verdict cannot tell "Keel has no capacity figure"
-from "Keel has no price", and those call for different responses. The cost of B is real: a
-fifth value for the frontend to handle, and DEC-025 has to be amended before it is built.
-
-Neither option is `EXCEEDS` and neither is `WITHIN`. A missing price is a missing
-number, not evidence in either direction, and treating it as 0 would report `NO EXPOSURE`
-for a reserve that has supply.
+The alternative of reusing `UNKNOWN` with a reason field was rejected: it stretches
+`UNKNOWN`, which says "Keel did not produce a capacity figure", and a reader of the verdict
+alone could not tell a missing `C_max` from a missing price (DEC-025 section 3.1).
 
 ## 6. The three caveats
 
-Always shown **beside the headline**, never only in the Detail view (DEC-025, D6):
+Always shown **beside the headline**, never only in the Detail view (DEC-025, D6), on every
+row whose `coverage` is `MONITORED` and on no other (DEC-028, point 3):
 
 1. The default parameters are **chosen, not calibrated** (`08-collateral.md`).
 2. When the manipulation term is unreachable, a statement that **the verdict comes from the
@@ -201,11 +229,30 @@ not one of the three.
 
 Every comparison reads two things taken at different moments: the pool reading, and the
 Keel reading that produced `C_max` and `P_mid`. Show **both ledger sequence numbers and
-the gap between them** (DEC-025, D3).
+the gap between them** (DEC-025, D3). `L_keel` and the gap exist for `MONITORED` rows only
+(DEC-028, point 3). `L_pool` is shown on every row (DEC-028, point 4).
+
+**There is one `L_pool` per pool, not one per comparison.** The pools are read one after the
+other, each remote call takes its own ledger, and consistency holds within a pool and not
+across pools, so the pools that hold an asset can have been read at different ledgers
+(DEC-025 section 3.2, item 1). The reader is not changed. Therefore:
+
+- **every per-pool row carries its own `L_pool`**, on every row whatever its `coverage`
+  (DEC-028, point 4);
+- **the asset row shows `L_pool` minimum and `L_pool` maximum** over the pools that hold the
+  asset, on every row whatever its `coverage`. For an asset in one pool they are equal;
+- **the gap is the largest over the pools**, and it exists for `MONITORED` rows only:
 
 ```
-ledgerGap = | L_pool − L_keel |        (an integer count of ledgers)
+ledgerGap = max over pools p holding the asset of | L_pool,p − L_keel |   (an integer count of ledgers)
 ```
+
+The gap is not `L_pool` maximum minus `L_pool` minimum, and not the distance of one chosen
+pool. It is the distance of the pool furthest from `L_keel`, which is the larger of
+`| L_pool minimum − L_keel |` and `| L_pool maximum − L_keel |`, so the two asset level
+numbers and `L_keel` are enough to check it. The gap is an absolute value, and every ledger
+number is shown beside it, so the direction is recoverable per pool (DEC-025 section 3.2,
+item B6).
 
 There is **no threshold N, no refusal, and no flag**, and the gap never changes the
 verdict, the ratio or any caveat. A gap of 3 ledgers and a gap of 3,000 ledgers produce
@@ -219,9 +266,10 @@ span of one reconstructed snapshot. The two are not compared and not combined.
 
 ## 8. What the response carries
 
-`[OWNER TO CONFIRM]` The list of fields below is transcribed from DEC-025 section 6, which
-describes itself as "for later reference only ... not a decision". It is recorded here as a
-statement of what the output must be able to show, and the contract is not specified.
+The list of fields below is what the output must be able to show. It is transcribed from
+DEC-025 section 6, which describes itself as "for later reference only ... not a decision",
+and the owner confirmed it as that statement (DEC-025 section 3.2, item C10). The contract
+is not specified here.
 
 All amounts and ratios are decimal strings. A ratio is **absent, not 0**, when its
 denominator is 0, when the manipulation term is unreachable, when `exposure_USDC` is absent
@@ -229,45 +277,52 @@ because there is no price (DEC-027, D3), or when no verdict row that produces a 
 reached. An absent ratio is never read as 0 and never derived by the
 reader from another figure.
 
-Per asset: `exposure_USDC` (labelled upper bound, absent when there is no price), the supplied amount in units of the
-asset, `C_max`, `R_A`, the binding term, the verdict, both ledger numbers and the gap, the
-three caveats, `LedgerSeq` and `MethodologyVersion`. Per pool row: the same quantities for
-that pool, and no verdict. The contract that carries these belongs to `docs/api/` under
-DEC-003 and is not specified here.
+Per asset: `coverage` (required, DEC-028 point 2), `exposure_USDC` (labelled upper bound,
+absent when there is no price), the supplied amount in units of the asset, `L_pool`
+minimum and maximum over the pools (section 7), `LedgerSeq` and `MethodologyVersion`. For a
+`MONITORED` row only: `C_max`, `R_A`, `R_liq`, `R_man`, the binding term, the verdict,
+`L_keel` and the gap (the largest over the pools), the three caveats (DEC-028, point 3).
+Per pool row: the same quantities for that pool, **including that pool's own `L_pool`**,
+and no verdict. The contract that carries
+these belongs to `docs/api/` under DEC-003 and is not specified here.
 
-## 9. Open items this text does not settle
+## 9. Open items and how each was settled
 
-1. **Section 3**, precision and rounding: `[OWNER TO CHOOSE]`.
-2. **Section 5**, the verdict when exposure cannot be converted: `[OWNER TO CHOOSE]`.
-3. **Where the verdict row for an unpriced exposure sits** (section 5), and the **tie rule
-   for the binding term** (section 4): drafting choices of Claude, stated so Al can reverse
-   them. Neither is in DEC-025.
-4. **bTokens to underlying units** (section 1). It is implemented and recorded in code and
-   in migration `0012`: supply is `floor(b_supply × b_rate / 10^12)`, rounded down, and a
-   borrowed amount (not used by this rule) is rounded up, as the pool contract does. It is
-   in no methodology file and in no DEC. Whether it is a methodology definition or a
-   reading detail is the owner's. It moves `exposure_USDC` by at most one smallest unit of
-   the token per reserve, before the price.
-5. **Pool readings at different ledgers.** The text assumes one pool ledger per
-   comparison. If the twelve pools are read at different ledgers, section 7 has more than
-   one `L_pool` to show. DEC-025 does not say which is shown.
-6. **Sign of the gap.** The text shows an absolute value and both ledger numbers, so the
-   direction is recoverable. DEC-025 says "the gap" only.
-7. **The ratio under `NO EXPOSURE`.** Section 2 shows it as absent. With a positive
-   `C_max` it is computable and equals 0. DEC-025 does not say which is shown.
-8. **`[OWNER TO CONFIRM]` The price used to convert supply to USDC** (section 1): Keel's mid
-   price at the Keel ledger, inferred from DEC-025 section 3, not named by it.
-9. **`[OWNER TO CONFIRM]` The formulas of `R_liq` and `R_man`** (section 4): from memo 01,
-   not from a DEC.
-10. **`[OWNER TO CONFIRM]` The field list of section 8**, taken from a section of DEC-025
-    that says it is not a decision.
+The numbers are kept so that references to them hold. Every decision of Al's of
+24 November 2026 that this file rests on is recorded in DEC-025 sections 3.1 and 3.2, and
+the table in section G of `docs/funding/sow-2-d1-week1-05-decision-sheet.md` is the earlier
+record of the same decisions.
+
+1. **CLOSED.** Section 3, precision and rounding: 6 places, rounded up, for `R_A`, `R_liq`
+   and `R_man`, taken from the exact quotient (DEC-025 section 3.2, items A1, 2 and 3).
+2. **CLOSED.** Section 5, the verdict when exposure cannot be converted: a fifth verdict,
+   `EXPOSURE UNPRICED` (DEC-025 section 3.1; item A2).
+3. **CLOSED.** Where the unpriced row sits: after row 3 and before row 4 (DEC-025 section
+   3.1 and section 3.2, item B3a). The tie rule for the binding term: liquidation is named,
+   and both terms are reported separately (DEC-025 section 3.2, item B3b).
+4. **CLOSED.** bTokens to underlying units is a methodology definition, section 1
+   (DEC-025 section 3.1, item 2; item B4).
+5. **CLOSED.** Pool readings at different ledgers. Each per-pool row carries its own
+   `L_pool`, the asset row shows `L_pool` minimum and maximum, and `ledgerGap` is the
+   largest `| L_pool − L_keel |` over the pools. The reader is not changed (DEC-025 section
+   3.2, item 1; item B5). The check of the reader that preceded it is in section G of the
+   decision sheet.
+6. **CLOSED.** Sign of the gap: an absolute value, with every ledger number shown
+   (DEC-025 section 3.2, item B6).
+7. **CLOSED.** The ratio under `NO EXPOSURE`: `R_A` is absent. It exists only when row 4 is
+   reached (DEC-025 section 3.2, item B7).
+8. **CLOSED.** The price used to convert supply to USDC is Keel's own mid price at the Keel
+   ledger, not the Blend oracle's (DEC-025 section 3.2, item C8).
+9. **CLOSED.** The formulas of `R_liq` and `R_man` are those of memo 01, with the sentence in
+   section 4 that they are not comparable with `R_A` (DEC-025 section 3.2, item C9).
+10. **CLOSED.** The field list of section 8 is what the response must be able to show
+    (DEC-025 section 3.2, item C10).
 11. **CLOSED by DEC-027, D2.** A price of 0 is no price (section 5), which makes it the
-    unpriced case and not `NO EXPOSURE`. The number is kept so that references to it hold.
-12. **`[OWNER TO CONFIRM]` Reserves of assets Keel does not monitor** (section 1): 15 of the
-    28 census reserves that hold supply, USDC among them. Statement 02 governs them and is
-    not a DEC. Whether a DEC should record it is the owner's.
+    unpriced case and not `NO EXPOSURE`.
+12. **CLOSED by DEC-028.** Reserves of assets Keel does not monitor appear in the response
+    with a `coverage` status and no verdict (section 1).
 13. **CLOSED by DEC-027, D1.** Row 1 of section 2 is stated on total supplied and not on
-    `exposure_USDC`, which DEC-025 used. The number is kept so that references to it hold.
+    `exposure_USDC`, which DEC-025 used.
 
 ---
 
@@ -276,3 +331,5 @@ DEC-003 and is not specified here.
 | Version | Change |
 |---|---|
 | 1.3.0-draft | Written, 24 November 2026, as the transcription of DEC-025 under DEC-026. New definition: the comparison of a Blend reserve's exposure with `C_max`. **Two choices are open** (`[OWNER TO CHOOSE]`, sections 3 and 5) and drafted sentences await confirmation (`[OWNER TO CONFIRM]`, section 9 items 8 to 13, of which 11 and 13 are now closed). Revised the same day after a review: row 1 of section 2 restated on supply, the bToken conversion item corrected, section 9 renumbered into order. Revised again the same day to follow DEC-027 (priced-exposure package): `exposure_USDC` exists only with a price, row 1 on total supplied, a price of 0 is no price; section 9 items 11 and 13 closed, four `[OWNER TO CONFIRM]` sentences remain (items 8, 9, 10, 12). The version stays 1.3.0-draft because the draft has not been ratified; whether a ratified change to a verdict rule bumps it is DEC-014's rule and the owner's call. No change to `08`'s formulas, no new threshold constant |
+| 1.3.0-draft (second revision) | 24 November 2026. Owner decisions recorded and applied, the version unchanged: `R_A` shown to 6 places rounded up; a fifth verdict `EXPOSURE UNPRICED` after row 3 (DEC-025 section 3.1); the bToken to underlying conversion written as a definition in section 1; the `coverage` scope of DEC-028 in sections 1, 2, 6, 7 and 8; the sentence in section 4 that `R_liq` and `R_man` are not comparable with `R_A`; `R_A` absent under `NO EXPOSURE`. Section 9 items 1 to 4, 6 to 10 and 12 closed, item 5 open. No `[OWNER TO CHOOSE]` or `[OWNER TO CONFIRM]` remains. Whether this bumps the version is DEC-014's rule and the owner's call at ratification. No change to `08`'s formulas, no new threshold constant |
+| 1.3.0-draft (third revision) | 24 November 2026. Cited DEC-025 section 3.2 in place of "owner decision of 24 November 2026" everywhere, and dropped the second non-DEC citation from the header. Section 3 now fixes the display of all three ratios (6 places, rounded up) and takes the ceiling from the exact quotient. Section 7: one `L_pool` per pool, `L_pool` minimum and maximum on the asset row, and `ledgerGap` as the largest `| L_pool − L_keel |` over the pools, with the reader unchanged. Section 8 lists `R_liq`, `R_man` and the per-pool `L_pool`. Section 9 item 5 closed, so no item is open. Version unchanged. No change to `08`'s formulas, no new threshold constant |
