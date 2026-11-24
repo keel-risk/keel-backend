@@ -97,9 +97,17 @@ errors. The oracle that pool is configured with is `CDCFT5QD...` (family B in
 
 **What this establishes:** at that time the app could not obtain prices for that pool and so
 showed no reserves. **What it does not:** why the price fetch fails (the oracle's state, a stale
-price, or a fault of the app), and whether the failure is permanent. It matters to
-DEC-025's open item, the verdict when exposure cannot be converted to USDC: a pool whose oracle
-cannot price its assets is exactly the case.
+price, or a fault of the app), and whether the failure is permanent.
+
+**A correction to what this section first said.** It first called this "exactly the case" of
+DEC-025's open item, the verdict when exposure cannot be converted to USDC. It is not. That item
+is written about Keel's own price (for example a `priceSource` of `none`), and Keel converts
+exposure at its own mid price from the Keel read, not at the pool's oracle price. A pool whose
+oracle fails does not by itself leave Keel's exposure unpriced. Of the four reserves here, two
+(the native asset and USDx, `CDIKURWH...`) are assets Keel monitors, so Keel has its own price
+for them; the other two (`CBCO65UO...`, `CBN3NCJS...`) are not among Keel's 85 assets, which is
+the separate matter of statement 02. This is a fact about the app and about that pool's oracle,
+and it is not evidence about the open item.
 
 ## 4. What this does not show
 
