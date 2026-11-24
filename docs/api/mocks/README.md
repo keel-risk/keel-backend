@@ -20,6 +20,7 @@ contract moved and the mocks did not.
 | `asset-historical.json` | A historical replay, `dataSource: hubble` |
 | `asset-list-mixed.json` | The list endpoint, three rows across three bands |
 | `history-ustry.json` | A time series with a gap in it |
+| `exposures-mixed.json` | `GET /exposures` (contract 1.10.0, no handler yet). SYNTHETIC: nine rows covering all five verdicts and all three `coverage` values. A `NOT_MONITORED` or `QUOTE_ASSET` row is a status and not an error or a zero |
 | `health.json`, `methodology.json` | The two meta endpoints |
 
 ## Four states, not two
