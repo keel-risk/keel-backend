@@ -132,6 +132,31 @@ mainnet is this version was not checked. **The label stays; Al decides any chang
 4. **The stored readings must exist.** Migration 0012 is applied only to a throwaway
    database; it is not applied to the owner's.
 
+### 4.1 Written, 24 November 2026
+
+Item 1 above has been drafted, by Claude under DEC-026, and is **not yet ratified**:
+`docs/methodology/12-exposure-comparison.md` defines the comparison and
+`docs/methodology/08-collateral.md` section 2 carries the D5 sentence. The document set
+moved to `1.3.0-draft` (DEC-014 section 10.1). Two points are not decided by this record
+and are left as `[OWNER TO CHOOSE]` in `12`: the precision and rounding of `R_A` (`12`
+section 3), and the one open item of section 3 above, with two options and a
+recommendation (`12` section 5). If the owner takes the recommended option B there, this
+record needs an amendment, because it adds a fifth verdict to section 1.5. Items 2 to 4
+are untouched. Hand-computed drafts for item 2 are in `testdata/fixtures-draft/` and are
+unverified; they are not the expected values item 2 requires.
+
+**Amended the same day, after a review of `12`.** Besides the two `[OWNER TO CHOOSE]`
+points above, `12` carries six sentences marked `[OWNER TO CONFIRM]` (its section 9, items 8
+to 13). No accepted decision states them, though each follows from this record or from a
+signed statement: the price used to convert supply to USDC, the formulas of `R_liq` and
+`R_man` (from memo 01), the field list of its section 8 (taken from section 6 of this
+record, which says it is not a decision), a price of 0 being an unpriced case, the reserves
+of assets Keel does not monitor (statement 02, which is not a DEC), and row 1 of its verdict
+table being stated on total supplied. On that last one: section 1.5 item 1 of this record
+reads "exposure = 0" and `12` reads "total supplied = 0". The two are the same whenever a
+price exists, and this record's text is unchanged. Each of the six is the owner's to confirm
+or delete. None changes a decision in sections 1 to 3.
+
 ## 5. What stays refused
 
 No ratio is stored in the `blend_*` tables (they hold raw reads only, per migration 0012).
@@ -160,3 +185,5 @@ This record is append-only from its first commit.
 | --- | --- |
 | 23 November 2026 | Record drafted as PROPOSED. No choice was accepted. Section 3 listed what was open; section 6 listed what Claude had filled in |
 | 23 November 2026 | The owner's decisions recorded from the owner's written statement; status changed to ACCEPTED with one item open. Sections 1 to 6 rewritten to match. Removed from the draft because the owner decided otherwise: a threshold N (decided: none), a floor on `C_max` (decided: none, and the floor wording rejected), Claude's four row verdict table (replaced by the owner's four verdicts), and the three items Claude had filled in (A is chosen; the aggregate reading is confirmed by the owner; the verdict wording is the owner's). Hubble before adopting decided: no. Report correction decided: yes, done. Section 2 states the February result from memo 02 as corrected the same day, and the `b_supply` fact from the contract source. The one open item is the verdict when exposure cannot be converted to USDC |
+| 24 November 2026 | Section 4.1 added. Item 1 of section 4 drafted as `12-exposure-comparison.md` and `08` section 2, not yet ratified. Two options for the open item of section 3 are in `12` section 5. No decision in sections 1 to 3 was changed |
+| 24 November 2026 | A paragraph appended to section 4.1 after a review of `12`: six drafted sentences marked `[OWNER TO CONFIRM]`, one of which restates the wording of section 1.5 item 1 (row 1 stated on total supplied). No earlier sentence was edited and no decision in sections 1 to 3 was changed |

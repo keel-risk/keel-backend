@@ -117,6 +117,7 @@ below the section it concerns, and no earlier sentence is edited or deleted.
 
 | 19 September 2026 | Section 9 added. The set has drifted off the decision in section 1 and now carries THREE versions, two of them without the `-draft` suffix. Drafted by Claude; it measures and proposes and decides nothing |
 | 25 September 2026 | Section 10 added. **Road B taken** and `1.2.0-draft` chosen, which REVERSES section 1 for the code constant only. Decided by Al in a working session; drafted and applied by Claude. Section 1 is left as written, as the zone rule requires |
+| 24 November 2026 | Section 10.1 added. The document version moved from `1.2.0-draft` to `1.3.0-draft` when `12-exposure-comparison.md` was written under DEC-025 and DEC-026. No clock was changed; the rule in section 10 was applied. Drafted and applied by Claude |
 
 ---
 
@@ -222,3 +223,19 @@ in force, and the README names the engine version the code actually carries.
 **What this does not touch.** No definition, formula, threshold or contract schema. The
 golden fixture's `1.0.2-draft` header, section 7, is still open and still RED.
 
+### 10.1 `1.3.0-draft`, 24 November 2026
+
+Section 10 says the document version moves when a definition in any methodology file is
+written or changed. One was: `12-exposure-comparison.md` is new, written to carry
+DEC-025, and `08-collateral.md` gained its section 2. So the document version is now
+**`1.3.0-draft`**. Fourteen files carry a version: the thirteen of section 10, and the
+new `12-exposure-comparison.md`. All of them read it.
+
+| Clock | Value | Changed by this |
+|---|---|---|
+| Document version | `1.3.0-draft` | yes, from `1.2.0-draft` |
+| Engine version | `1.0.8-draft` | no. No code computes the comparison yet, and the behaviour of the code that computes a stored row has not changed |
+
+Each file gained one version-history row, and the README's consolidated history gained one.
+The suffix stays: `12` sections 3 and 5 are not settled, and the thresholds in `09` are
+still chosen rather than calibrated. Cross-reference: DEC-025 section 4.1 and DEC-026.
