@@ -636,3 +636,90 @@ It does not move `methodologyVersion` in any example. The methodology set moved 
 `1.1.0-draft` on the same day and `internal/domain.MethodologyVersion` deliberately did
 not, so the examples follow the code constant exactly as section 5 of DEC-014 requires.
 DEC-015 section 4 carries the reasoning and hands the divergence to Al.
+
+---
+
+## 12. What v1.10.0 changed, 24 November 2026
+
+**Al, 2026-11-24.** Recorded from the owner's acceptance of six contract choices, made in
+discussion on 24 November 2026 after reading the draft in `docs/api/keel-openapi.yaml`.
+Claude drafted the contract and this section; the choices are Al's. Nothing above is edited.
+This section adds one endpoint and no existing path, field or enum moves.
+
+### 12.1 What was added
+
+`GET /exposures`, `operationId` `getExposures`, with the schemas `ExposureResponse`,
+`ExposureRow` (a `oneOf` of three variants), `ExposurePool`, `ExposureCaveat` and four enums,
+and the example `ExposureMixed` that generates `docs/api/mocks/exposures-mixed.json`. It is
+a minor bump and not a patch, because the contract gains a capability, on the reasoning of
+sections 8.1 and 11. The decisions it carries out are DEC-025 (sections 3.1 and 3.2),
+DEC-027 and DEC-028, whose section 4 sent the field shape here.
+
+### 12.2 The six choices
+
+1. **The path is `/exposures`.** Not `/blend/exposures`: the rule compares a Blend reserve
+   with an asset Keel measures, and the asset is the row.
+2. **The row order is `asset.code`, then `asset.issuer`, then, within a row, `poolAddress`,
+   ascending in byte order.** DEC-028 section 5 item 2 left the key to the contract. The
+   order is part of the contract so that two responses to the same inputs are identical
+   (`CLAUDE.md`, rule 2; NFR-9).
+3. **The three caveats of `12` section 6 are an array of `{code, text}`.** No record named a
+   field. A code lets a consumer branch, and the text is what must be shown beside the
+   headline (DEC-025 D6). `LIQUIDATION_TERM_ONLY` is present exactly when
+   `manipulationState` is `UNREACHABLE`. `manipulationState` (`REACHABLE`, `UNREACHABLE`,
+   `FREE_TO_MOVE`) carries the "can be moved for free" display of `12` section 4, which names
+   a display and no field.
+4. **`LedgerSeq` on a row with no Keel reading is `poolLedgerSeqMax`.** DEC-028 point 4
+   requires `LedgerSeq` on every row and no record says which ledger it is when there is no
+   Keel reading. On a `MONITORED` row it equals `keelLedgerSeq`. The alternative of omitting
+   it on the two other statuses was rejected because point 4 makes it required.
+5. **`EXCEEDS (C_max = 0)` is the verdict `EXCEEDS` with the required boolean
+   `capacityIsZero` true, not a sixth verdict value.** DEC-025 section 6 left this to the
+   contract. The verdict enum stays at five values (DEC-025 section 3.1), a consumer that
+   reads only the verdict still reads `EXCEEDS`, and the "(C_max = 0)" display is one branch
+   on one field. The rejected alternative is a sixth value `EXCEEDS_CAPACITY_ZERO`, which
+   would have made a filter on `EXCEEDS` miss the most severe case.
+6. **The examples carry `methodologyVersion` `1.3.0-draft`.** Section 5 of DEC-014 says the
+   examples follow the code constant, and the constant (`internal/domain.MethodologyVersion`)
+   is `1.0.8-draft`. This is a deliberate departure: no handler exists, the data the
+   endpoint serves is defined by `12`, and `12` is `1.3.0-draft`. When a handler is written
+   it stamps the constant, and the examples must then read what it returns. If the constant
+   has not moved by then, they move back to its value and this item is reversed by a dated
+   entry here, not edited.
+
+### 12.3 What it encodes, so a reader does not have to infer it
+
+- The asset row is discriminated by `coverage` and each variant is closed with
+  `unevaluatedProperties: false`. A `NOT_MONITORED` row that carries a verdict, and a
+  `MONITORED` row without one, are not valid. This is the property DEC-028 section 2 asks
+  for.
+- `exposureUsdc` is required and nullable on every row. Null is never 0 (DEC-027 D3).
+- Each pool row carries its own `poolLedgerSeq`. The asset row carries
+  `poolLedgerSeqMin` and `poolLedgerSeqMax`, and `ledgerGap` is the largest
+  `| poolLedgerSeq - keelLedgerSeq |` over the pools (DEC-025 section 3.2, item 1).
+- `ratioA`, `ratioLiq` and `ratioMan` are decimal strings, 6 places, rounded up from the
+  exact quotient, and the response says so in `ratioDisplay` (DEC-025 section 3.2).
+
+### 12.4 What this does not do
+
+**It does not write a handler.** None is written until the expected values of the exposure
+comparison are verified by Al and moved to `testdata/fixtures/`, which is the ordering rule
+of DEC-008. Every example is synthetic, taken from the unverified draft in
+`testdata/fixtures-draft/`, and none is an on chain reading.
+
+**It does not change the freeze conditions of section 7.** Condition 4, the questions to the
+frontend builder, is still the one condition this repository cannot close, and the new
+endpoint adds no new condition to the checklist.
+
+### 12.5 This adds an item to what the frontend builder must be told
+
+In the same message as the questions of section 6. It is a behaviour and not a field list:
+
+> **A `NOT_MONITORED` or `QUOTE_ASSET` row is a status, not an error, not an empty state and
+> not a zero.** It carries a supplied amount and no verdict. A consumer that filters or
+> counts by verdict sees `MONITORED` rows only. `ratioLiq` and `ratioMan` are not on the
+> scale of `ratioA` and must not share an axis with it. No ratio and no verdict may be
+> derived from another field: the verdict is final and `ratioA` is a display.
+
+This is the same class of damage as sections 1 and 11.4: nothing fails and the number still
+renders. Only its meaning is wrong.

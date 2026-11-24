@@ -119,6 +119,94 @@ mainnet is this version was not checked. **The label stays; Al decides any chang
   mid price because `priceSource` is "none". No verdict is specified for it. The four in
   section 1.5 are not to be stretched to cover it.
 
+### 3.1 Closed, 24 November 2026 (amendment)
+
+**Al, 2026-11-24.** The item above is closed with option B, and one definition is added to
+D1. The text of section 3 above is not edited; it describes the record as it stood on
+23 November. Read this subsection together with it.
+
+1. **A fifth verdict, `EXPOSURE UNPRICED`.** It sits after item 3 and before item 4 of the
+   order in section 1.5, so the order is now: `NO EXPOSURE`, `UNKNOWN`,
+   `EXCEEDS (C_max = 0)`, `EXPOSURE UNPRICED`, then `EXCEEDS` or `WITHIN`. The first match
+   still wins.
+   - It is reached only by a reserve that has supply, a positive `C_max`, and no price. A
+     price of 0 is no price (DEC-027 D2).
+   - `exposure_USDC` and `R_A` are absent (DEC-027 D3). The supplied amount in units of the
+     asset is still shown.
+   - It applies only to a row whose `coverage` is `MONITORED` (DEC-028). A row that is
+     `QUOTE_ASSET` or `NOT_MONITORED` has no verdict at all, so it cannot be unpriced.
+   - Case with no price and no `C_max`: item 2 of section 1.5 (`C_max` absent) comes first
+     and wins, so the verdict is `UNKNOWN`. Item 4 here is never reached.
+   - **Option A rejected: reuse `UNKNOWN` and add a reason field.** It stretches the meaning
+     of `UNKNOWN`, which today says "Keel did not produce a capacity figure", and section 3
+     above forbids stretching the verdicts. A reader who looks only at the verdict could not
+     tell a missing `C_max` from a missing price, and those call for different responses.
+   - The cost is accepted: one more value in the contract enum, and one more for the
+     frontend to handle.
+2. **D1 is completed by a conversion definition.** Blend's reserve `b_supply` is counted in
+   bTokens. Underlying units are `floor(b_supply × b_rate / 10^12)` in the token's smallest
+   unit, **rounded down**, and then written in whole tokens. This is a methodology
+   definition and not a reading detail, because a cross-check against the pool contract's
+   own getters can only agree if the rounding rule is written down. It moves `exposure_USDC`
+   by at most one smallest unit of the token per reserve, before the price. A borrowed
+   amount is not used by this rule.
+
+### 3.2 Decided, 24 November 2026 (amendment): ledgers per pool, the display of the raw ratios, and the recording of seven earlier items
+
+**Al, 2026-11-24.** Recorded from the owner's written statement of that date. Text above
+is not edited. This subsection is read together with sections 1.4, 3.1 and 4.1, and it
+introduces no new DEC number.
+
+**Three decisions.**
+
+1. **Pools are read at different ledgers, and each pool row carries its own `L_pool`.**
+   Reserves of the twelve pools are read one pool after the other, and each RPC call
+   takes its own `latestLedger`, so consistency holds per pool and not across pools
+   (decision sheet `sow-2-d1-week1-05-decision-sheet.md` section G, item 5). The decision:
+   - every per-pool row shows its own `L_pool`;
+   - the asset row shows `L_pool` minimum and `L_pool` maximum over the pools that hold the
+     asset;
+   - `ledgerGap = max over pools p of | L_pool,p − L_keel |`, an integer count of ledgers;
+   - the reader (`internal/blend`) is **not changed**.
+
+   This closes `12` section 9 item 5 (the owner's item B5, which said it stays open until
+   the reader was checked; the check is in the decision sheet, section G). It reads D3
+   (section 1.4) as "both ledger numbers and the gap" with "the pool ledger" meaning one
+   number per pool row. D3's rule that there is no threshold N, no refusal and no flag is
+   unchanged. Not adopted, and both are options the decision sheet named: changing the reader
+   so that all pools are read at one ledger, and showing one headline `L_pool` (the pool
+   furthest from `L_keel`).
+2. **`R_liq` and `R_man` use the display rule of `R_A`:** 6 decimal places, rounded up
+   (ceiling), the rule of the owner's item A1 (option P1). A1 was stated in `12` section 3
+   and in the decision sheet but in no record; it is restated here because this item
+   extends it. The number of places is chosen, not calibrated. This replaces the sentence
+   in `12` section 3 that left the rounding of the two raw ratios undecided.
+3. **The ceiling of all three ratios is taken from the exact quotient, never from an
+   intermediate that was already rounded.** A division at the default precision of the
+   decimal library followed by a ceiling to 6 places can show `1.000000` beside `EXCEEDS`
+   for a ratio such as 1 + 1e-20, because the quotient has already lost the excess before
+   the ceiling sees it. The displayed `R_A` must never read 1.000000 or less beside
+   `EXCEEDS`, and the same discipline applies to `R_liq` and `R_man`. The verdict is still
+   decided by comparing `exposure_USDC` with `C_max` exactly (`12` section 3), and the
+   displayed ratio is never an input to it.
+
+**Seven earlier items, recorded here because no DEC stated them.** The text was in `12` and
+in the decision sheet section G, which cites itself as the only record. They are the
+owner's decisions of 24 November 2026:
+
+| Item | Decision |
+| --- | --- |
+| B3a | The unpriced row (`EXPOSURE UNPRICED`) sits after item 3 and before item 4 of section 1.5. Already the order stated in section 3.1 item 1 |
+| B3b | When the two terms of `C_max` are equal, the binding term named is liquidation, because it is the term that always exists. Both terms are still reported separately, so the tie is visible |
+| B6 | `ledgerGap` is an absolute value, and both ledger numbers are always shown, so the direction is recoverable. Item 1 above extends it to the maximum over pools |
+| B7 | `R_A` under `NO EXPOSURE` is absent. It exists only when item 4 of section 1.5 is reached, even when `C_max` is positive and the ratio would compute to 0 |
+| C8 | The price that converts supply to USDC is Keel's own mid price at the Keel ledger, not the price of the oracle a Blend pool is configured with |
+| C9 | `R_liq = exposure_USDC / D_sell(δ_liquidation)` and `R_man = exposure_USDC / MC_orderbookOnly(δ_critical)`, the formulas of memo 01 section 3. They are not comparable with `R_A`, because `h` and `m` separate them, and must not be shown on the same scale |
+| C10 | The field list of `12` section 8 is what the response must be able to show. It is transcribed from section 6 of this record, which section 6 itself says is not a decision, and the owner confirms it as that statement |
+
+None of the three decisions or seven items changes a formula, a threshold or a verdict
+row. A2 and B4 are in section 3.1. The owner's item A1 is restated in item 2 above.
+
 ## 4. What it needs before it can be built
 
 1. **Al writes the definition in `docs/methodology/`** (RED), including the sentence in
@@ -188,3 +276,5 @@ This record is append-only from its first commit.
 | 24 November 2026 | Section 4.1 added. Item 1 of section 4 drafted as `12-exposure-comparison.md` and `08` section 2, not yet ratified. Two options for the open item of section 3 are in `12` section 5. No decision in sections 1 to 3 was changed |
 | 24 November 2026 | A paragraph appended to section 4.1 after a review of `12`: six drafted sentences marked `[OWNER TO CONFIRM]`, one of which restates the wording of section 1.5 item 1 (row 1 stated on total supplied). No earlier sentence was edited and no decision in sections 1 to 3 was changed |
 | 24 November 2026 | DEC-027 amends section 1.5 item 1: row 1 is evaluated on total supplied across the asset's pools and not on exposure, a price of 0 is treated as no price, and exposure exists only when a price exists. Read item 1 together with DEC-027. No sentence of this record was edited |
+| 24 November 2026 | Section 3.1 added. The open item of section 3 is closed with option B: a fifth verdict, `EXPOSURE UNPRICED`, between items 3 and 4 of section 1.5, only for `coverage` = `MONITORED` (DEC-028). Option A (reuse `UNKNOWN` with a reason) rejected. D1 completed by the bToken to underlying definition, `floor(b_supply × b_rate / 10^12)`. The status line, sections 1 to 3 and section 4.1 are not edited: "four verdicts" in sections 1.5 and 6 and "one item open" in the status line describe the record as of 23 and 24 November and are read together with section 3.1 |
+| 24 November 2026 | Section 3.2 added, no new DEC number. Per-pool `L_pool`, asset level `L_pool` minimum and maximum, and `ledgerGap` as the maximum over pools, with the reader unchanged (closes `12` section 9 item 5). `R_liq` and `R_man` shown to 6 places rounded up. The ceiling of all three ratios taken from the exact quotient. Items B3a, B3b, B6, B7, C8, C9 and C10 recorded, which no DEC had stated. No earlier sentence was edited |
