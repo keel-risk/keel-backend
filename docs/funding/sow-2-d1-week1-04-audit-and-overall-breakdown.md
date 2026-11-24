@@ -123,3 +123,24 @@ partly exist.
 3. Approve the classification table and decide the taxonomy.
 4. Start D2 and D3, which are untouched and are 12 of the 26 requirements counted here.
 5. The interviews, which are not code.
+
+## 7. Addendum, 24 November 2026: stored on the owner's database
+
+After the owner ran `make up && make migrate` (migration 0012 applied, 11 already present),
+`keel blend` was run against that database (`localhost:5433`, database `keel`).
+
+| Check | Result |
+|---|---|
+| Pass | 12 pools read, 0 failed, 0 on an inconsistent ledger, ledgers 65645424 to 65645432 |
+| `blend_pool_readings` | 12 rows, 12 distinct pools, all `ledger_consistent`, all methodology `1.0.8-draft` |
+| `blend_reserve_readings` | 53 rows over 17 distinct assets, 0 without a ledger, 0 whose ledger differs from its pool's |
+| Amount columns | `numeric` |
+| `runs` | one `blend` run (id 141), 12 ok, 0 failed, finished |
+
+**Effect on the scores.** Requirement 5 moves from 0.75 to 1, so Deliverable 1 is **8.0 of 14,
+57%**. Week 1 planned work is 3.5 of 5 (70%), or 87.5% leaving out the interviews; the three
+named outputs are 1.75 of 3 (58%). The overall range stays about 14 to 21 percent, because the
+unbuilt items dominate. Statement 01 still says 12 pools and is unchanged.
+
+What this does not show: the run is a single pass, not scheduled, and the pools are all
+inactive, so every reading is of a market with no live lending.
