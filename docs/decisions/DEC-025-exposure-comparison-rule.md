@@ -207,6 +207,77 @@ owner's decisions of 24 November 2026:
 None of the three decisions or seven items changes a formula, a threshold or a verdict
 row. A2 and B4 are in section 3.1. The owner's item A1 is restated in item 2 above.
 
+### 3.3 Decided, 24 November 2026 (amendment): when the raw ratios exist
+
+**Al, 2026-11-24.** A review of `12` after section 3.2 found that no record says on which
+verdict rows `R_liq` and `R_man` exist. Section 3.2 item B7 and `12` section 2 fix only
+`R_A` ("exists only when item 4 of section 1.5 is reached"), and `12` section 8 said a
+ratio is absent "when no verdict row that produces a ratio was reached", which a reader can
+take for all three ratios. Text above is not edited. This subsection is read together with
+sections 1.5, 1.7, 3.2 and 6, and it introduces no new DEC number.
+
+**The decision.** `R_liq` and `R_man` do not depend on which verdict row was reached. Each
+exists when, and only when:
+
+1. `exposure_USDC` exists and is greater than 0 (it exists only with a price, DEC-027 D3);
+2. its denominator, `D_sell(δ_liquidation)` for `R_liq` and `MC_orderbookOnly(δ_critical)`
+   for `R_man`, exists and is greater than 0.
+
+`R_man` is also absent when the manipulation term is unreachable, as section 1.5 and
+section 6 already say. A ratio whose denominator is 0 is shown categorically, and "can be
+moved for free" for a manipulation cost of 0 with `reachable` true, as section 1.5 says.
+
+**What follows for each row of section 1.5, with section 3.1 item 1:**
+
+| Row | `R_A` | `R_liq` and `R_man` |
+| --- | --- | --- |
+| 1 `NO EXPOSURE` | absent (item B7) | absent: `exposure_USDC` is 0, or absent when there is no price |
+| 2 `UNKNOWN` | absent | exist only if their denominators exist. Row 2 says Keel did not produce a capacity figure, and whether `D_sell` exists on its own for such a row is a contract matter this record does not decide. Where it does not exist, the ratio is absent by item 2 |
+| 3 `EXCEEDS (C_max = 0)` | absent, "no ratio" in section 1.5 item 3 | exist when item 1 and 2 hold. `R_liq` can exist while `C_max` is 0 |
+| `EXPOSURE UNPRICED` | absent | absent: there is no `exposure_USDC` |
+| 4 `EXCEEDS` or `WITHIN` | shown | exist when item 1 and 2 hold |
+
+"No ratio" in section 1.5 item 3 is read as `R_A`. `R_A` is unchanged: it exists only at
+item 4. The absence rule of `12` section 8 is stated by the two conditions above and not by
+the verdict row.
+
+**Alternative rejected: the raw ratios exist only at item 4.** It is the simpler rule, and
+it hides `R_liq` in the one case where it is most informative: a reserve with supply and a
+`C_max` of 0, where `R_liq` says how large the exposure is against the sell depth that
+`C_max` was built from. It would also make the shown figures depend on a verdict, and
+section 1.1 says the raw ratios are information and not part of the verdict.
+
+**Not changed:** the formulas (item C9), the display rule (item 2 of section 3.2), the
+verdict order and the verdict itself. No threshold is introduced.
+
+### 3.4 Decided, 28 November 2026 (amendment): the unreachable manipulation term, and caveat 2 without `C_max`
+
+**Al, 2026-11-28.** Two points the DEC-029 review of the draft fixture found that no record
+decides (the clean-room evaluator's ambiguity A3, and the draft's verification item 10).
+Text above is not edited. This subsection is read together with sections 1.1, 1.7 and 3.3,
+and it introduces no new DEC number.
+
+1. **The manipulation term is reported as absent when it is unreachable.** `08-collateral.md`
+   section 1 says the term "was not applied", and section 1.1 here names liquidation as the
+   binding term in that case. "Both terms are reported separately" (`12` section 4) therefore
+   applies when both terms exist. When the manipulation target is unreachable, the reported
+   manipulation term is absent, not the product `MC_orderbookOnly(δ_critical) × m`. Caveat 2
+   (section 1.7) says why.
+   - Rejected: show the product beside an unreachable flag. `08` section 1 says multiplying an
+     unreachable `MC` by `m` "produces a meaningless number", and a figure shown beside the
+     headline is read as a figure.
+2. **Caveat 2 is not shown when `C_max` is absent**, with the reason recorded here. Caveat 2
+   states that the verdict comes from the liquidation term only. Where no `C_max` was produced
+   there is no liquidation term and no reachability figure, so the statement has nothing to be
+   true of. Caveats 1 and 3 are shown as on every `MONITORED` row. This covers a row-2
+   `UNKNOWN` row and a `NO EXPOSURE` row whose `C_max` is absent.
+   - Rejected: show caveat 2. It would assert that a verdict came from a term that does not
+     exist.
+   - Not decided here: whether the response carries a separate reason field for the absence.
+     That is a contract matter under DEC-003; the reason is this subsection.
+
+Neither point changes a formula, a threshold or a verdict row.
+
 ## 4. What it needs before it can be built
 
 1. **Al writes the definition in `docs/methodology/`** (RED), including the sentence in
@@ -278,3 +349,6 @@ This record is append-only from its first commit.
 | 24 November 2026 | DEC-027 amends section 1.5 item 1: row 1 is evaluated on total supplied across the asset's pools and not on exposure, a price of 0 is treated as no price, and exposure exists only when a price exists. Read item 1 together with DEC-027. No sentence of this record was edited |
 | 24 November 2026 | Section 3.1 added. The open item of section 3 is closed with option B: a fifth verdict, `EXPOSURE UNPRICED`, between items 3 and 4 of section 1.5, only for `coverage` = `MONITORED` (DEC-028). Option A (reuse `UNKNOWN` with a reason) rejected. D1 completed by the bToken to underlying definition, `floor(b_supply × b_rate / 10^12)`. The status line, sections 1 to 3 and section 4.1 are not edited: "four verdicts" in sections 1.5 and 6 and "one item open" in the status line describe the record as of 23 and 24 November and are read together with section 3.1 |
 | 24 November 2026 | Section 3.2 added, no new DEC number. Per-pool `L_pool`, asset level `L_pool` minimum and maximum, and `ledgerGap` as the maximum over pools, with the reader unchanged (closes `12` section 9 item 5). `R_liq` and `R_man` shown to 6 places rounded up. The ceiling of all three ratios taken from the exact quotient. Items B3a, B3b, B6, B7, C8, C9 and C10 recorded, which no DEC had stated. No earlier sentence was edited |
+| 24 November 2026 | Section 3.3 added, no new DEC number. `R_liq` and `R_man` exist when `exposure_USDC` exists and is above 0 and their denominator exists and is above 0, whichever verdict row was reached (so `R_liq` can exist under `EXCEEDS (C_max = 0)` and cannot under `NO EXPOSURE` or `EXPOSURE UNPRICED`). `R_A` is unchanged (item B7). Alternative rejected: the raw ratios only at item 4. No earlier sentence was edited |
+| 28 November 2026 | Section 3.4 added, no new DEC number. The manipulation term is reported as absent when unreachable; caveat 2 is not shown when `C_max` is absent, with the reason recorded. Found by the DEC-029 review of the draft fixture. No earlier sentence was edited |
+| 28 November 2026 | The point section 3.4 item 2 left to the contract is settled in DEC-003 section 13: the response carries the reason in `caveatsNotShown` (contract 1.11.0). No sentence of this record was edited |

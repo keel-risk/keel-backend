@@ -104,3 +104,13 @@ Only the full package is correct on both sides.
 ## Reversal
 
 None. This is the first decision on section 9 items 11 and 13.
+
+## Amendment history
+
+This record is append-only from its first commit (`e6433e3`). An amendment adds a row here
+and, where needed, text below the section it concerns. No earlier sentence is edited or
+deleted.
+
+| Date | Amendment |
+| --- | --- |
+| 24 November 2026 | The number is confirmed: DEC-027 was free in the working tree when this record was committed, and `12` cites it, so the header's "Renumber if taken" no longer applies. It is kept as written. The scope paragraph's "YELLOW under DEC-026" holds once DEC-026 is in force, which is when its section 3 is applied to `CLAUDE.md`. |

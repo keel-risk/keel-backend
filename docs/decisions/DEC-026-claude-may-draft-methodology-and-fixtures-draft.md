@@ -1,8 +1,10 @@
 # DEC-026: Claude may draft in `docs/methodology/`, and unverified fixtures go to `testdata/fixtures-draft/`
 
-**Status:** **PROPOSED, 2026-11-24. Not in force until the owner accepts it and applies
-section 3 to `CLAUDE.md`.** Drafted by Claude at the owner's request. Claude does not
-create or reverse a decision, so every choice below is marked as the owner's to make.
+**Status:** **ACCEPTED by Al, 2026-11-24: option A of section 2.1, with the rule of
+section 2.3, and a review on 20 December 2026 (section 7).** In force from the commit
+that carries the section 3 rows in `CLAUDE.md` (section 7 item 5).
+Drafted by Claude at the owner's request. The status line of the first commit is kept
+verbatim in section 7.
 **Date drafted:** 2026-11-24
 **Kind:** Zone change. It loosens one row (`docs/methodology/`) and adds one row
 (`testdata/fixtures-draft/`). It changes no formula, no threshold and no `.claude/` rule.
@@ -87,3 +89,36 @@ This record is append-only from its first commit.
 | Date | Amendment |
 | --- | --- |
 | 24 November 2026 | Accepted |
+| 24 November 2026 | Section 7 added: the option taken, the review point, and the status line of the first commit. Header status rewritten to name the option, because the edited line read "ACCEPTED ... Not in force until the owner accepts it" |
+| 24 November 2026 | Section 3 applied to `CLAUDE.md` by Al, with rows for `internal/blend` and `docs/funding/`; the `docs/context/` sentence corrected by Claude on Al's instruction. Section 7 item 5 and the header updated. In force from the commit that carries the rows |
+
+## 7. Acceptance, 24 November 2026
+
+**Al, 24 November 2026. Option A of section 2.1 is taken, with the rule of section 2.3,
+and section 2.2 as written.** The row "Accepted" in section 6 said that much without naming
+the option. This section names it, because "accepted" without saying to what is the failure
+DEC-016 and DEC-018 recorded.
+
+1. `docs/methodology/` is YELLOW under the rule of section 2.3.
+2. `testdata/fixtures-draft/` is YELLOW as section 2.2 states it.
+3. **Review on 20 December 2026**, the end of SOW 2 counted from 21 November 2026, when the
+   work began. The rows stay in force until Al decides otherwise: the review is a decision
+   to make, not an expiry. A loosening made for one sprint should not become permanent only
+   because nobody looked at it again.
+4. **The reason recorded.** Option B depends on judging "transcription" sentence by sentence
+   (section 2.1), and SOW 2 is one builder over thirty days. That option A also matches what
+   had already happened, `12` having been drafted before this record was in force, is noted
+   here and is not the reason.
+5. **Section 3 applied by Al, 24 November 2026**, with two further rows that P2-9 reported as
+   unowned: `internal/blend` and `docs/funding/`. The `docs/context/` sentence that still
+   called `docs/methodology/` red was corrected by Claude on Al's explicit instruction. The
+   allow rules for `testdata/fixtures-draft/**` in `.claude/settings.json` are committed with
+   the rows. The probe of
+   section 5 is `P2-29` in `scripts/audit-verification.sh`, added by Claude the same day as
+   a tightening.
+
+The status line of this record's first commit, verbatim:
+
+> **Status:** **PROPOSED, 2026-11-24. Not in force until the owner accepts it and applies
+> section 3 to `CLAUDE.md`.** Drafted by Claude at the owner's request. Claude does not
+> create or reverse a decision, so every choice below is marked as the owner's to make.
