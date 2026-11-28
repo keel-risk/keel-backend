@@ -1,6 +1,10 @@
-# DRAFT fixture: the exposure comparison rule (UNVERIFIED)
+# Fixture: the exposure comparison rule
 
-**Status:** **DRAFT. NOT A FIXTURE. NO NUMBER BELOW HAS BEEN VERIFIED BY AL.**
+**Status:** **Verified under DEC-029: evaluators A and B, owner review by Al on 2026-11-28.**
+Evaluator A sha256 b4bf73d3eaac14bcc438413e34efc3aca416223261ef85fccd86d9ff9e508fb5.
+Evaluator B sha256 e14311e0b2a01ecac8f421b0d7811da822009ee67a66562b5709b9fda59d8962.
+Differences found: 0 of 439 stated fields, so none to resolve. Fields the draft did not state:
+112, written in the last section.
 **MethodologyVersion:** 1.3.0-draft (`docs/methodology/12-exposure-comparison.md`)
 **Source:** SYNTHETIC. These are round numbers chosen to make every step checkable by
 hand. None is an on-chain reading, and none is copied from memo 01 or memo 02.
@@ -12,14 +16,15 @@ three `coverage` values. Cases 9, 10, 11 and 11b are new. Revised a third time a
 section 3.2: `R_liq` and `R_man` are shown to 6 places rounded up like `R_A`, the ceiling of
 all three is taken from the exact quotient, and `ledgerGap` is the largest
 `| L_pool − L_keel |` over the pools. Cases 1d and 7d are new, and the display of `R_liq`
-and `R_man` is added to cases 1, 1b, 1c and 9.
+and `R_man` is added to cases 1, 1b, 1c and 9. Revised a fourth time after DEC-025 section 3.3
+(when `R_liq` and `R_man` exist) and a review that found the cases incomplete: every case now
+states the binding term, the caveats and the ledgers, or says why one is absent. Cases 12,
+12b, 13, 14 and 10b are new.
 
-**What this file is and is not.** It is a worked example for Al to recompute. Claude chose
-the inputs and Claude read the rule, so these numbers are **not independent** of Claude's
-reading of it. They become expected values only when Al has recomputed each one himself,
-from the rule and not from this file, and has moved the file to `testdata/fixtures/`
-himself. Until then the ordering rule of `CLAUDE.md` is not satisfied by this file, and
-no function may be written against it. Nothing in `internal/` may read this directory.
+**What this file is.** A worked example of the exposure comparison rule, with synthetic round
+numbers. Claude wrote the inputs and the first reading of the rule; two separate evaluators and
+the owner's review checked it (DEC-029). The expected values below are the ones a function
+must meet. They are never adjusted to match code.
 
 **Display rounding.** `R_A`, `R_liq` and `R_man` are each shown to 6 decimal places, rounded
 up (ceiling) **from the exact quotient** (`12` section 3, DEC-025 section 3.2). The verdict
@@ -43,6 +48,14 @@ exposure_USDC = Σ over pools ( supplied_p × P_mid )   only if P_mid exists and
 R_A = exposure_USDC / C_max                           only if row 4 of 12 section 2 is reached
 R_liq = exposure_USDC / D_sell(0.10)       R_man = exposure_USDC / MC_ob(0.5)
 ```
+
+`R_liq` and `R_man` exist when `exposure_USDC` exists and is above 0 and their denominator
+exists and is above 0, whichever verdict row was reached (DEC-025 section 3.3). `R_man` is
+also absent when the manipulation term is unreachable. `R_A` exists only at row 4.
+
+The binding term is named whenever `C_max` exists, and not otherwise (`12` section 4).
+Caveats 1 and 3 are shown on every `MONITORED` row. Caveat 2 is shown when the manipulation
+term is unreachable (`12` section 6).
 
 `supplied_p` is taken as already in units of the asset (`12` section 1: the conversion
 `floor(b_supply × b_rate / 10^12)` happens before this rule). Default ledgers unless a case
@@ -103,7 +116,7 @@ shown, 6 places rounded up: R_liq 0.50000000005 -> 0.500001
 
 **Expected:** `EXCEEDS`. `R_A` shown `1.000001`, `R_liq` shown `0.500001`, `R_man` shown
 `0.156251`. The displayed ratio is above 1 beside `EXCEEDS`, which is the property of `12`
-section 3.
+section 3. Binding term liquidation, caveats 1 and 3 (reachable), `ledgerGap` 3, as case 1.
 
 ## Case 1c: just below 1
 
@@ -123,7 +136,8 @@ shown, 6 places rounded up: R_liq 0.49999999995 -> 0.500000
 
 **Expected:** `WITHIN`. `R_A` shown `1.000000`, `R_liq` shown `0.500000`, `R_man` shown
 `0.156250`. A displayed 1 beside `WITHIN` is correct here, and it is the cost of rounding up
-named in `12` section 3.
+named in `12` section 3. Binding term liquidation, caveats 1 and 3 (reachable), `ledgerGap` 3,
+as case 1.
 
 ## Case 1d: above 1 by less than the default division precision
 
@@ -200,19 +214,20 @@ D_sell × h    = 1000 × 0.5             = 500
 MC_ob × m     = 0 × 0.25               = 0
 C_max         = min(500, 0)            = 0              binding: manipulation
 row 3 matches
-R_liq         = 200 / 1000             = 0.2
+R_liq         = 200 / 1000             = 0.2     (exposure 200 > 0 and D_sell 1000 > 0, so it exists: DEC-025 section 3.3)
 R_man         : denominator 0, absent
 ```
 
-**Expected:** `EXCEEDS (C_max = 0)`. `R_A` absent. `R_liq` = 0.2. `R_man` shown as "can be
-moved for free", not as a ratio. Binding term manipulation. Caveats 1 and 3 shown; caveat 2
+**Expected:** `EXCEEDS (C_max = 0)`. `R_A` absent. `R_liq` exists, shown `0.200000`. `R_man`
+shown as "can be moved for free", not as a ratio. Binding term manipulation. Caveats 1 and 3 shown; caveat 2
 not shown.
 
 ---
 
 ## Case 3: `C_max` absent (nil)
 
-**Input:** pool A supplied 100, `P_mid` = 2, no `C_max` was produced for the asset.
+**Input:** pool A supplied 100, `P_mid` = 2, no `C_max` was produced for the asset, and no
+`D_sell` or `MC_ob` either.
 
 ```
 total supplied 100 is not 0            row 1 does not match
@@ -220,8 +235,11 @@ C_max is absent                        row 2 matches
 exposure_USDC = 100 × 2 = 200          (a price exists, so the figure exists)
 ```
 
-**Expected:** `UNKNOWN`. Not `EXCEEDS`, not `WITHIN`. `R_A` absent. No binding term.
-`exposure_USDC` shown as 200, labelled upper bound.
+**Expected:** `UNKNOWN`. Not `EXCEEDS`, not `WITHIN`. `R_A` absent. No binding term (there
+is no `C_max`, so no term to name). `R_liq` and `R_man` absent: their denominators do not
+exist (DEC-025 section 3.3). `exposure_USDC` shown as 200, labelled upper bound. Caveats 1
+and 3 shown. **Caveat 2 not shown**: with no `C_max` there is no liquidation term and no
+reachability figure (DEC-025 section 3.4, item 2). `ledgerGap` 3.
 
 ---
 
@@ -239,8 +257,11 @@ C_max         = min(3000, 5000)   = 3000       (shown beside the verdict)
 row 4 was not reached, so R_A is not produced
 ```
 
-**Expected:** `NO EXPOSURE`, `C_max` 3000 shown. **`R_A` absent**, although 0 / 3000 would
-compute to 0 (`12` section 2: `R_A` exists only when row 4 is reached).
+**Expected:** `NO EXPOSURE`, `C_max` 3000 shown, binding term liquidation (3000 < 5000).
+**`R_A` absent**, although 0 / 3000 would compute to 0 (`12` section 2: `R_A` exists only
+when row 4 is reached). **`R_liq` and `R_man` absent**, although both denominators are
+positive, because `exposure_USDC` is 0 (DEC-025 section 3.3 item 1). Caveats 1 and 3 shown,
+caveat 2 not (reachable). `ledgerGap` 3.
 
 ## Case 5: exposure is 0 and `C_max` is 0 at once
 
@@ -251,8 +272,9 @@ total supplied = 0      row 1 matches, and it is first
 C_max         = 0 × 0.5 = 0            row 3 would also match, and does not win
 ```
 
-**Expected:** `NO EXPOSURE`, `C_max` 0 shown beside it. Not `EXCEEDS (C_max = 0)`. `R_A`
-absent.
+**Expected:** `NO EXPOSURE`, `C_max` 0 shown beside it. Not `EXCEEDS (C_max = 0)`. `R_A`,
+`R_liq` and `R_man` absent (exposure 0, and `D_sell` 0). Binding term liquidation. Caveats 1,
+2 and 3 shown (unreachable). `ledgerGap` 3.
 
 ## Case 5b: exposure is 0 and `C_max` is absent
 
@@ -262,7 +284,9 @@ absent.
 total supplied = 0      row 1 matches, and it is first, so row 2 does not apply
 ```
 
-**Expected:** `NO EXPOSURE`. `C_max` shown as absent, not as 0. `R_A` absent.
+**Expected:** `NO EXPOSURE`. `C_max` shown as absent, not as 0. `R_A`, `R_liq` and `R_man`
+absent. No binding term (no `C_max`). Caveats 1 and 3 shown, caveat 2 not shown (as case 3,
+DEC-025 section 3.4, item 2). `ledgerGap` 3.
 
 ---
 
@@ -279,7 +303,9 @@ C_max           = 0                          row 1 no, row 2 no, row 3 yes
 ```
 
 **Expected:** `EXCEEDS (C_max = 0)` for the asset. The per-pool rows show exposure 60 and
-exposure 140 and **no verdict**. `R_A` absent.
+exposure 140 and **no verdict**, no `C_max`, no ratio and no caveat. `R_A` absent. `R_liq`
+absent (denominator 0) and `R_man` absent (unreachable). Binding term liquidation. Caveats 1,
+2 and 3 shown on the asset row. `ledgerGap` 3.
 
 ---
 
@@ -356,7 +382,8 @@ exposure_USDC: no price, so absent (DEC-027 D3)
 ```
 
 **Expected:** `EXPOSURE UNPRICED`. `exposure_USDC` absent and not 0, `R_A` absent, `R_liq`
-and `R_man` absent, supplied 100 shown.
+and `R_man` absent (no exposure), supplied 100 shown. Binding term liquidation (`C_max`
+exists and is 3000). Caveats 1 and 3 shown, caveat 2 not (reachable). `ledgerGap` 3.
 
 | Sub-case | Input change | Expected |
 |---|---|---|
@@ -379,7 +406,8 @@ exposure_USDC: no price, so absent and not 0 (DEC-027 D3)
 ```
 
 **Expected:** `EXPOSURE UNPRICED`. **Not** `NO EXPOSURE`, and not `WITHIN`. `exposure_USDC`
-absent, `R_A` absent, supplied 100 shown.
+absent, `R_A`, `R_liq` and `R_man` absent, supplied 100 shown. Binding term liquidation,
+caveats 1 and 3, `ledgerGap` 3.
 
 ## Case 8e: no price and no `C_max`
 
@@ -391,7 +419,8 @@ row 2: C_max is absent                                  matches, and it comes be
 ```
 
 **Expected:** `UNKNOWN`. Not `EXPOSURE UNPRICED`. `exposure_USDC` absent (no price),
-supplied 100 shown.
+supplied 100 shown. No binding term, no ratio. Caveats 1 and 3 shown, caveat 2 not shown
+(as case 3, DEC-025 section 3.4, item 2).
 
 ---
 
@@ -417,7 +446,9 @@ R_man         = 1000 / 8000             = 0.125
 **Expected:** `WITHIN`. `R_A` shown `0.500000`. Binding term **liquidation**, and both terms
 are reported separately as 2000 and 2000, so the tie is visible. `R_liq` 0.25 and `R_man`
 0.125 are not on the same scale as `R_A` (`12` section 4): `R_A` is 0.5 and `R_liq` is
-0.25, and the factor 2 between them is `1 / h`. Shown, 6 places rounded up: `R_A` `0.500000`,
+0.25. The factor 2 between them is `1 / h`, but only because liquidation is the binding
+term here. It is not a general relation: case 12 has manipulation binding, and there `R_A`
+is `R_man / m`. Caveats 1 and 3 shown, caveat 2 not (reachable), `ledgerGap` 3. Shown, 6 places rounded up: `R_A` `0.500000`,
 `R_liq` `0.250000`, `R_man` `0.125000` (exact values with 6 decimals or fewer).
 
 ---
@@ -472,9 +503,110 @@ coverage = NOT_MONITORED
 **Expected:** `coverage` `NOT_MONITORED`, not `QUOTE_ASSET`. Fields as in case 10, with
 supplied 5000000.
 
+## Case 12: manipulation is the binding term, at row 4
+
+**Input:** pool A supplied 300, `P_mid` = 2, `D_sell(0.10)` = 10000, `MC_ob(0.5)` = 8000,
+Reachable = true.
+
+```
+exposure_USDC = 300 × 2                 = 600
+D_sell × h    = 10000 × 0.5             = 5000          liquidation term
+MC_ob × m     = 8000 × 0.25             = 2000          manipulation term
+C_max         = min(5000, 2000)         = 2000          binding: manipulation
+exposure (600) <= C_max (2000)          -> row 4, WITHIN
+R_A           = 600 / 2000              = 0.3
+R_liq         = 600 / 10000             = 0.06
+R_man         = 600 / 8000              = 0.075
+```
+
+**Expected:** `WITHIN`. Binding term **manipulation**. `R_A` shown `0.300000`, `R_liq`
+`0.060000`, `R_man` `0.075000` (exact values with 6 decimals or fewer). Here `R_A` is
+`R_man / m` (0.075 / 0.25), not `R_liq / h`, which shows the raw ratios are not on the scale
+of `R_A`. Caveats 1 and 3 shown, caveat 2 not (reachable). `ledgerGap` 3.
+
+## Case 12b: manipulation unreachable, at row 4
+
+**Input:** pool A supplied 1500, `P_mid` = 2, `D_sell(0.10)` = 4000, Reachable = false.
+
+```
+exposure_USDC = 1500 × 2                = 3000
+C_max         = D_sell × h = 4000 × 0.5 = 2000          binding: liquidation (unreachable)
+exposure (3000) > C_max (2000)          -> row 4, EXCEEDS
+R_A           = 3000 / 2000             = 1.5
+R_liq         = 3000 / 4000             = 0.75
+R_man         : the manipulation term is unreachable, absent
+```
+
+**Expected:** `EXCEEDS`. `R_A` shown `1.500000`, `R_liq` `0.750000`, `R_man` absent. Binding
+term liquidation. **Caveats 1, 2 and 3 all shown beside `EXCEEDS`**: caveat 2, that the
+verdict comes from the liquidation term only, appears at row 4 and not only at row 3.
+`ledgerGap` 3.
+
+## Case 13: a very large `R_A` is shown as it is
+
+**Input:** pool A supplied 161000000, `P_mid` = 1, `D_sell(0.10)` = 2, `MC_ob(0.5)` = 8,
+Reachable = true.
+
+```
+exposure_USDC = 161000000 × 1           = 161000000
+D_sell × h    = 2 × 0.5                 = 1
+MC_ob × m     = 8 × 0.25                = 2
+C_max         = min(1, 2)               = 1             binding: liquidation
+exposure (161000000) > C_max (1)        -> row 4, EXCEEDS
+R_A           = 161000000 / 1           = 161000000
+R_liq         = 161000000 / 2           = 80500000
+R_man         = 161000000 / 8           = 20125000
+```
+
+**Expected:** `EXCEEDS`. `R_A` shown `161000000.000000`, `R_liq` `80500000.000000`, `R_man`
+`20125000.000000`. Not capped, hidden or replaced by a category (`12` section 2). The order
+of magnitude is that of the USDx example in DEC-025; the inputs are synthetic. Caveats 1 and
+3 shown, caveat 2 not (reachable). `ledgerGap` 3.
+
+## Case 14: bTokens to units of the asset, where the floor cuts
+
+**Input:** a reserve of an asset with 7 decimals, `b_supply` = 3, `b_rate` = 1500000000000
+(1.5 × 10^12), one pool. Then `P_mid` = 2, `D_sell(0.10)` = 2, Reachable = false.
+
+```
+b_supply × b_rate         = 3 × 1500000000000 = 4500000000000
+÷ 10^12                   = 4.5
+floor                     = 4          smallest units (12 section 1, DEC-025 section 3.1 item 2)
+supplied (whole tokens)   = 4 × 10^-7  = 0.0000004
+exposure_USDC             = 0.0000004 × 2 = 0.0000008
+C_max                     = D_sell × h = 2 × 0.5 = 1      binding: liquidation (unreachable)
+exposure (0.0000008) <= C_max (1)       -> row 4, WITHIN
+R_A                       = 0.0000008 / 1 = 0.0000008   shown, 6 places rounded up: 0.000001
+R_liq                     = 0.0000008 / 2 = 0.0000004   shown, 6 places rounded up: 0.000001
+R_man                     : unreachable, absent
+```
+
+**Expected:** supplied `0.0000004`, not `0.0000005` (rounded up) and not `0.00000045`
+(unrounded). `WITHIN`. `R_A` shown `0.000001`, `R_liq` `0.000001`, `R_man` absent. Caveats 1,
+2 and 3 shown. `ledgerGap` 3. The case separates the rounding of the supplied amount (down)
+from the rounding of a displayed ratio (up).
+
+## Case 10b: `NOT_MONITORED`, pools at different ledgers
+
+**Input:** as case 10 (A 40, B 60, an asset Keel does not monitor), but pool A read at
+`L_pool` = 1003 and pool B at `L_pool` = 1006.
+
+```
+coverage = NOT_MONITORED
+total supplied = 40 + 60 = 100
+L_pool minimum = min(1003, 1006) = 1003      L_pool maximum = max(1003, 1006) = 1006
+L_keel: absent (DEC-028 point 3)             ledgerGap: absent (DEC-028 point 3)
+```
+
+**Expected:** `coverage` `NOT_MONITORED`. Asset row: supplied 100, `L_pool` minimum 1003,
+`L_pool` maximum 1006. Pool rows: A 40 at 1003, B 60 at 1006. Absent: verdict,
+`exposure_USDC`, `C_max`, ratios, binding term, caveats, `L_keel`, `ledgerGap`. The two
+`L_pool` figures are shown on every row whatever its `coverage` (`12` section 7), and the
+gap is not, because it needs `L_keel`.
+
 ---
 
-## What Al must verify before any of this moves
+## What the owner review covered (DEC-029)
 
 1. Every product, sum and ratio above, from the rule in `12`, not from this file.
 2. That each synthetic `C_max` is what `08` produces from its two terms.
@@ -490,7 +622,75 @@ supplied 5000000.
    `R_A` are written as absent for 8c. Al recomputes it.
 7. Cases 10, 11 and 11b rest on DEC-028. They carry no number that is computed, only
    absences, so the check is of which fields are absent and which are shown.
-8. Pools read at different ledgers is settled by DEC-025 section 3.2, item 1: each pool row
+8. Cases 12, 12b, 13 and 14 were added to cover what the first review found missing:
+   manipulation as the binding term at row 4, caveat 2 beside a row 4 verdict, a very large
+   `R_A`, and the bToken conversion. Case 14 mixes two roundings in opposite directions
+   (supplied down, ratio up), so check that each is applied to the right quantity.
+9. `R_liq` and `R_man` follow DEC-025 section 3.3: they exist whenever `exposure_USDC` and
+   the denominator are above 0, so they exist in cases 2b and 12 to 14, and are absent in
+   cases 4, 5 and 8. Check each case against that rule and not against its verdict.
+10. **Caveat 2 where `C_max` is absent (cases 3, 5b, 8e): decided by DEC-025 section 3.4,
+    item 2, on 28 November 2026: not shown.**
+11. Pools read at different ledgers is settled by DEC-025 section 3.2, item 1: each pool row
    carries its own `L_pool`, the asset row shows the minimum and the maximum, and
    `ledgerGap` is the largest `| L_pool − L_keel |`. Case 7d exercises it. Cases 10 and 11
    still read all pools at one ledger, so their minimum and maximum are equal.
+
+---
+
+## Fields stated after the DEC-029 review (28 November 2026)
+
+**Status of this section: verified under DEC-029, like the rest of the file.** The DEC-029 review
+(`docs/decisions/DEC-029-...`, ACCEPTED) compared this file with evaluator A and the
+clean-room evaluator B. On every field this file states, the three agreed. The fields below
+were **not stated** by this file; A and B gave the same value for each. They are written here
+so that the fixture states every field. Inputs that merely restate a case's input (supplied
+per pool) are not repeated.
+
+**Marked `[A3]`:** the manipulation term is reported as absent when it is unreachable,
+decided by Al on 28 November 2026 (DEC-025 section 3.4, item 1). Caveat 2 where `C_max` is
+absent (cases 3, 5b, 8e) is not shown (DEC-025 section 3.4, item 2).
+
+| Case | Field | Value |
+|---|---|---|
+| 2 | per-pool exposure | 200 |
+| 2 | manipulation term | absent `[A3]` |
+| 2b | per-pool exposure | 200 |
+| 3 | per-pool exposure | 200 |
+| 3 | liquidation term, manipulation term | absent, absent (no `D_sell`, no `MC_ob`) |
+| 4 | per-pool exposure | 0 |
+| 5 | `exposure_USDC`, per-pool exposure | 0, 0 (a price exists) |
+| 5 | manipulation term | absent `[A3]` |
+| 5b | `exposure_USDC`, per-pool exposure | 0, 0 (a price exists) |
+| 5b | liquidation term, manipulation term | absent, absent |
+| 6 | liquidation term | 0 |
+| 6 | manipulation term | absent `[A3]` |
+| 7a, 7b, 7c | supplied total | 1000 |
+| 7a, 7b, 7c | per-pool exposure | 1500, 1000 |
+| 7a, 7b, 7c | liquidation term, manipulation term | 2500, 4000 |
+| 7a, 7b, 7c | binding term | liquidation |
+| 7a, 7b, 7c | `R_liq`, `R_man` | 0.5 shown `0.500000`; 0.15625 shown `0.156250` |
+| 7a, 7b, 7c, 7d | caveats | 1 and 3 |
+| 8, 8d, 8e | per-pool exposure | absent (no price) |
+| 8b | `exposure_USDC`, per-pool exposure | absent, absent (no price) |
+| 8b | liquidation term, manipulation term | 0, absent `[A3]` |
+| 8b | binding term | liquidation |
+| 8b | `R_A`, `R_liq`, `R_man` | absent, absent, absent |
+| 8b | caveats | 1, 2 and 3 |
+| 8b | `L_pool` min / max, `ledgerGap` | 1003 / 1003, 3 |
+| 8c | per-pool exposure | absent (no price) |
+| 8c | liquidation term, manipulation term, `C_max` | 3000, 5000, 3000 |
+| 8c | binding term | liquidation |
+| 8c | `R_liq`, `R_man` | absent, absent |
+| 8c | caveats | 1 and 3 |
+| 8c | `L_pool` min / max, `ledgerGap` | 1003 / 1003, 3 |
+| 8e | liquidation term, manipulation term | absent, absent |
+| 9 | per-pool exposure | 1000 |
+| 10, 10b, 11, 11b | per-pool exposure, both terms, verdict row | absent |
+| 12 | per-pool exposure | 600 |
+| 12b | per-pool exposure | 3000 |
+| 12b | manipulation term | absent `[A3]` |
+| 13 | per-pool exposure | 161000000 |
+| 14 | per-pool exposure | 0.0000008 |
+| 14 | liquidation term | 1 |
+| 14 | manipulation term | absent `[A3]` |
