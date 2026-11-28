@@ -3,6 +3,13 @@
 **Status:** DRAFT. Claude wrote it; **every choice below is Al's**. Claude's recommendations are
 labelled as such and decide nothing.
 **Date:** 24 November 2026
+**Update, 24 November 2026 (later the same day):** Al decided A1, A2, B (3a to 7) and C (8, 9,
+10) and C12 was closed by DEC-028. Sections A to C below are kept as written, each with a
+**DECIDED** or **CLOSED** line at its head, and section G records the decisions. D1 to D6
+are not decided and are unchanged. Section H lists what rests on the exposure rule.
+**Update, 24 November 2026 (third, after review of the draft fixture):** item 5 (pools read at
+different ledgers) is closed by DEC-025 section 3.2, and the existence of the raw ratios
+`R_liq` and `R_man` is closed by DEC-025 section 3.3 (finding B-1). Nothing is committed.
 **Purpose:** what is left in Deliverable 1 Week 1 that only Al can do, with the choices, what each one
 changes, and where the answer goes. Answer by number; "take the recommendation" is a valid answer for any
 item.
@@ -11,6 +18,9 @@ item.
 `docs/evidences/2026-11-24-blend-oracle-classification-recheck/`.
 
 ## A. The exposure comparison rule (`12`): two open choices
+
+**DECIDED, 24 November 2026.** A1: P1. A2: B, and the DEC-025 amendment is written (DEC-025
+section 3.1). See section G.
 
 **A1. How `R_A` is rounded when shown (`12` section 3).** The verdict never depends on it: it is decided
 by comparing `exposure_USDC` with `C_max` exactly. This is only about the number the reader sees.
@@ -40,6 +50,11 @@ for you to accept; Claude does not create the decision).
 
 ## B. Drafting choices in `12` that no decision states (section 9 items 3 to 7)
 
+**DECIDED, 24 November 2026.** 3a, 3b, 4, 6 and 7 are closed. Item 5 is closed by DEC-025
+section 3.2 (per-pool ledger, gap as the maximum over pools; section G, item 5). Item 7 is
+refined by DEC-025 section 3.3: `R_A` is absent unless row 4 is reached, while `R_liq` and
+`R_man` follow their own existence rule.
+
 Each was drafted by Claude and can be reversed. If you say nothing, they stay as drafted and stay marked.
 
 | # | What the draft says | The alternative | Claude's view |
@@ -53,6 +68,9 @@ Each was drafted by Claude and can be reversed. If you say nothing, they stay as
 
 ## C. Sentences marked `[OWNER TO CONFIRM]` (four remain)
 
+**CLOSED, 24 November 2026.** Items 8, 9 and 10 are confirmed (section G). Item 12 is closed
+by DEC-028, which is why the table below still lists it: it was written before DEC-028.
+
 Confirm, edit, or delete each. Items 11 and 13 were closed by DEC-027.
 
 | Item | Sentence | Source it rests on |
@@ -64,6 +82,8 @@ Confirm, edit, or delete each. Items 11 and 13 were closed by DEC-027.
 
 **Ratifying `12`** is then one act: clear the markers, remove "DRAFT", and decide A1, A2 and the version
 rule (DEC-014 section 10). Until then Week 1's "comparison rule documented" stays at three quarters.
+After 24 November the choices are made, and what is left is the ratification act itself:
+clear "DRAFT", decide the version under DEC-014 section 10, and commit.
 
 ## D. Oracle classification (`docs/evidences/2026-11-24-blend-oracle-classification/`)
 
@@ -91,12 +111,67 @@ not before.
 
 | # | What | Why it is yours |
 |---|---|---|
-| E1 | Recompute fixture cases 8c and 8d by hand from `12` and DEC-027, verify the whole `testdata/fixtures-draft/` file, then move it to `testdata/fixtures/` yourself | `testdata/fixtures/` is RED. The draft's numbers are not independent of Claude's reading of the rule. Case 8c's `exposure_USDC` and `R_A` are now absent (DEC-027 D3) and are not yet recomputed |
+| E1 | Recompute every case of `testdata/fixtures-draft/exposure-comparison-draft.md` by hand from `12` and DEC-025 sections 3.1 to 3.3, DEC-027 and DEC-028, then move the file to `testdata/fixtures/` yourself | `testdata/fixtures/` is RED. The draft's numbers are not independent of Claude's reading of the rule. Cases 12, 12b, 13, 14 and 10b are new, and case 14 (floor then ceiling) is the most error prone. Caveat 2 when `C_max` is absent (cases 3, 5b, 8e) is undecided and is item 10 of the draft's verifier list |
 | E2 | Add the `CLAUDE.md` zone rows: `docs/methodology/` YELLOW, `testdata/fixtures-draft/` YELLOW (the text is DEC-026 section 3), `docs/funding/`, `internal/blend`, `scripts/blend-ingestion/`, `scripts/blend-exposure-evidence/`, and correct the `docs/context/` row that still calls methodology "red". Set DEC-026's status line to ACCEPTED | loosening Claude's own brief is yours, and P2-9 reports these paths until they exist |
 | E3 | Apply the weekly run: `scripts/blend-ingestion/RUNBOOK.md` section 6 | the host and its credentials are yours (`scripts/deploy/`) |
 | E4 | Interviews: `docs/funding/sow-2-d1-week1-06-interview-kit.md` is drafted. Choose who, send, schedule, record | contact and outreach are yours |
 | E5 | Whether pre-sprint work moves the sprint start date from 1 December | how the 30 day window is reported |
 | E6 | Push the branch and open a pull request | nothing is pushed |
+
+## G. Decisions of 24 November 2026, as recorded
+
+Al's written decisions. They are recorded here because no DEC states B3a, B3b, B6, B7, C8,
+C9 or C10, and `12` cites this section for them. Whether any of them becomes a DEC is Al's.
+A1, A2 and B4 are also in DEC-025 section 3.1 (A2 and B4) or in `12` section 3 (A1).
+
+| Item | Decision |
+|---|---|
+| A1 | P1: `R_A` shown to 6 decimal places, rounded up (ceiling) |
+| A2 | B: a fifth verdict `EXPOSURE UNPRICED`. Option A rejected. Recorded in DEC-025 section 3.1 |
+| B3a | The unpriced row sits after row 3 and before row 4: confirmed |
+| B3b | A tie between the two terms names liquidation, and both terms are reported separately: confirmed |
+| B4 | `floor(b_supply × b_rate / 10^12)`, rounded down, is a methodology definition and not a reading detail, because a cross-check against the pool contract's getters agrees only if the rounding is written. Recorded in DEC-025 section 3.1 |
+| B5 | Pools read at different ledgers. First sent to the reader; closed by DEC-025 section 3.2: each pool row shows its own `L_pool`, the asset row shows the minimum and maximum, and the gap is the maximum over pools of `\|L_pool - L_keel\|`. The reader check below is the evidence and the reader is unchanged |
+| B6 | The gap is an absolute value, with both ledger numbers shown: confirmed |
+| B7 | `R_A` under `NO EXPOSURE` is absent. It exists only when row 4 is reached. DEC-025 section 3.3 keeps this for `R_A` and gives `R_liq` and `R_man` their own rule (below) |
+| B-1 | `R_liq` and `R_man` exist if and only if `exposure_USDC` exists and is above 0 and their own denominator exists and is above 0, whatever the verdict row. `R_man` is also absent when manipulation is unreachable. Recorded in DEC-025 section 3.3. Rejected: raw ratios only at row 4, which hides `R_liq` where `C_max` = 0 |
+| C8 | The conversion price is Keel's mid price at the Keel ledger, not the Blend oracle's price: confirmed |
+| C9 | Formulas of `R_liq` and `R_man` from memo 01: confirmed, with one sentence in `12` section 4 that the raw ratios are not comparable with `R_A` and must not be shown on the same scale. Display: 6 places, rounded up from the exact quotient (DEC-025 section 3.2). Existence: DEC-025 section 3.3 |
+| C10 | The field list of `12` section 8 is what the response must be able to show: confirmed |
+| C12 | Closed by DEC-028 |
+| D1 to D6 | **Not decided.** Unchanged |
+
+**Item 5, the reader check (read only, `internal/blend/reader.go` and `rpc.go`; no code
+changed). CLOSED by DEC-025 section 3.2; kept as the evidence.** Reserves of all pools are **not** read in one RPC response. Each `Invoke` is one
+`simulateTransaction` and takes its own `latestLedger`. A pool takes a `get_config`, a
+`get_reserve_list` and one `get_reserve` per reserve, so a pool of 5 reserves is 7 calls. The
+reader compares every call's ledger with the first call's and retries up to three times for
+one consistent ledger, and otherwise returns the last reading with `Consistent` false. Pools
+are read in a plain loop in `cmd/keel/blend.go`, one after the other. So **consistency is
+per pool and not across pools**, which agrees with the ledgers 65645424 to 65645432 recorded
+on 24 November. Each `ReserveReading` carries its own ledger and each `PoolReading` carries
+the first call's. The choice this sheet left to Al is made in DEC-025 section 3.2: the
+methodology shows per-pool ledgers and the maximum gap, so the reader needs no change.
+
+## H. What rests on the exposure rule, and which records state it
+
+`CLAUDE.md` asks that an acceptance criterion depending on a methodology decision cites the
+decision. The SOW is read only and statement 02 is signed, so neither is edited. This table
+is the citation.
+
+| Criterion | Source | Rests on |
+|---|---|---|
+| Exposure placed beside Keel's depth and `C_max` for the same asset | SOW 2 D1; statement 02 section 1 | DEC-025 (D1 to D6, section 3.1), DEC-027 (D1 to D3) |
+| Every reserve shown, including those with no Keel figure | statement 02 section 4 | DEC-028 (points 1 to 5), which closes `12` section 9 item 12. Statement 02 section 5 says "the exposure comparison rule remains OPEN": true when signed, and superseded by DEC-025 and DEC-028 |
+| A verdict is never blank | `12` section 2 | DEC-025 D4, scoped to `MONITORED` rows by DEC-028 point 3 |
+| A reserve with no price is not safe and not zero | `12` section 5 | DEC-025 section 3.1, DEC-027 D2 and D3 |
+| Supplied amount labelled "upper bound" | `12` section 1 | DEC-025 D1 and section 2 |
+| Raw reads match the pool contract's getters | SOW 2 D1 cross-check | DEC-025 section 3.1 item 2 (the rounding rule) |
+| Each output carries `LedgerSeq` and `MethodologyVersion` | `CLAUDE.md` rule 1 | `12` sections 7 and 8 |
+| Two ledger numbers and their gap | `12` section 7 | DEC-025 D3 and section 3.2 (per-pool `L_pool`, maximum gap); owner decision B6 (section G) |
+| Raw ratios `R_liq` and `R_man` shown beside `R_A` | `12` section 4 | DEC-025 section 3.2 (display) and section 3.3 (when they exist) |
+| `R_A` absent unless the verdict is decided by comparison | `12` section 2 | DEC-025 section 1.5 item 3, read as `R_A` by section 3.3 |
+| Coverage count beside the table ("13 of 28") | statement 02 section 4 | DEC-028; the counts are re-run with `keel blend -coverage` |
 
 ## F. Answer in this form
 
