@@ -2,11 +2,14 @@
 
 **Methodology version:** 1.3.0-draft
 **Status:** DRAFT, not ratified. Transcribes DEC-025 (ACCEPTED, 2026-11-23) as amended by
-DEC-025 sections 3.1 and 3.2, DEC-027 (both 2026-11-24), and DEC-028 (ACCEPTED,
-2026-11-24). Written by Claude under DEC-026 section 2.3. Every sentence cites the decision
-that states it. One citation is not a DEC and is marked as such where it appears:
-**Memo 01** is `docs/funding/sow-2-memo-01-exposure-comparison-rule.md`, which supplies the
-formulas of `R_liq` and `R_man` (section 4), confirmed by DEC-025 section 3.2 (item C9).
+its sections 3.1, 3.2 and 3.3, DEC-027 (2026-11-24) and DEC-028 (ACCEPTED, 2026-11-24).
+Written by Claude under DEC-026 section 2.3. A sentence that states a rule cites the
+decision that states it. Four other kinds of source are cited, each by name where it
+appears: a methodology file (`02`, `03`, `08`, `11`), `CLAUDE.md`, the contract (DEC-003
+section 12 and `docs/api/keel-openapi.yaml`), and **memo 01**
+(`docs/funding/sow-2-memo-01-exposure-comparison-rule.md`), which supplies the formulas of
+`R_liq` and `R_man` (section 4), confirmed by DEC-025 section 3.2 (item C9). A sentence that
+only explains cites nothing.
 
 There is no `[OWNER TO CHOOSE]`, no `[OWNER TO CONFIRM]` and no open item left. The draft
 stays unratified until the owner ratifies it by commit, and the version stays 1.3.0-draft
@@ -82,7 +85,7 @@ with a capacity measured in itself has no meaning) and `NOT_MONITORED` (no `C_ma
 Evaluated in this order, for a row whose `coverage` is `MONITORED` (DEC-028, point 3). **The
 first match wins** (DEC-025, D4). The fifth verdict and its position are DEC-025 section 3.1.
 
-| # | Condition | Verdict | Ratio |
+| # | Condition | Verdict | `R_A` |
 |---|---|---|---|
 | 1 | total supplied over all pools = 0 (DEC-027, D1) | `NO EXPOSURE`, whatever `C_max` is, including absent. `C_max` is still shown beside it, so a `C_max` of 0 stays visible | absent |
 | 2 | `C_max` is absent (nil) | `UNKNOWN`. Never `EXCEEDS`, and never treated as 0 | absent |
@@ -97,17 +100,19 @@ There is no floor on `C_max` and no threshold other than 1 (DEC-025, D4, and the
 of a floor).
 
 **`R_A` exists only when row 4 is reached.** Under `NO EXPOSURE` it is absent, even when
-`C_max` is positive and the ratio would compute to 0 (DEC-025 section 3.2, item B7).
+`C_max` is positive and the ratio would compute to 0 (DEC-025 section 3.2, item B7). "No
+ratio" in row 3 is `R_A`. `R_liq` and `R_man` follow a different rule, which does not depend
+on the verdict row (section 4; DEC-025 section 3.3).
 
 **Where `R_A` = 1 falls.** On the `WITHIN` side. The boundary is inclusive, because `C_max`
 is the maximum *safe* amount: an exposure exactly equal to it does not exceed it
 (DEC-025, D4, item 4).
 
-**A very large `R_A` is shown as it is.** DEC-025 gives USDx, about 161,000,000, as the
+**A very large `R_A` is shown as it is** (DEC-025, section 1.5). DEC-025 gives USDx, about 161,000,000, as the
 example: it is correct, so it is not capped, hidden or replaced by a category.
 
 **Hiding zero-exposure rows was considered and rejected.** An empty reserve can receive
-deposits, so its `C_max` is still informative.
+deposits, so its `C_max` is still informative (DEC-025, section 1.5).
 
 Row 1 is stated on the total supplied amount and not on `exposure_USDC` (DEC-027, D1,
 which amends DEC-025 section 1.5 item 1). It therefore needs no price, so a reserve with no
@@ -155,7 +160,8 @@ response. They apply to all three ratios.
 
 ## 4. The binding term and the Detail view
 
-The headline always names the binding term (DEC-025, 1.1):
+Whenever `C_max` exists, the headline names the binding term (DEC-025, 1.1). Where `C_max`
+is absent (row 2) there is no term to name, and none is shown:
 
 - **liquidation**, when `D_sell(δ_liquidation) × h` is the smaller term of `C_max`, or
   when the manipulation term is unreachable;
@@ -164,6 +170,11 @@ The headline always names the binding term (DEC-025, 1.1):
 Where the two terms are equal, liquidation is named, because it is the term that always
 exists (DEC-025 section 3.2, item B3b). Both terms are still reported
 separately, so a tie is visible as two equal figures and not hidden by the name.
+
+When the manipulation term is unreachable it is reported as **absent**, not as the product
+`MC_orderbookOnly(δ_critical) × m`, because that product is not the cost of reaching anything
+(`08` section 1). "Both terms are reported separately" applies when both exist (DEC-025
+section 3.4, item 1).
 
 The Detail view shows two raw ratios as information only. They have **no thresholds**.
 DEC-025 names `R_liq` and `R_man`. Their formulas are those of memo 01 section 3,
@@ -181,6 +192,12 @@ and the raw ratios divide by `D_sell` and `MC_orderbookOnly` themselves. A value
 section 3.2, item C9). They share the display rule of `R_A`, 6 places rounded up from the
 exact quotient (section 3), and that shared rule is a rounding rule only, not a shared scale.
 
+**When the two raw ratios exist.** They do not depend on which verdict row was reached
+(DEC-025 section 3.3). Each exists when, and only when, `exposure_USDC` exists and is
+greater than 0, and its own denominator exists and is greater than 0. So `R_liq` can exist
+under `EXCEEDS (C_max = 0)`, and neither exists under `NO EXPOSURE` or `EXPOSURE UNPRICED`.
+`R_A` is not governed by this rule: it exists only at row 4 (section 2).
+
 A ratio whose denominator is 0 is absent and shown categorically. A manipulation cost of 0
 with `Reachable` true is shown as "can be moved for free", not as a ratio. `R_man` is also
 absent when the manipulation term is unreachable (DEC-025, D4 and section 6).
@@ -193,15 +210,15 @@ when `P_mid` is unavailable, for example when `priceSource` is `none`
 (`03-reference-price.md`), or when it is 0, which is not a price (DEC-027, D2). In both cases
 `exposure_USDC` is absent (DEC-027, D3).
 
-The verdict sits **after row 3 and before row 4** of section 2 (DEC-025 section 3.1; owner
+The verdict sits **after row 3 and before row 4** of section 2 (DEC-025 section 3.1 and
 section 3.2, item B3a). Rows 1 to 3 do not need a price, so a reserve with no supply, or with a
 `C_max` that is absent or 0, keeps the verdict it would have had. Only a reserve that has
 supply, a positive `C_max`, and no price reaches it, and only when its `coverage` is
 `MONITORED` (DEC-025 section 3.1; DEC-028, point 3). When there is no price and no `C_max`,
 row 2 comes first and the verdict is `UNKNOWN`.
 
-`exposure_USDC` and `R_A` are absent. The supplied amount in units of the asset is always
-shown, so the reader still sees the quantity that could not be priced.
+`exposure_USDC`, `R_A`, `R_liq` and `R_man` are absent. The supplied amount in units of the
+asset is always shown, so the reader still sees the quantity that could not be priced.
 
 Neither `EXCEEDS` nor `WITHIN` applies. A missing price is a missing number, not evidence in
 either direction, and treating it as 0 would report `NO EXPOSURE` for a reserve that has
@@ -218,7 +235,9 @@ row whose `coverage` is `MONITORED` and on no other (DEC-028, point 3):
 
 1. The default parameters are **chosen, not calibrated** (`08-collateral.md`).
 2. When the manipulation term is unreachable, a statement that **the verdict comes from the
-   liquidation term only** (`08-collateral.md` section 1, the unreachable warning).
+   liquidation term only** (`08-collateral.md` section 1, the unreachable warning). It is **not
+   shown when `C_max` is absent**: with no `C_max` there is no liquidation term and no
+   reachability figure for the statement to describe (DEC-025 section 3.4, item 2).
 3. **Path payments and centralised exchange liquidity are not counted**
    (`11-limitations.md`, limitations 3 and 4), so the ratio may overstate the risk.
 
@@ -272,19 +291,25 @@ and the owner confirmed it as that statement (DEC-025 section 3.2, item C10). Th
 is not specified here.
 
 All amounts and ratios are decimal strings. A ratio is **absent, not 0**, when its
-denominator is 0, when the manipulation term is unreachable, when `exposure_USDC` is absent
-because there is no price (DEC-027, D3), or when no verdict row that produces a ratio was
-reached. An absent ratio is never read as 0 and never derived by the
-reader from another figure.
+denominator is 0, when the manipulation term is unreachable (`R_man`), when `exposure_USDC`
+is absent because there is no price (DEC-027, D3), when `exposure_USDC` is 0 (DEC-025
+section 3.3), and, for `R_A` only, when row 4 was not reached (section 2). An absent ratio is
+never read as 0 and never derived by the reader from another figure.
 
 Per asset: `coverage` (required, DEC-028 point 2), `exposure_USDC` (labelled upper bound,
 absent when there is no price), the supplied amount in units of the asset, `L_pool`
 minimum and maximum over the pools (section 7), `LedgerSeq` and `MethodologyVersion`. For a
-`MONITORED` row only: `C_max`, `R_A`, `R_liq`, `R_man`, the binding term, the verdict,
-`L_keel` and the gap (the largest over the pools), the three caveats (DEC-028, point 3).
-Per pool row: the same quantities for that pool, **including that pool's own `L_pool`**,
-and no verdict. The contract that carries
-these belongs to `docs/api/` under DEC-003 and is not specified here.
+`MONITORED` row only: `C_max`, `R_A`, `R_liq` and `R_man` where they exist (sections 2 and
+4), the binding term where `C_max` exists, the verdict, `L_keel` and the gap (the largest
+over the pools), the three caveats (DEC-028, point 3).
+
+Per pool row: the pool, **that pool's own `L_pool`**, the supplied amount in units of the
+asset, and that pool's exposure in USDC where a price exists. **No `C_max`, no ratio, no
+binding term, no caveat and no verdict.** `C_max` is the capacity of the whole market for
+the asset, so a per-pool row is a breakdown and never a comparison (DEC-025, D2, D5 and
+section 1.3; this is also the field set of the schema `ExposurePool` in contract 1.10.0,
+DEC-003 section 12.1). The contract that carries these belongs to `docs/api/` under DEC-003
+and is not specified here.
 
 ## 9. Open items and how each was settled
 
@@ -323,6 +348,11 @@ record of the same decisions.
     with a `coverage` status and no verdict (section 1).
 13. **CLOSED by DEC-027, D1.** Row 1 of section 2 is stated on total supplied and not on
     `exposure_USDC`, which DEC-025 used.
+14. **CLOSED by DEC-025 section 3.3.** On which verdict rows `R_liq` and `R_man` exist: when
+    `exposure_USDC` and their denominator exist and are above 0, whichever row was reached
+    (section 4).
+15. **CLOSED by DEC-025 section 3.4.** The manipulation term is reported as absent when it is
+    unreachable (section 4), and caveat 2 is not shown when `C_max` is absent (section 6).
 
 ---
 
@@ -333,3 +363,5 @@ record of the same decisions.
 | 1.3.0-draft | Written, 24 November 2026, as the transcription of DEC-025 under DEC-026. New definition: the comparison of a Blend reserve's exposure with `C_max`. **Two choices are open** (`[OWNER TO CHOOSE]`, sections 3 and 5) and drafted sentences await confirmation (`[OWNER TO CONFIRM]`, section 9 items 8 to 13, of which 11 and 13 are now closed). Revised the same day after a review: row 1 of section 2 restated on supply, the bToken conversion item corrected, section 9 renumbered into order. Revised again the same day to follow DEC-027 (priced-exposure package): `exposure_USDC` exists only with a price, row 1 on total supplied, a price of 0 is no price; section 9 items 11 and 13 closed, four `[OWNER TO CONFIRM]` sentences remain (items 8, 9, 10, 12). The version stays 1.3.0-draft because the draft has not been ratified; whether a ratified change to a verdict rule bumps it is DEC-014's rule and the owner's call. No change to `08`'s formulas, no new threshold constant |
 | 1.3.0-draft (second revision) | 24 November 2026. Owner decisions recorded and applied, the version unchanged: `R_A` shown to 6 places rounded up; a fifth verdict `EXPOSURE UNPRICED` after row 3 (DEC-025 section 3.1); the bToken to underlying conversion written as a definition in section 1; the `coverage` scope of DEC-028 in sections 1, 2, 6, 7 and 8; the sentence in section 4 that `R_liq` and `R_man` are not comparable with `R_A`; `R_A` absent under `NO EXPOSURE`. Section 9 items 1 to 4, 6 to 10 and 12 closed, item 5 open. No `[OWNER TO CHOOSE]` or `[OWNER TO CONFIRM]` remains. Whether this bumps the version is DEC-014's rule and the owner's call at ratification. No change to `08`'s formulas, no new threshold constant |
 | 1.3.0-draft (third revision) | 24 November 2026. Cited DEC-025 section 3.2 in place of "owner decision of 24 November 2026" everywhere, and dropped the second non-DEC citation from the header. Section 3 now fixes the display of all three ratios (6 places, rounded up) and takes the ceiling from the exact quotient. Section 7: one `L_pool` per pool, `L_pool` minimum and maximum on the asset row, and `ledgerGap` as the largest `| L_pool − L_keel |` over the pools, with the reader unchanged. Section 8 lists `R_liq`, `R_man` and the per-pool `L_pool`. Section 9 item 5 closed, so no item is open. Version unchanged. No change to `08`'s formulas, no new threshold constant |
+| 1.3.0-draft (fourth revision) | 24 November 2026. After a review of the draft: section 4 and section 8 now say when `R_liq` and `R_man` exist (DEC-025 section 3.3, a new section 9 item 14); the binding term is named whenever `C_max` exists, not "always"; the per-pool row of section 8 lists its fields and no ratio, `C_max`, caveat or verdict, as the contract does; the status line no longer claims that every sentence cites a DEC, and a stray word in section 5 is removed. Section 9 has no open item. Version unchanged. No change to `08`'s formulas, no new threshold constant |
+| 1.3.0-draft (fifth revision) | 28 November 2026. After the DEC-029 review: section 4 states that an unreachable manipulation term is reported as absent, section 6 that caveat 2 is not shown when `C_max` is absent, both citing DEC-025 section 3.4; section 9 item 15 added and closed. Version unchanged. No change to `08`'s formulas, no new threshold constant |
