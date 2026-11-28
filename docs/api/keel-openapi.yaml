@@ -312,7 +312,22 @@ info:
   # by verdict sees MONITORED rows only. `ratioLiq` and `ratioMan` are not on the scale
   # of `ratioA` and must not be drawn on one axis (12 section 4). No ratio and no verdict
   # may be derived from another field: `verdict` is final and `ratioA` is a display.
-  version: 1.10.0
+  #
+  # 1.10.1, 24 November 2026. ONE EXAMPLE ADDED AND NO SCHEMA CHANGE, which is why it
+  # is a patch. `AssetListMixed` gains a fourth row with `bandConfidence: partial`,
+  # taken field by field from `AssetBrokenBook`, and `limit` in that example moves
+  # from 3 to 4. Nothing validated against 1.10.0 stops validating, and no generated
+  # type moves. It answers question 5 of DEC-003 section 6.
+  #
+  # 1.11.0, 28 November 2026. ONE REQUIRED FIELD ADDED TO THE MONITORED ROW, which is
+  # why it is a minor. `caveatsNotShown` (schema `ExposureCaveatNotShown`) carries the
+  # reason a caveat is absent where DEC-025 section 3.4 item 2 removes it: caveat
+  # `LIQUIDATION_TERM_ONLY` is not shown when there is no `C_max`, because there is no
+  # liquidation term and no reachability figure for it to describe. Empty on every
+  # other MONITORED row. No field renamed, no enum gained a member, and no existing
+  # value moved. `ExposureMixed` gains the field on its six MONITORED rows. DEC-003
+  # section 13 records it; accepted by Al on 28 November 2026.
+  version: 1.11.0
   description: |
     A read-only API for the liquidity risk metrics of Stellar assets.
 
@@ -1875,6 +1890,32 @@ components:
         shape that lets a consumer both branch and display. Accepted by Al on
         24 November 2026.
 
+    ExposureCaveatNotShown:
+      type: object
+      required: [code, reason, text]
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum: [LIQUIDATION_TERM_ONLY]
+          description: The caveat that is not shown on this row
+        reason:
+          type: string
+          enum: [NO_CAPACITY_FIGURE]
+          description: |
+            `NO_CAPACITY_FIGURE`: Keel produced no `C_max` for the asset, so there is no
+            liquidation term and no reachability figure for the caveat to describe
+            (DEC-025 section 3.4, item 2).
+        text:
+          type: string
+          description: A sentence that may be shown in place of the caveat
+      description: |
+        Added in 1.11.0. A caveat of `12` section 6 that the methodology removes on
+        this row, with the reason. Scoped to the one removal DEC-025 section 3.4 item 2
+        records: it is not a list of every caveat that does not apply on every row. A
+        `REACHABLE` row has no entry here although it shows no `LIQUIDATION_TERM_ONLY`,
+        because that caveat never applied to it. Accepted by Al on 28 November 2026.
+
     ExposurePool:
       type: object
       description: |
@@ -1987,6 +2028,7 @@ components:
             - ratioLiq
             - ratioMan
             - caveats
+            - caveatsNotShown
             - keelLedgerSeq
             - ledgerGap
           properties:
@@ -2078,6 +2120,14 @@ components:
               type: array
               items: { $ref: '#/components/schemas/ExposureCaveat' }
               description: Always at least two items on a `MONITORED` row
+            caveatsNotShown:
+              type: array
+              items: { $ref: '#/components/schemas/ExposureCaveatNotShown' }
+              description: |
+                Caveats removed on this row, with the reason (DEC-025 section 3.4, item
+                2). One `LIQUIDATION_TERM_ONLY` entry with reason `NO_CAPACITY_FIGURE`
+                exactly when `maxSafeCollateral` is null; empty otherwise. Required, so
+                that an empty list is never read as a missing field. Added in 1.11.0.
             keelLedgerSeq:
               type: integer
               format: int64
@@ -2923,13 +2973,20 @@ components:
     AssetListMixed:
       summary: An asset list with a mix of bands
       description: |
-        Every row here carries `bandConfidence: full`. The `partial` case is real
-        and occurs on this endpoint too; the `assetBrokenBook` detail example shows
-        it. A dedicated list example holding a partial row is still missing, which
-        is recorded as an open item in DEC-003 section 6.
+        The first three rows carry `bandConfidence: full`. The fourth is the
+        `partial` case, which is real and occurs on this endpoint too (DEC-003
+        section 6, question 5, answered 24 November 2026).
+
+        The fourth row is USTRY/USDC at ledger 61340263, taken field by field from
+        the `assetBrokenBook` detail example, which is a real state on the ledger
+        and not an invented one. Its `ledgerSeq` therefore differs from the other
+        three rows, which a live list would not show: the rows of a live list share
+        one scan. Read it as the shape of a partial row, not as a list a server
+        would send at one instant. `partial` means six flags could not be assessed,
+        so the band is a floor and can only be worse than reported.
       value:
         total: 53
-        limit: 3
+        limit: 4
         offset: 0
         methodologyVersion: 1.0.8-draft
         items:
@@ -2982,6 +3039,26 @@ components:
               - HOLDER_CONCENTRATION_EXTREME
               - HOLDER_CONCENTRATION_HIGH
             ledgerSeq: 61234567
+          - asset:
+              code: USTRY
+              type: credit_alphanum12
+              issuer: GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC
+            quote:
+              code: USDC
+              type: credit_alphanum4
+              issuer: GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+            midPrice: '53.8971414'
+            priceSource: book
+            depth5PctBuySide: '0.0000000'
+            maxSafeCollateral: '0.0000000'
+            band: CRITICAL
+            bandConfidence: partial
+            flags:
+              - ZERO_DEPTH_2PCT
+              - MANIPULATION_CHEAP
+              - SPREAD_EXTREME
+              - THIN_DEPTH_5PCT
+            ledgerSeq: 61340263
 
     HistoryUstry:
       summary: A time series with a data gap; note the gaps array
@@ -3099,6 +3176,7 @@ components:
                 text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
               - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
                 text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
             keelLedgerSeq: 65645430
             ledgerGap: 40
           - coverage: MONITORED
@@ -3137,6 +3215,7 @@ components:
                 text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
               - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
                 text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
             keelLedgerSeq: 65645430
             ledgerGap: 3
           - coverage: MONITORED
@@ -3173,6 +3252,7 @@ components:
                 text: 'The manipulation term is unreachable, so this verdict comes from the liquidation term only.'
               - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
                 text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
             keelLedgerSeq: 65645430
             ledgerGap: 3
           - coverage: MONITORED
@@ -3207,6 +3287,7 @@ components:
                 text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
               - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
                 text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
             keelLedgerSeq: 65645430
             ledgerGap: 3
           - coverage: MONITORED
@@ -3241,6 +3322,7 @@ components:
                 text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
               - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
                 text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown: []
             keelLedgerSeq: 65645430
             ledgerGap: 3
           - coverage: MONITORED
@@ -3275,6 +3357,10 @@ components:
                 text: 'The thresholds behind this capacity are chosen, not calibrated against a set of incidents.'
               - code: PATH_PAYMENTS_AND_CEX_NOT_COUNTED
                 text: 'Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk.'
+            caveatsNotShown:
+              - code: LIQUIDATION_TERM_ONLY
+                reason: NO_CAPACITY_FIGURE
+                text: 'Not shown: Keel produced no capacity figure for this asset, so there is no liquidation term and no reachability figure to describe.'
             keelLedgerSeq: 65645430
             ledgerGap: 3
           - coverage: NOT_MONITORED

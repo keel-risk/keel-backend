@@ -256,25 +256,38 @@ anyone's memory.
 
 1. Does the list page need `spreadPct` on `AssetSummary`, or is the
    `SPREAD_EXTREME` flag enough to mark the row?
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: the flag is enough. `AssetSummary` does not gain
+   `spreadPct`, and the contract does not change.
 2. `criticalDelta` is pinned to one value for every asset. Does the dashboard need
    to choose its own critical delta through a query parameter?
-   **Answered:** not yet. Note this question is now entangled with the open
-   methodology question in section 8: the value itself is disputed, not only
-   whether it is selectable.
+   **Answered:** 24 November 2026, by Al: no. There is no query parameter for
+   `criticalDelta`, and the contract does not change. The frontend reads the value from the
+   response. Note, kept as written and OBSOLETE: "this question is now entangled with the
+   open methodology question in section 8: the value itself is disputed, not only whether
+   it is selectable". The methodology question was closed on 25 August 2026, when
+   `criticalDelta` was settled at 0.5 (section 8.6, "Settled 25 August 2026"), so the value
+   is no longer disputed.
 3. There is no example response with `oracleResistance.ratio` below 1, which is the
    most dangerous state, because no sample asset has both non-zero genuine volume
-   inside a 300 second window and a low manipulation cost. Do we need a purpose
+   inside a 900 second window and a low manipulation cost. Do we need a purpose
    built synthetic example to design that display, or do we wait for real data?
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: no example in the contract, which keeps section 4's
+   refusal to invent numbers. The display is designed from a local fixture in
+   `keel-frontend` that is marked SYNTHETIC in its file name and in its content. Corrected
+   the same day: this question said "300 second window" and the contract has used 900 since
+   1.4.5.
 4. What kind of distinguishing display does `dataSource: trades-implied` need? Its
    depth is a lower bound, not a measurement.
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: already handled in the frontend, and the contract
+   does not change. `dataSource` and `warnings` carry what a consumer needs. Whether the
+   badge reads clearly on screen is checked by Al in the frontend.
 5. `asset-list-mixed.json` holds three rows and all three are
    `bandConfidence: full`. The `partial` case is real on that endpoint. Do you want
    a dedicated list example with a partial row, or is the detail example enough to
    design from?
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: yes, a list example with a partial row. Contract
+   1.10.1 adds a fourth row to `AssetListMixed`, taken field by field from
+   `AssetBrokenBook`. Example only: no schema and no generated type moved.
 
 ---
 
@@ -723,3 +736,44 @@ In the same message as the questions of section 6. It is a behaviour and not a f
 
 This is the same class of damage as sections 1 and 11.4: nothing fails and the number still
 renders. Only its meaning is wrong.
+
+## 13. What v1.11.0 changed, 28 November 2026
+
+**Al, 2026-11-28.** Recorded from the owner's acceptance in discussion on 28 November 2026
+(option A of three). Claude drafted the change and this section; the choice is Al's. Nothing
+above is edited.
+
+### 13.1 What was added
+
+The schema `ExposureCaveatNotShown` (`code`, `reason`, `text`, each required) and the
+required field `caveatsNotShown` on `ExposureRowMonitored`. It carries the reason a caveat is
+absent where DEC-025 section 3.4 item 2 removes it: `LIQUIDATION_TERM_ONLY` is not shown when
+`maxSafeCollateral` is null, with reason `NO_CAPACITY_FIGURE`. The list is empty on every
+other `MONITORED` row. The example `ExposureMixed` gains the field on its six `MONITORED`
+rows: one entry on the `UNKNOWN` row, an empty list on the other five.
+
+A minor bump and not a patch, because a schema gains a member. Not breaking: nothing renamed,
+no existing enum gained a member, and no existing example value moved. The two new enums
+(`code`, `reason`) are new, each with one member.
+
+### 13.2 Why this shape
+
+The owner decided on 28 November 2026 that the reason for the removal is recorded in a DEC
+and carried in the response (DEC-025 section 3.4 item 2 left the field to this record).
+`{code, reason, text}` follows the `{code, text}` of `caveats` (section 12.2 item 3), so a
+consumer branches on `reason` and displays `text` the way it already does for `caveats`. The
+scope is the one removal that record makes, not every caveat that does not apply on every
+row: a `REACHABLE` row lists nothing, because `LIQUIDATION_TERM_ONLY` never applied to it.
+
+Rejected:
+- **A value `NO_CAPACITY` in `ExposureManipulationState` in place of null.** It carries no
+  text to show, and an existing enum gaining a member is the mark of a breaking change that
+  section 11.2 uses.
+- **A free-text `caveatNote`.** A consumer cannot branch on it.
+
+### 13.3 What follows
+
+- `docs/api/mocks/` must be regenerated with `make api-mocks`; `make api-mocks-check` fails
+  until it is.
+- The frontend's generated types must be regenerated from the contract in `keel-frontend`.
+- No handler is written; section 12.4 still applies, and the ordering rule with it.

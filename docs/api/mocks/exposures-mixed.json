@@ -54,6 +54,7 @@
           "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
         }
       ],
+      "caveatsNotShown": [],
       "keelLedgerSeq": 65645430,
       "ledgerGap": 40
     },
@@ -105,6 +106,7 @@
           "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
         }
       ],
+      "caveatsNotShown": [],
       "keelLedgerSeq": 65645430,
       "ledgerGap": 3
     },
@@ -154,6 +156,7 @@
           "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
         }
       ],
+      "caveatsNotShown": [],
       "keelLedgerSeq": 65645430,
       "ledgerGap": 3
     },
@@ -199,6 +202,7 @@
           "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
         }
       ],
+      "caveatsNotShown": [],
       "keelLedgerSeq": 65645430,
       "ledgerGap": 3
     },
@@ -244,6 +248,7 @@
           "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
         }
       ],
+      "caveatsNotShown": [],
       "keelLedgerSeq": 65645430,
       "ledgerGap": 3
     },
@@ -287,6 +292,13 @@
         {
           "code": "PATH_PAYMENTS_AND_CEX_NOT_COUNTED",
           "text": "Path payments and centralised exchange liquidity are not counted, so the ratio may overstate the risk."
+        }
+      ],
+      "caveatsNotShown": [
+        {
+          "code": "LIQUIDATION_TERM_ONLY",
+          "reason": "NO_CAPACITY_FIGURE",
+          "text": "Not shown: Keel produced no capacity figure for this asset, so there is no liquidation term and no reachability figure to describe."
         }
       ],
       "keelLedgerSeq": 65645430,
