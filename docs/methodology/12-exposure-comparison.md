@@ -1,7 +1,7 @@
 # Keel: Comparing a Blend Reserve's Exposure with `C_max`
 
 **Methodology version:** 1.3.0-draft
-**Status:** DRAFT, not ratified. Transcribes DEC-025 (ACCEPTED, 2026-11-23) as amended by
+**Status:** RATIFIED by Al, 29 November 2026, at `1.3.0-draft` (DEC-014 section 10.2). Transcribes DEC-025 (ACCEPTED, 2026-11-23) as amended by
 its sections 3.1, 3.2 and 3.3, DEC-027 (2026-11-24) and DEC-028 (ACCEPTED, 2026-11-24).
 Written by Claude under DEC-026 section 2.3. A sentence that states a rule cites the
 decision that states it. Four other kinds of source are cited, each by name where it
@@ -11,9 +11,10 @@ section 12 and `docs/api/keel-openapi.yaml`), and **memo 01**
 `R_liq` and `R_man` (section 4), confirmed by DEC-025 section 3.2 (item C9). A sentence that
 only explains cites nothing.
 
-There is no `[OWNER TO CHOOSE]`, no `[OWNER TO CONFIRM]` and no open item left. The draft
-stays unratified until the owner ratifies it by commit, and the version stays 1.3.0-draft
-until then.
+There is no `[OWNER TO CHOOSE]`, no `[OWNER TO CONFIRM]` and no open item left. The owner
+ratified this file by commit on 29 November 2026. Ratifying changed no definition, so the
+version stays `1.3.0-draft` (DEC-014 section 10.2). The `-draft` suffix belongs to the whole
+set and stays while the thresholds in `09` are chosen rather than calibrated.
 
 An oracle says what the price is. `C_max` (`08-collateral.md`) says what size of
 collateral that price can safely support. This file defines the one comparison that sets a
@@ -365,3 +366,4 @@ record of the same decisions.
 | 1.3.0-draft (third revision) | 24 November 2026. Cited DEC-025 section 3.2 in place of "owner decision of 24 November 2026" everywhere, and dropped the second non-DEC citation from the header. Section 3 now fixes the display of all three ratios (6 places, rounded up) and takes the ceiling from the exact quotient. Section 7: one `L_pool` per pool, `L_pool` minimum and maximum on the asset row, and `ledgerGap` as the largest `| L_pool − L_keel |` over the pools, with the reader unchanged. Section 8 lists `R_liq`, `R_man` and the per-pool `L_pool`. Section 9 item 5 closed, so no item is open. Version unchanged. No change to `08`'s formulas, no new threshold constant |
 | 1.3.0-draft (fourth revision) | 24 November 2026. After a review of the draft: section 4 and section 8 now say when `R_liq` and `R_man` exist (DEC-025 section 3.3, a new section 9 item 14); the binding term is named whenever `C_max` exists, not "always"; the per-pool row of section 8 lists its fields and no ratio, `C_max`, caveat or verdict, as the contract does; the status line no longer claims that every sentence cites a DEC, and a stray word in section 5 is removed. Section 9 has no open item. Version unchanged. No change to `08`'s formulas, no new threshold constant |
 | 1.3.0-draft (fifth revision) | 28 November 2026. After the DEC-029 review: section 4 states that an unreachable manipulation term is reported as absent, section 6 that caveat 2 is not shown when `C_max` is absent, both citing DEC-025 section 3.4; section 9 item 15 added and closed. Version unchanged. No change to `08`'s formulas, no new threshold constant |
+| 1.3.0-draft (ratified) | 29 November 2026. Ratified by Al, by commit. No definition, formula, threshold or verdict row changed: the status line now reads RATIFIED and the sentence that the draft awaits ratification is replaced. The version stays `1.3.0-draft` under DEC-014 section 10.2, because section 10 moves the document version only when a definition is written or changed. Rejected: `1.3.0`, which would say the whole set is settled while `09`'s thresholds are chosen, and `1.4.0-draft`, on the ground that the five revisions above changed rules under one label; they did, but all before anything was in force |
