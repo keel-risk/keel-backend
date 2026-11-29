@@ -290,8 +290,8 @@ info:
   #
   # THREE POINTS THE RECORDS LEAVE OPEN AND THIS DRAFT HAD TO CLOSE FOR THE SHAPE TO
   # EXIST. Al accepted all of them on 24 November 2026, together with the sort key,
-  # the path name /exposures and the methodology version 1.3.0-draft in the examples.
-  # They stay in the contract rather than in a DEC, and they are Al's to change
+  # the path name /exposures and the methodology version 1.3.0-draft in the examples
+  # (that last one is reversed in 1.12.1, below). They stay in the contract rather than in a DEC, and they are Al's to change
   # before this is frozen:
   #
   #  a. EXCEEDS (C_max = 0). DEC-025 section 6 says the contract must settle whether
@@ -337,7 +337,16 @@ info:
   # has never been served and no consumer reads it, so no existing client meets the null.
   # If that is not the owner's reading of DEC-003 section 11.2, the bump is the owner's to
   # change. DEC-003 section 14 records it; chosen by Al on 28 November 2026 in discussion.
-  version: 1.12.0
+  #
+  # 1.12.1, 29 November 2026. EXAMPLE VALUES ONLY, which is why it is a patch. The ten
+  # `methodologyVersion` values in `ExposureMixed` move from `1.3.0-draft` to `1.0.8-draft`.
+  # DEC-014 section 10 keeps two clocks: the document version (`1.3.0-draft`) is read by
+  # the files in docs/methodology/, and every API output carries the ENGINE version, which
+  # is `domain.MethodologyVersion`, `1.0.8-draft`. The handler sends `1.0.8-draft` (evidence
+  # of 29 November 2026), and every other example in this file already did. This REVERSES
+  # the acceptance of 24 November recorded above, by Al on 29 November 2026. No schema, no
+  # field and no generated type moves. DEC-003 section 15 records it.
+  version: 1.12.1
   description: |
     A read-only API for the liquidity risk metrics of Stellar assets.
 
@@ -3171,7 +3180,7 @@ components:
               type: credit_alphanum4
               issuer: GSYNTHAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
             ledgerSeq: 65645430
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '1000.0000000'
             exposureUsdc: '2500.0000000'
             poolLedgerSeqMin: 65645390
@@ -3215,7 +3224,7 @@ components:
               type: credit_alphanum4
               issuer: GSYNTHBABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
             ledgerSeq: 65645430
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '1000000000000.0000001'
             exposureUsdc: '1000000000000.0000001'
             poolLedgerSeqMin: 65645433
@@ -3255,7 +3264,7 @@ components:
               type: credit_alphanum4
               issuer: GSYNTHCABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
             ledgerSeq: 65645430
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '100.0000000'
             exposureUsdc: '200.0000000'
             poolLedgerSeqMin: 65645433
@@ -3293,7 +3302,7 @@ components:
               type: credit_alphanum4
               issuer: GSYNTHDABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
             ledgerSeq: 65645430
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '100.0000000'
             exposureUsdc: null
             poolLedgerSeqMin: 65645433
@@ -3329,7 +3338,7 @@ components:
               type: credit_alphanum4
               issuer: GSYNTHEABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
             ledgerSeq: 65645430
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '0.0000000'
             exposureUsdc: '0.0000000'
             poolLedgerSeqMin: 65645433
@@ -3365,7 +3374,7 @@ components:
               type: credit_alphanum4
               issuer: GSYNTHFABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ
             ledgerSeq: 65645430
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '100.0000000'
             exposureUsdc: '200.0000000'
             poolLedgerSeqMin: 65645433
@@ -3404,7 +3413,7 @@ components:
               type: credit_alphanum4
               issuer: GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
             ledgerSeq: 65645433
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '5000000.0000000'
             exposureUsdc: null
             poolLedgerSeqMin: 65645433
@@ -3418,7 +3427,7 @@ components:
             contractAddress: CRESGAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
             asset: null
             ledgerSeq: 65645433
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '100.0000000'
             exposureUsdc: null
             poolLedgerSeqMin: 65645433
@@ -3436,7 +3445,7 @@ components:
             contractAddress: CRESHAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR
             asset: null
             ledgerSeq: 65645433
-            methodologyVersion: '1.3.0-draft'
+            methodologyVersion: '1.0.8-draft'
             suppliedUnits: '5000000.0000000'
             exposureUsdc: null
             poolLedgerSeqMin: 65645433
@@ -3454,4 +3463,4 @@ components:
           decimalPlaces: 6
           rounding: CEILING
         suppliedBasis: UPPER_BOUND
-        methodologyVersion: '1.3.0-draft'
+        methodologyVersion: '1.0.8-draft'

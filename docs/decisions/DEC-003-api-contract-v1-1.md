@@ -837,3 +837,37 @@ strictly, the bump class changes and this section is corrected by a dated entry,
   This adds to the message of section 12.5 and is part of freeze condition 4.
 - The handler may now be written (section 12.4's condition is met: the fixture was verified under
   DEC-029). It builds the `NOT_MONITORED` row from the contract address alone.
+
+## 15. What v1.12.1 changed, 29 November 2026
+
+**Al, 2026-11-29.** Chosen by the owner in discussion on 29 November 2026. Claude drafted the
+change and this section. Nothing above is edited.
+
+**A REVERSAL, stated as one.** On 24 November 2026 Al accepted `1.3.0-draft` as the
+`methodologyVersion` in the `/exposures` examples, and the contract comment of 1.10.0 records
+it. That value is reversed here: the ten `methodologyVersion` values in `ExposureMixed` move to
+`1.0.8-draft`.
+
+**Why.** DEC-014 section 10 keeps two clocks. The document version, `1.3.0-draft`, is read by
+the files in `docs/methodology/`. Every API output carries the engine version,
+`domain.MethodologyVersion`, which is `1.0.8-draft`, and the section 10 table names "the
+examples in `docs/api/keel-openapi.yaml`" among the things that follow the engine clock. The
+`/exposures` handler sends `1.0.8-draft`
+(`docs/evidences/2026-11-29-blend-exposure-first-run/raw/exposures.json`), and every other
+example in the contract already carried it. The `/exposures` examples were the only ones that
+named the document clock, so a consumer reading the example would have expected a value the
+engine never sends.
+
+**Why a patch.** Example values only. No schema, field, enum or generated type moves, and a
+response that validated against 1.12.0 still validates. `docs/api/mocks/` is regenerated and
+`make api-mocks-check` passes.
+
+**Rejected.** Raising the engine version to `1.3.0-draft` so that the examples become true.
+DEC-014 section 10 moves the engine clock only when the behaviour of the code that computes a
+stored row changes. `/exposures` computes at request time and stores nothing, and raising the
+constant would drop every stored row out of the API until it was recomputed, which is the
+Road A cost section 10 measured and declined.
+
+**What follows.** The copy of the contract in `keel-frontend` (`public/evidence/`, pull request
+#15) is at 1.12.0 and is refreshed with the next change there. No generated type moves, so the
+dashboard is unaffected.
