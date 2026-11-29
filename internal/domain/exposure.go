@@ -357,3 +357,26 @@ func ceilQuotient(n, d decimal.Decimal) *decimal.Decimal {
 	out := decimal.NewFromBigInt(q, -ratioPlaces)
 	return &out
 }
+
+// ApplyStoredCapacity fills the capacity members of an ExposureInput from a stored
+// result. C_max and its two terms are the stored figures, passed through unchanged,
+// so this is not a second computation of C_max and cannot drift from the first. The
+// two raw denominators of R_liq and R_man are read from the stored ladders at the
+// rungs the parameters name. A rung that is missing, or a target that is
+// unreachable, leaves its denominator nil and its ratio absent: a missing rung is
+// not a zero (the same refusal as findDepth).
+func ApplyStoredCapacity(in *ExposureInput, r AssetRisk, p Params) {
+	in.MidPrice = r.MidPrice
+	in.KeelLedger = r.LedgerSeq
+	in.CMax = r.MaxSafeCollateral
+	in.LiquidationLimit = r.MaxSafeCollateralLiquidation
+	in.ManipulationLimit = r.MaxSafeCollateralManipulation
+	if d, ok := findDepth(r.Depth, p.LiquidationDelta); ok {
+		sell := d.SellSide
+		in.SellDepth = &sell
+	}
+	if m, ok := findManipulation(r.ManipulationCostOrderbookOnly, p.ManipulationCriticalDelta); ok && m.Reachable {
+		cost := m.Cost
+		in.ManipulationCost = &cost
+	}
+}
