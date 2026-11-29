@@ -2,6 +2,7 @@
   "items": [
     {
       "coverage": "MONITORED",
+      "contractAddress": "CRESAAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
       "asset": {
         "code": "TSTA",
         "type": "credit_alphanum4",
@@ -60,6 +61,7 @@
     },
     {
       "coverage": "MONITORED",
+      "contractAddress": "CRESBAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
       "asset": {
         "code": "TSTB",
         "type": "credit_alphanum4",
@@ -112,6 +114,7 @@
     },
     {
       "coverage": "MONITORED",
+      "contractAddress": "CRESCAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
       "asset": {
         "code": "TSTC",
         "type": "credit_alphanum4",
@@ -162,6 +165,7 @@
     },
     {
       "coverage": "MONITORED",
+      "contractAddress": "CRESDAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
       "asset": {
         "code": "TSTD",
         "type": "credit_alphanum4",
@@ -208,6 +212,7 @@
     },
     {
       "coverage": "MONITORED",
+      "contractAddress": "CRESEAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
       "asset": {
         "code": "TSTE",
         "type": "credit_alphanum4",
@@ -254,6 +259,7 @@
     },
     {
       "coverage": "MONITORED",
+      "contractAddress": "CRESFAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
       "asset": {
         "code": "TSTF",
         "type": "credit_alphanum4",
@@ -305,35 +311,8 @@
       "ledgerGap": 3
     },
     {
-      "coverage": "NOT_MONITORED",
-      "asset": {
-        "code": "TSTG",
-        "type": "credit_alphanum4",
-        "issuer": "GSYNTHGABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ"
-      },
-      "ledgerSeq": 65645433,
-      "methodologyVersion": "1.3.0-draft",
-      "suppliedUnits": "100.0000000",
-      "exposureUsdc": null,
-      "poolLedgerSeqMin": 65645433,
-      "poolLedgerSeqMax": 65645433,
-      "pools": [
-        {
-          "poolAddress": "CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
-          "poolLedgerSeq": 65645433,
-          "suppliedUnits": "40.0000000",
-          "exposureUsdc": null
-        },
-        {
-          "poolAddress": "CPOOLBABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
-          "poolLedgerSeq": 65645433,
-          "suppliedUnits": "60.0000000",
-          "exposureUsdc": null
-        }
-      ]
-    },
-    {
       "coverage": "QUOTE_ASSET",
+      "contractAddress": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
       "asset": {
         "code": "USDC",
         "type": "credit_alphanum4",
@@ -356,11 +335,33 @@
     },
     {
       "coverage": "NOT_MONITORED",
-      "asset": {
-        "code": "USDC",
-        "type": "credit_alphanum4",
-        "issuer": "GSYNTHHABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ"
-      },
+      "contractAddress": "CRESGAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
+      "asset": null,
+      "ledgerSeq": 65645433,
+      "methodologyVersion": "1.3.0-draft",
+      "suppliedUnits": "100.0000000",
+      "exposureUsdc": null,
+      "poolLedgerSeqMin": 65645433,
+      "poolLedgerSeqMax": 65645433,
+      "pools": [
+        {
+          "poolAddress": "CPOOLAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
+          "poolLedgerSeq": 65645433,
+          "suppliedUnits": "40.0000000",
+          "exposureUsdc": null
+        },
+        {
+          "poolAddress": "CPOOLBABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
+          "poolLedgerSeq": 65645433,
+          "suppliedUnits": "60.0000000",
+          "exposureUsdc": null
+        }
+      ]
+    },
+    {
+      "coverage": "NOT_MONITORED",
+      "contractAddress": "CRESHAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQR",
+      "asset": null,
       "ledgerSeq": 65645433,
       "methodologyVersion": "1.3.0-draft",
       "suppliedUnits": "5000000.0000000",

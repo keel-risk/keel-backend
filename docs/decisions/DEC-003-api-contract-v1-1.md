@@ -777,3 +777,63 @@ Rejected:
   until it is.
 - The frontend's generated types must be regenerated from the contract in `keel-frontend`.
 - No handler is written; section 12.4 still applies, and the ordering rule with it.
+
+## 14. What v1.12.0 changed, 28 November 2026
+
+**Al, 2026-11-28.** Recorded from the owner's choice in discussion on 28 November 2026 (the first
+of three options). Claude drafted the change and this section; the choice is Al's. Nothing above is
+edited.
+
+### 14.1 The problem it answers
+
+Section 12 gave every asset row an `asset` (`code`, `type`, `issuer`), and DEC-028 point 4 says
+every reserve of every pool appears. Keel stores a Blend reserve as the **contract address** the
+pool names it by (`blend_reserve_readings.asset`). A classic asset's address is derived from its
+code and issuer, so Keel can go from a monitored asset to its address. It cannot go the other
+way for an asset it does not monitor: the address says nothing about code or issuer, and a token
+that is not a classic asset (the census shows tokens such as `xSolvBTC`) has no issuer to find.
+The only identity the census file holds for them is a ticker, which `CLAUDE.md` forbids matching
+on. A row that must carry a code and an issuer would have had them guessed.
+
+### 14.2 What changed
+
+- Every asset row gains a required `contractAddress` (`^C[A-Z2-7]{55}$`), the key the pool uses.
+- `asset` leaves `ExposureRowCommon`. It stays required and non-null on `MONITORED` and
+  `QUOTE_ASSET` rows, where Keel knows the asset. On `NOT_MONITORED` rows it is required and
+  **null**.
+- The sort order of section 12 (`asset.code`, then `asset.issuer`) cannot place a row with no
+  asset, so rows that have an `asset` sort that way first and rows whose `asset` is null follow,
+  sorted by `contractAddress`. The example puts the `QUOTE_ASSET` row ahead of the unmonitored ones
+  for that reason.
+- The example `ExposureMixed` gains `contractAddress` on its nine rows and `asset: null` on its
+  two `NOT_MONITORED` rows. The `QUOTE_ASSET` row carries the real USDC reserve address from the
+  4 November census; every other address is synthetic.
+
+### 14.3 Why a minor, and why that is the owner's call
+
+Section 11.2 treats a breaking change as one that renames a field, gains an enum member, or moves
+an existing value. A required field turning null on one variant is arguably that. It is recorded
+as a **minor** because `/exposures` has never been served: no handler exists, no consumer reads
+it, and the frontend has no file that mentions exposure. If the owner reads section 11.2 more
+strictly, the bump class changes and this section is corrected by a dated entry, not edited.
+
+### 14.4 Rejected
+
+- **Resolve the issuer at ingestion** (call `name()` on each Stellar Asset Contract and store the
+  result, migration 0013). It serves classic assets only: a token that is not a classic asset
+  still has no issuer, so the contract would have had to change anyway, and the ingestion change
+  is extra work for a smaller part of the problem.
+- **A static map from address to `CODE:ISSUER` in `configs/`.** Data kept by hand, and an issuer
+  entered wrongly is a row that looks complete.
+- **A `symbol` field.** The census holds a ticker and the store does not. A ticker is not an
+  identity, and adding a field no record can fill is the shape of a contract that promises more
+  than the data holds. It can be added later, as its own minor, when the ingestion stores it.
+
+### 14.5 What follows
+
+- `docs/api/mocks/` is regenerated; `make api-mocks-check` passes.
+- The frontend's generated types are regenerated in `keel-frontend`. A consumer that draws a
+  `NOT_MONITORED` row must show `contractAddress` and must not treat a null `asset` as an error.
+  This adds to the message of section 12.5 and is part of freeze condition 4.
+- The handler may now be written (section 12.4's condition is met: the fixture was verified under
+  DEC-029). It builds the `NOT_MONITORED` row from the contract address alone.
