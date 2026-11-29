@@ -1,8 +1,12 @@
 # SOW 2, Deliverable 1, Week 1, Part 5: decision sheet for Al
 
-**Status:** DRAFT. Claude wrote it; **every choice below is Al's**. Claude's recommendations are
-labelled as such and decide nothing.
+**Status:** ANSWERED by Al, 29 November 2026. Every choice below is Al's.
 **Date:** 24 November 2026
+**Update, 29 November 2026:** Al answered D1 to D6 (section D head and section G2). D4 part (b)
+was chosen in conversation the same day: the class attaches to the pair (route, asset asked),
+not to an oracle alone. Section E carries a status note of the same date. The two updates
+below are dated 24 November and are kept as written; their line "D1 to D6 are not decided"
+was true on that date.
 **Update, 24 November 2026 (later the same day):** Al decided A1, A2, B (3a to 7) and C (8, 9,
 10) and C12 was closed by DEC-028. Sections A to C below are kept as written, each with a
 **DECIDED** or **CLOSED** line at its head, and section G records the decisions. D1 to D6
@@ -87,6 +91,10 @@ clear "DRAFT", decide the version under DEC-014 section 10, and commit.
 
 ## D. Oracle classification (`docs/evidences/2026-11-24-blend-oracle-classification/`)
 
+**DECIDED, 29 November 2026.** D1, D2, D3, D5 and D6: the recommendation. D4: (a) yes, and
+(b) the class attaches to the pair (route, asset asked). See section G2. These are not the
+"D1 to D3" of that README's section 5, which are earlier decisions of 24 November.
+
 **What is now verified, so you do not have to:** the table's 53 rows are exactly the 53 live reserves. The
 resolver agrees with the table on all 31 rows it can follow. Of the other 22, **19 were re-observed on chain
 today** (the pool's own oracle returns the same figure as the table's final oracle: 12 reproduced price for
@@ -118,6 +126,17 @@ not before.
 | E5 | Whether pre-sprint work moves the sprint start date from 1 December | how the 30 day window is reported |
 | E6 | Push the branch and open a pull request | nothing is pushed |
 
+**Status of E, 29 November 2026.** The table above is kept as written on 24 November.
+
+| # | Status |
+|---|---|
+| E1 | Done. The fixture was verified under DEC-029 (two evaluators and owner review) and moved to `testdata/fixtures/exposure-comparison.md` in commit `0e90d8f` |
+| E2 | Done in substance. `CLAUDE.md` has rows for `docs/methodology/`, `testdata/fixtures-draft/`, `docs/funding/` and `internal/blend`, and DEC-026 is ACCEPTED. `scripts/blend-ingestion/` and `scripts/blend-exposure-evidence/` have no row of their own and inherit GREEN from `scripts/` |
+| E3 | Open. On 29 November the stored pool readings were found about five days old (`docs/evidences/2026-11-29-blend-exposure-first-run/`) |
+| E4 | Open |
+| E5 | Open |
+| E6 | In part. keel-frontend pull request #15 is open. This repository's branch `feat/sow2-d1-blend-exposure` is not pushed |
+
 ## G. Decisions of 24 November 2026, as recorded
 
 Al's written decisions. They are recorded here because no DEC states B3a, B3b, B6, B7, C8,
@@ -139,7 +158,21 @@ A1, A2 and B4 are also in DEC-025 section 3.1 (A2 and B4) or in `12` section 3 (
 | C9 | Formulas of `R_liq` and `R_man` from memo 01: confirmed, with one sentence in `12` section 4 that the raw ratios are not comparable with `R_A` and must not be shown on the same scale. Display: 6 places, rounded up from the exact quotient (DEC-025 section 3.2). Existence: DEC-025 section 3.3 |
 | C10 | The field list of `12` section 8 is what the response must be able to show: confirmed |
 | C12 | Closed by DEC-028 |
-| D1 to D6 | **Not decided.** Unchanged |
+| D1 to D6 | **Not decided** on 24 November. Decided on 29 November: section G2 |
+
+## G2. Decisions of 29 November 2026, as recorded
+
+Al's answers to section D, given in the answer form (section F) and, for D4 part (b), in
+conversation the same day. Recorded in the classification README too (its section 5).
+
+| Item | Decision |
+|---|---|
+| D1 | `base_identity` (USDC priced against USDC, 2 reserves) is part of `fixed_peg`; `peg_basis` carries the difference |
+| D2 | The `CB4OFHAY` reserve whose asset is an oracle contract stays `fixed_peg` with its flag. The pool operator is to be asked whether it is intended |
+| D3 | The table keeps each oracle's own price unit (`price_unit`); conversion is a later step |
+| D4 | (a) Spectra is `nav`, with `price_unit` marking it is not USD, and RedStone is `external_feed`, with `heartbeat_s` as an attribute. (b) The class attaches to the pair (route, asset asked): the oracle the pool is configured with, followed through `path` to the final oracle, and `key_asked`. Not to an oracle alone, because six of the oracles pools call return different classes for different assets (for example `CAVRP26C`: 4 `external_feed`, 6 `nav`), and the `fixed_peg` rows have no final oracle to attach a class to |
+| D5 | The table is approved as the Week 1 classification, with the 3 FxDAO rows (USDx, EURx, GBPx) marked as unsupported, as the recommendation set out. The marking is not yet in the table (it still reads `unreadable_now` with no `unsupported` mark), so the condition is open |
+| D6 | The Spectra source (Business Source License 1.1) and the Orbit bridge source (no licence file) stay out of the repository; their commits and hashes are in the README |
 
 **Item 5, the reader check (read only, `internal/blend/reader.go` and `rpc.go`; no code
 changed). CLOSED by DEC-025 section 3.2; kept as the evidence.** Reserves of all pools are **not** read in one RPC response. Each `Invoke` is one
@@ -180,6 +213,11 @@ A1: P1 | P2
 A2: A | B (and: draft the DEC-025 amendment: yes/no)
 B (3a, 3b, 4, 5, 6, 7): keep as drafted | list the numbers to change
 C (8, 9, 10, 12): confirm | edit | delete, per item
-D1..D6: yes | no | change
+D1: yes
+D2: yes
+D3: yes
+D4: yes
+D5: yes
+D6: yes
 E: which of E1 to E6 are done
 ```

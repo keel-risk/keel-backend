@@ -260,6 +260,36 @@ Al's answers (24 November 2026), recorded here because they shape the table:
    each oracle's own unit and a later comparison step converts**, so the table stays a
    record of what each oracle says and not of Keel's reading of it.
 
+**Answered, 29 November 2026.** The three items above, and the rest of what the table
+needed, were put to Al as D1 to D6 of `docs/funding/sow-2-d1-week1-05-decision-sheet.md`
+(section D). That numbering is the sheet's and is not the D1 to D3 at the top of this
+section. Al's answers, recorded in full in the sheet's section G2:
+
+- **Sheet D1 (item 1 above):** yes, `base_identity` is `fixed_peg`, and `peg_basis` carries
+  the difference.
+- **Sheet D2 (item 2 above):** yes, `CB4OFHAY` stays `fixed_peg` with its flag, and the pool
+  operator is to be asked.
+- **Sheet D3 (item 3 above):** yes, each oracle's own unit is kept and conversion is a later
+  step.
+- **Sheet D4, the taxonomy:** (a) Spectra is `nav` and RedStone is `external_feed`, as the
+  table has them. (b) **The class attaches to the pair (route, asset asked)**: the oracle the
+  pool is configured with, followed through `path` to the final oracle, and `key_asked`. Not
+  to an oracle alone, because six of the oracles pools call return different classes for
+  different assets in this table (`CAVRP26C`: 4 `external_feed`, 6 `nav`; `CCCG2Q67`: 2 and 3;
+  `CAD2MCFU`, `CBRSGBE2`, `CDWVDWLU`, `CD74A3C5`: `sdex` beside `fixed_peg`), and the
+  `fixed_peg` rows have no final oracle at all. The table already holds one row per reserve
+  with its `path`, `final_oracle` and `key_asked`, so no row changes.
+- **Sheet D5:** the table is approved as the Week 1 classification, with the 3 FxDAO rows
+  (USDx, EURx, GBPx) marked as unsupported. **That marking is not yet in the table:** on
+  29 November the three rows still read `external_feed` with the attribute
+  `unreadable_now=Error(Contract,#2)` and no `unsupported` mark. Adding it goes through
+  `build-table.py`, and until it is done the approval carries that condition open.
+- **Sheet D6:** the Spectra and Orbit sources stay out of the repository, cited by commit and
+  hash as at the top of this file.
+
+The **Status** line at the top of this file still reads DRAFT and was written on
+24 November. It is not edited here; the answer above is what changed it.
+
 ## 6. What is not established
 
 - How Reflector derives `CALI2BYU` and `CAFJZQWS` prices from trades. The class follows the
