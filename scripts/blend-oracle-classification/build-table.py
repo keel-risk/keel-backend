@@ -78,6 +78,11 @@ for r in rows_in:
                 leaf = "CB5OTV4G"
                 key = {"CDIKURWH": "Other:USD", "CBN3NCJS": "Other:EUR", "CBCO65UO": "Other:GBP"}[p]
                 path = "CDCFT5QD(proxy, Paid) -> CB5OTV4G"
+                # Decision sheet D5, 29 November 2026: these three routes are marked
+                # unsupported. An attribute and not a class (README section 5, D2 of
+                # 24 November), and on the route rather than on the oracle (sheet D4 b):
+                # XLM through the same proxy ends at Reflector and is not marked.
+                flags.append("unsupported")
         elif w == "CBMGLKUQ":
             leaf, key, path = "CBMGLKUQ", "Stellar:" + a, "CBMGLKUQ(direct)"
         elif w == "CC4VF5DW":

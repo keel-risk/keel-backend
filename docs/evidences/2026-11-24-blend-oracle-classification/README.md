@@ -284,6 +284,10 @@ section. Al's answers, recorded in full in the sheet's section G2:
   29 November the three rows still read `external_feed` with the attribute
   `unreadable_now=Error(Contract,#2)` and no `unsupported` mark. Adding it goes through
   `build-table.py`, and until it is done the approval carries that condition open.
+  **Done later on 29 November:** `build-table.py` now adds the attribute `unsupported` to
+  the three FxDAO routes, and the table was regenerated. Exactly those three rows changed;
+  their class stays `external_feed`, because a status is an attribute and never a class
+  (D2 above). The XLM row through the same proxy ends at Reflector and is not marked.
 - **Sheet D6:** the Spectra and Orbit sources stay out of the repository, cited by commit and
   hash as at the top of this file.
 
