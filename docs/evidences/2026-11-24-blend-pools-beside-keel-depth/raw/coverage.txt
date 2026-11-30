@@ -1,0 +1,27 @@
+monitored assets: 85 (from https://api.keels.app/v1)
+census reserves:  53, of which 28 hold supply (from docs/evidences/2026-11-04-blend-v2-pool-census/pools.json)
+matched to a monitored asset: 6 distinct asset(s)
+  AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA          2 reserve row(s) in 2 pool(s), 1 with supply
+    contract CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK
+  EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2          4 reserve row(s) in 4 pool(s), 2 with supply
+    contract CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV
+  USDGLO:GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV        2 reserve row(s) in 2 pool(s), 1 with supply
+    contract CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE
+  USDx:GAVH5ZWACAY2PHPUG4FL3LHHJIYIHOFPSIUGM2KHK25CJWXHAV6QKDMN          1 reserve row(s) in 1 pool(s), 1 with supply
+    contract CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP
+  USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC         7 reserve row(s) in 7 pool(s), 3 with supply
+    contract CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR
+  native                                                                 10 reserve row(s) in 10 pool(s), 5 with supply
+    contract CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA
+reserve rows with supply that Keel has a depth figure for: 13 of 28
+reserve rows with supply and NO monitored asset: 15
+  CETES        3 row(s)
+  EURx         1 row(s)
+  GBPx         1 row(s)
+  PYUSD        1 row(s)
+  SolvBTC      1 row(s)
+  TESOURO      1 row(s)
+  USDC         4 row(s)
+  oUSD         1 row(s)
+  wPT-steakUSDC(USDC)-2026/11/02 1 row(s)
+  xSolvBTC     1 row(s)

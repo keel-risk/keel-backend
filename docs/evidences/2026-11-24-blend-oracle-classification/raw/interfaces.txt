@@ -1,0 +1,152 @@
+### CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M
+fn base(env: soroban_sdk::Env) -> Asset;
+fn admin(env: soroban_sdk::Env) -> Option<soroban_sdk::Address>;
+fn price(env: soroban_sdk::Env, asset: Asset, timestamp: u64) -> Option<PriceData>;
+fn assets(env: soroban_sdk::Env) -> soroban_sdk::Vec<Asset>;
+fn config(env: soroban_sdk::Env, config: ConfigData);
+fn prices(
+fn expires(env: soroban_sdk::Env, asset: Asset) -> Option<u64>;
+fn version(env: soroban_sdk::Env) -> u32;
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;
+fn set_price(env: soroban_sdk::Env, updates: PriceUpdate, timestamp: u64);
+fn add_assets(env: soroban_sdk::Env, assets: soroban_sdk::Vec<Asset>);
+fn cache_size(env: soroban_sdk::Env) -> u32;
+fn fee_config(env: soroban_sdk::Env) -> FeeConfig;
+fn resolution(env: soroban_sdk::Env) -> u32;
+fn last_timestamp(env: soroban_sdk::Env) -> u64;
+fn set_cache_size(env: soroban_sdk::Env, cache_size: u32);
+fn set_fee_config(env: soroban_sdk::Env, fee_config: FeeConfig);
+fn update_contract(env: soroban_sdk::Env, wasm_hash: soroban_sdk::BytesN<32>);
+fn extend_asset_ttl(
+fn estimate_retention_cost(
+fn history_retention_period(env: soroban_sdk::Env) -> Option<u64>;
+fn set_history_retention_period(env: soroban_sdk::Env, period: u64);
+### CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN
+fn base(env: soroban_sdk::Env) -> Asset;
+fn admin(env: soroban_sdk::Env) -> Option<soroban_sdk::Address>;
+fn price(env: soroban_sdk::Env, asset: Asset, timestamp: u64) -> Option<PriceData>;
+fn assets(env: soroban_sdk::Env) -> soroban_sdk::Vec<Asset>;
+fn config(env: soroban_sdk::Env, config: ConfigData);
+fn prices(
+fn expires(env: soroban_sdk::Env, asset: Asset) -> Option<u64>;
+fn version(env: soroban_sdk::Env) -> u32;
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;
+fn set_price(env: soroban_sdk::Env, updates: PriceUpdate, timestamp: u64);
+fn add_assets(env: soroban_sdk::Env, assets: soroban_sdk::Vec<Asset>);
+fn cache_size(env: soroban_sdk::Env) -> u32;
+fn fee_config(env: soroban_sdk::Env) -> FeeConfig;
+fn resolution(env: soroban_sdk::Env) -> u32;
+fn last_timestamp(env: soroban_sdk::Env) -> u64;
+fn set_cache_size(env: soroban_sdk::Env, cache_size: u32);
+fn set_fee_config(env: soroban_sdk::Env, fee_config: FeeConfig);
+fn update_contract(env: soroban_sdk::Env, wasm_hash: soroban_sdk::BytesN<32>);
+fn extend_asset_ttl(
+fn estimate_retention_cost(
+fn history_retention_period(env: soroban_sdk::Env) -> Option<u64>;
+fn set_history_retention_period(env: soroban_sdk::Env, period: u64);
+### CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK
+fn base(env: soroban_sdk::Env) -> Asset;
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn resolution(env: soroban_sdk::Env) -> u32;
+fn period(env: soroban_sdk::Env) -> Option<u64>;
+fn assets(env: soroban_sdk::Env) -> soroban_sdk::Vec<Asset>;
+fn last_timestamp(env: soroban_sdk::Env) -> u64;
+fn price(env: soroban_sdk::Env, asset: Asset, timestamp: u64) -> Option<PriceData>;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;
+fn prices(
+fn x_last_price(
+fn x_price(
+fn x_prices(
+fn twap(env: soroban_sdk::Env, asset: Asset, records: u32) -> Option<i128>;
+fn x_twap(
+fn version(env: soroban_sdk::Env) -> u32;
+fn admin(env: soroban_sdk::Env) -> Option<soroban_sdk::Address>;
+fn config(env: soroban_sdk::Env, config: ConfigData);
+fn add_assets(
+fn set_period(env: soroban_sdk::Env, period: u64);
+fn set_price(env: soroban_sdk::Env, updates: soroban_sdk::Vec<i128>, timestamp: u64);
+fn update_contract(env: soroban_sdk::Env, wasm_hash: soroban_sdk::BytesN<32>);
+### CCXUCI36ZMUPHAQENQURA4R6QMXA7F4KYWUGNFLQ7ADJ5YEMPJV7PNPL
+fn base(env: soroban_sdk::Env) -> Asset;
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn resolution(env: soroban_sdk::Env) -> u32;
+fn period(env: soroban_sdk::Env) -> Option<u64>;
+fn assets(env: soroban_sdk::Env) -> soroban_sdk::Vec<Asset>;
+fn last_timestamp(env: soroban_sdk::Env) -> u64;
+fn price(env: soroban_sdk::Env, asset: Asset, timestamp: u64) -> Option<PriceData>;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;
+fn prices(
+fn x_last_price(
+fn x_price(
+fn x_prices(
+fn twap(env: soroban_sdk::Env, asset: Asset, records: u32) -> Option<i128>;
+fn x_twap(
+fn version(env: soroban_sdk::Env) -> u32;
+fn admin(env: soroban_sdk::Env) -> Option<soroban_sdk::Address>;
+fn config(env: soroban_sdk::Env, config: ConfigData);
+fn add_assets(
+fn set_period(env: soroban_sdk::Env, period: u64);
+fn set_price(env: soroban_sdk::Env, updates: soroban_sdk::Vec<i128>, timestamp: u64);
+fn update_contract(env: soroban_sdk::Env, wasm_hash: soroban_sdk::BytesN<32>);
+### CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF
+fn base(env: soroban_sdk::Env) -> Asset;
+fn price(
+fn assets(env: soroban_sdk::Env) -> soroban_sdk::Vec<Asset>;
+fn prices(
+fn upgrade(
+fn add_feed(
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<Sep40PriceData>;
+fn resolution(env: soroban_sdk::Env) -> u32;
+fn remove_feed(
+fn update_feed(
+fn change_owner(
+fn __constructor(
+fn set_resolution(
+fn accept_ownership(env: soroban_sdk::Env) -> Result<(), soroban_sdk::Error>;
+fn extend_entries_ttl(env: soroban_sdk::Env);
+fn cancel_ownership_transfer(
+### CC4VF5DWLP7BITBPT4VMXP3SZ3FSTVMHG2B73Q4ZACAL7DMNVUX3EGL4
+fn bump(env: soroban_sdk::Env, ledgers: u32) -> Result<(), OracleError>;
+fn price(env: soroban_sdk::Env, timestamp: u64) -> Option<PriceData>;
+fn get_pt(env: soroban_sdk::Env) -> soroban_sdk::Address;
+fn upgrade(
+fn decimals(env: soroban_sdk::Env) -> Result<u32, OracleError>;
+fn get_owner(env: soroban_sdk::Env) -> Option<soroban_sdk::Address>;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;
+fn initialize(
+fn get_maturity(env: soroban_sdk::Env) -> Result<u64, OracleError>;
+fn get_upgrader(env: soroban_sdk::Env) -> Option<soroban_sdk::Address>;
+fn set_upgrader(
+fn get_start_time(env: soroban_sdk::Env) -> Result<u64, OracleError>;
+fn get_description(env: soroban_sdk::Env) -> soroban_sdk::String;
+fn accept_ownership(env: soroban_sdk::Env);
+fn renounce_ownership(env: soroban_sdk::Env);
+fn transfer_ownership(
+fn get_future_pt_value(env: soroban_sdk::Env) -> Result<i128, OracleError>;
+fn set_future_pt_value(
+fn get_initial_implied_apy(env: soroban_sdk::Env) -> Result<i128, OracleError>;
+### CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC
+### CB5OTV4GV24T5USEZHFVYGC3F4A4MPUQ3LN56E76UK2IT7MJ6QXW4TFS
+### CAD2MCFUXSNE4NU3G3YQUIWRZYPAUIPN45NHQCEBGJXRGFXU62JQOTUU
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn add_asset(env: soroban_sdk::Env, asset: Asset, to: Asset);
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;
+fn set_admin(env: soroban_sdk::Env, new_admin: soroban_sdk::Address);
+fn __constructor(
+### CBRSGBE2NV7ACJS7RPMN5LDAFAB2NMDMXCJDJIIZKIWTXCBNZYEMCVE6
+fn __constructor(
+fn add_asset(env: soroban_sdk::Env, asset: Asset, to: Asset);
+fn set_oracles(
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;
+fn set_admin(env: soroban_sdk::Env, new_admin: soroban_sdk::Address);
+fn upgrade(env: soroban_sdk::Env, new_wasm_hash: soroban_sdk::BytesN<32>);
+### CDCFT5QDCNRJFRXWTTQJSJPEILIKTH2AYBFBM5HJEXMEVRHT5CEM52D6
+fn upgrade(env: soroban_sdk::Env, new: soroban_sdk::BytesN<32>);
+fn set_config(env: soroban_sdk::Env, adm: soroban_sdk::Address, config: Config);
+fn set_proxy(env: soroban_sdk::Env, proxy_route: ProxyRoute);
+fn decimals(env: soroban_sdk::Env) -> u32;
+fn lastprice(env: soroban_sdk::Env, asset: Asset) -> Option<PriceData>;

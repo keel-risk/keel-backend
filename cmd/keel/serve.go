@@ -25,6 +25,7 @@ import (
 	"syscall"
 
 	"github.com/Keel-Official/keel-backend/internal/api"
+	"github.com/Keel-Official/keel-backend/internal/blend"
 	"github.com/Keel-Official/keel-backend/internal/domain"
 	"github.com/Keel-Official/keel-backend/internal/store"
 )
@@ -96,7 +97,10 @@ Stellar network.
 		Params:              domain.DefaultParams(),
 		HistoricalAvailable: *historical,
 		BuildRevision:       buildRevision,
-		Logf:                logger.Printf,
+		// GET /exposures joins a Blend reserve to a monitored asset by contract
+		// address. The derivation is a hash and touches no network.
+		ContractOf: contractOf,
+		Logf:       logger.Printf,
 	})
 	if err != nil {
 		return fmt.Errorf("serve: %w", err)
@@ -111,4 +115,15 @@ Stellar network.
 	}
 	logger.Print("stopped")
 	return nil
+}
+
+// contractOf is the token contract address of an asset on mainnet. It is the one
+// place the API's asset type meets internal/blend's, and it lives here so that
+// internal/api never imports an adapter package.
+func contractOf(a domain.Asset) (string, error) {
+	ref := blend.AssetRef{Code: a.Code, Issuer: a.Issuer}
+	if a.IsNative() {
+		ref = blend.AssetRef{Native: true}
+	}
+	return ref.ContractID(blend.MainnetPassphrase)
 }

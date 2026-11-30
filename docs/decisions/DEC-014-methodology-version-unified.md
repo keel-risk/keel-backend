@@ -117,6 +117,7 @@ below the section it concerns, and no earlier sentence is edited or deleted.
 
 | 19 September 2026 | Section 9 added. The set has drifted off the decision in section 1 and now carries THREE versions, two of them without the `-draft` suffix. Drafted by Claude; it measures and proposes and decides nothing |
 | 25 September 2026 | Section 10 added. **Road B taken** and `1.2.0-draft` chosen, which REVERSES section 1 for the code constant only. Decided by Al in a working session; drafted and applied by Claude. Section 1 is left as written, as the zone rule requires |
+| 24 November 2026 | Section 10.1 added. The document version moved from `1.2.0-draft` to `1.3.0-draft` when `12-exposure-comparison.md` was written under DEC-025 and DEC-026. No clock was changed; the rule in section 10 was applied. Drafted and applied by Claude |
 
 ---
 
@@ -222,3 +223,48 @@ in force, and the README names the engine version the code actually carries.
 **What this does not touch.** No definition, formula, threshold or contract schema. The
 golden fixture's `1.0.2-draft` header, section 7, is still open and still RED.
 
+### 10.1 `1.3.0-draft`, 24 November 2026
+
+Section 10 says the document version moves when a definition in any methodology file is
+written or changed. One was: `12-exposure-comparison.md` is new, written to carry
+DEC-025, and `08-collateral.md` gained its section 2. So the document version is now
+**`1.3.0-draft`**. Fourteen files carry a version: the thirteen of section 10, and the
+new `12-exposure-comparison.md`. All of them read it.
+
+| Clock | Value | Changed by this |
+|---|---|---|
+| Document version | `1.3.0-draft` | yes, from `1.2.0-draft` |
+| Engine version | `1.0.8-draft` | no. No code computes the comparison yet, and the behaviour of the code that computes a stored row has not changed |
+
+Each file gained one version-history row, and the README's consolidated history gained one.
+The suffix stays: `12` sections 3 and 5 are not settled, and the thresholds in `09` are
+still chosen rather than calibrated. Cross-reference: DEC-025 section 4.1 and DEC-026.
+
+### 10.2 Ratifying a file does not move the version, 29 November 2026
+
+**Al, 2026-11-29.** Chosen by the owner in discussion on 29 November 2026, when ratifying
+`12-exposure-comparison.md`. Claude drafted this section; the choice is Al's. Nothing above is
+edited.
+
+**The rule this applies.** Section 10 moves the document version when a definition in any
+methodology file is written or changed. Ratification writes no definition and changes none: it
+says that the text already there is in force. So **ratifying a file leaves the document version
+where it is**, and `12` is ratified at `1.3.0-draft`.
+
+**What that leaves true.** `12` was revised five times between 24 and 28 November under the one
+label `1.3.0-draft`, and some of those revisions changed rules (a fifth verdict, the rounding of
+the ratios, when a caveat is shown). That was allowed because `12` was a draft and nothing in it
+was in force. From ratification on, the ordinary rule of section 10 applies to `12` as to every
+other file: **a change to a definition in it moves the version of the whole set.**
+
+**Rejected.**
+
+| Option | Why not |
+|---|---|
+| `1.3.0`, dropping `-draft` | The suffix belongs to the whole set, and section 10 keeps it because the thresholds in `09-flags-and-bands.md` are chosen rather than calibrated. Ratifying `12` does not change that. Dropping it would be a reversal of section 10's reasoning and would have to be recorded as one |
+| `1.4.0-draft` | Its argument is that rules changed under one label between 24 and 28 November. True, but only inside a draft. Bumping would move fourteen headers, the README and `scripts/verify-sow.sh`'s expected value with no definition changed by the act itself, which is the kind of movement section 10 exists to prevent |
+
+**The engine clock is not touched.** `GET /v1/exposures` computes the comparison at request time
+and stores nothing, so the code that computes a stored row has not changed and
+`internal/domain.MethodologyVersion` stays `1.0.8-draft`. The `/exposures` examples in the
+contract now carry it too (DEC-003 section 15).

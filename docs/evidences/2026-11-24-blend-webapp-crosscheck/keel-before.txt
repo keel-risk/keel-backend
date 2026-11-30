@@ -1,0 +1,122 @@
+# started 2026-11-23T19:16:59.201120+00:00
+# finished 2026-11-23T19:17:25.256644+00:00
+seed: 12 pool(s) from docs/evidences/2026-11-04-blend-v2-pool-census/pools.json
+read   CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY status=setup reserves=5 ledger=65635075 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635075 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=190000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635075 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=10000000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635075 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=160000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635075 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=9500000
+         reserve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS supplied=0 borrowed=0 ledger=65635075 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=4 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=23900000
+read   CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC status=admin frozen reserves=4 ledger=65635075 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=231.3144997 borrowed=0 ledger=65635075 b_supply=2313144997 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=0 enabled=true supply_cap=1000000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=35.2388289 borrowed=0 ledger=65635075 b_supply=352388289 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9000000 l_factor=0 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=610.8424579 borrowed=0 ledger=65635075 b_supply=6108424579 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8500000 l_factor=0 enabled=true supply_cap=10000000
+         reserve CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ supplied=190000.0039773 borrowed=188.7455653 ledger=65635075 b_supply=1899914741775 b_rate=1000044895698 d_supply=1873940722 d_rate=1007212037555
+                 config index=3 c_factor=0 l_factor=10000000 enabled=true supply_cap=1000000000
+read   CAIYBZSBI6XXI3W7EDXDRWLUBK3RCAPHTK4DNX74DZGWE53KYWBHE236 status=setup reserves=3 ledger=65635076 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=10000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+read   CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD status=on-ice reserves=3 ledger=65635076 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=698778737.0705365 borrowed=723936.8088662 ledger=65635076 b_supply=6987630024573134 b_rate=1000022517811 d_supply=7226430319113 d_rate=1001790340317
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=10000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=39697607.6087284 borrowed=31797480.1328429 ledger=65635076 b_supply=342065215535188 b_rate=1160527461017 d_supply=252833577392372 d_rate=1257644671281
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=73860.5476645 borrowed=40833.8171311 ledger=65635076 b_supply=646490334473 b_rate=1142484948747 d_supply=332019479244 d_rate=1229862091949
+                 config index=2 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=1000000000
+read   CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI status=setup reserves=5 ledger=65635076 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=190000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=10000000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=160000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=9500000
+         reserve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS supplied=0 borrowed=0 ledger=65635076 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=4 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=23900000
+read   CB4OFHAY2TAEYUVPOJS36S657C6NYMSIFUNCCA5AHYT46Y5XUID3O2ED status=setup reserves=4 ledger=65635077 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=0 enabled=true supply_cap=1000000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9000000 l_factor=0 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=8500000 l_factor=0 enabled=true supply_cap=10000000
+         reserve CBKGPWGKSKZF52CFHMTRR23TBWTPMRDIYZ4O2P5VS65BMHYH4DXMCJZC supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=0 l_factor=10000000 enabled=true supply_cap=1000000000
+read   CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3 status=setup reserves=7 ledger=65635077 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=1000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=200000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=2 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=10000000
+         reserve CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=0 l_factor=5000000 enabled=true supply_cap=1000000000
+         reserve CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=4 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=100000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=5 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=0 borrowed=0 ledger=65635077 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=6 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=5000000
+read   CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF status=frozen reserves=4 ledger=65635078 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=2725.0241235 borrowed=0 ledger=65635078 b_supply=27246006347 b_rate=1000155431537 d_supply=0 d_rate=1001273987628
+                 config index=0 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+         reserve CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP supplied=645.1349538 borrowed=2289.5373796 ledger=65635078 b_supply=52362783699 b_rate=123204861989 d_supply=3499953300 d_rate=6541622654143
+                 config index=1 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+         reserve CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U supplied=25.4108125 borrowed=0.002469 ledger=65635078 b_supply=313810229 b_rate=809750933899 d_supply=23444 d_rate=1053107840233
+                 config index=2 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+         reserve CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC supplied=42.4939106 borrowed=0.660397 ledger=65635078 b_supply=416729128 b_rate=1019700996278 d_supply=5961598 d_rate=1107751585954
+                 config index=3 c_factor=1 l_factor=9500000 enabled=true supply_cap=10000000000
+read   CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG status=on-ice reserves=4 ledger=65635078 consistent=true
+         reserve CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN supplied=0.00196668 borrowed=0 ledger=65635078 b_supply=196668 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=7800000 l_factor=0 enabled=true supply_cap=150
+         reserve CAUP7NFABXE5TJRL3FKTPMWRLC7IAXYDCTHQRFSCLR5TMGKHOOQO772J supplied=0.0001 borrowed=0 ledger=65635078 b_supply=10000 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=1 c_factor=7800000 l_factor=0 enabled=true supply_cap=150
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=12.3245985 borrowed=12.2501284 ledger=65635078 b_supply=119244942 b_rate=1033553154816 d_supply=118052493 d_rate=1037684845867
+                 config index=2 c_factor=9000000 l_factor=9500000 enabled=true supply_cap=100000000
+         reserve CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2 supplied=0 borrowed=0 ledger=65635078 b_supply=0 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=3 c_factor=9000000 l_factor=9500000 enabled=true supply_cap=100000000
+read   CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS status=on-ice reserves=8 ledger=65635078 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=657397.3275381 borrowed=50277.6124119 ledger=65635078 b_supply=13821792802002 b_rate=475623775407 d_supply=500339966598 d_rate=1004869004443
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=1000000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=42104.612559 borrowed=34004.970099 ledger=65635078 b_supply=425725779241 b_rate=989007821752 d_supply=277132213233 d_rate=1227030582345
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=200000000
+         reserve CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV supplied=777.7458009 borrowed=651.2959431 ledger=65635078 b_supply=7322123423 b_rate=1062186139278 d_supply=5616582400 d_rate=1159594743988
+                 config index=2 c_factor=0 l_factor=9000000 enabled=true supply_cap=10000000
+         reserve CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK supplied=1703318.2562337 borrowed=11601.7356863 ledger=65635078 b_supply=16840058432260 b_rate=1011468138953 d_supply=112281968416 d_rate=1033267928048
+                 config index=3 c_factor=0 l_factor=5000000 enabled=true supply_cap=1000000000
+         reserve CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE supplied=669.9655723 borrowed=0.0094427 ledger=65635078 b_supply=5518073046 b_rate=1214129582582 d_supply=71828 d_rate=1314614909398
+                 config index=4 c_factor=0 l_factor=9000000 enabled=true supply_cap=100000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=36.6800245 borrowed=0.2770708 ledger=65635078 b_supply=357398709 b_rate=1026305458758 d_supply=2618483 d_rate=1058134549494
+                 config index=5 c_factor=0 l_factor=9000000 enabled=true supply_cap=250000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=30964.772059 borrowed=496.6452242 ledger=65635078 b_supply=266213793012 b_rate=1163154309502 d_supply=3650561634 d_rate=1360462509565
+                 config index=6 c_factor=0 l_factor=8000000 enabled=true supply_cap=20000000
+         reserve CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2 supplied=1290.4073228 borrowed=1023.5384123 ledger=65635078 b_supply=10729196955 b_rate=1202706342620 d_supply=8334726554 d_rate=1228040782865
+                 config index=7 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=5000000
+read   CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI status=admin frozen reserves=5 ledger=65635079 consistent=true
+         reserve CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA supplied=8135.326923 borrowed=3334.2891822 ledger=65635079 b_supply=81297242506 b_rate=1000689158983 d_supply=33235568075 d_rate=1003229183456
+                 config index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=190000000
+         reserve CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 supplied=5474.8798459 borrowed=823.1085249 ledger=65635079 b_supply=53843543495 b_rate=1016812692966 d_supply=8025161630 d_rate=1025659747128
+                 config index=1 c_factor=9500000 l_factor=9500000 enabled=true supply_cap=10000000
+         reserve CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV supplied=108798.3618555 borrowed=23.5213073 ledger=65635079 b_supply=1084817579948 b_rate=1002918498618 d_supply=233890520 d_rate=1005654580387
+                 config index=2 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=160000000
+         reserve CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR supplied=619.1792401 borrowed=3.1021847 ledger=65635079 b_supply=6162086579 b_rate=1004820740932 d_supply=30682257 d_rate=1011067952357
+                 config index=3 c_factor=9000000 l_factor=9000000 enabled=true supply_cap=9500000
+         reserve CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS supplied=3157.3338445 borrowed=0 ledger=65635079 b_supply=31410780364 b_rate=1005175232180 d_supply=0 d_rate=1012033072631
+                 config index=4 c_factor=8000000 l_factor=8000000 enabled=true supply_cap=23900000
+read   CDZVHCO7LDUJZSME3PJPJXAKT7F6W5IXSOXTJ2QEK3Y2X2CDUREBUMUY status=admin on-ice reserves=1 ledger=65635079 consistent=true
+         reserve CCXU7Z4FUOG4PV7GMXI5IF4YIN52I3XKDIJCKFYWBELBPJTUG7OSU2Y7 supplied=10 borrowed=0 ledger=65635079 b_supply=100000000 b_rate=1000000000000 d_supply=0 d_rate=1000000000000
+                 config index=0 c_factor=9000000 l_factor=0 enabled=true supply_cap=922337203685.4775807
+pass: 12 pool(s) read, 0 failed, 0 on an inconsistent ledger; rpc https://mainnet.sorobanrpc.com

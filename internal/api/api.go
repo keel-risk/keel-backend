@@ -57,6 +57,7 @@ type Reader interface {
 	MetricsHistoryLatest(ctx context.Context, assetID int, methodologyVersion string, source domain.DataSource, limit int) ([]store.Metric, error)
 	LatestSummaries(ctx context.Context, f store.SummaryFilter) ([]store.Metric, int, error)
 	LastRun(ctx context.Context, kind store.RunKind) (store.Run, error)
+	LatestBlendPoolReadings(ctx context.Context, methodologyVersion string) ([]store.BlendPoolReading, error)
 }
 
 // Config is the whole of the server's configuration.
@@ -78,6 +79,11 @@ type Config struct {
 	// docker-compose. An empty non-nil slice means "allow no origin", so a
 	// caller that wants CORS off has a way to say so that is not a nil.
 	AllowedOrigins []string
+	// ContractOf derives the token contract address of an asset, which is how a
+	// Blend reserve is joined to a monitored asset. GET /exposures is registered
+	// only when it is set: without it every reserve would read NOT_MONITORED and
+	// look correct, which is worse than a 404.
+	ContractOf ContractResolver
 	// BuildRevision is the commit this binary was built from, reported verbatim
 	// by GET /health. It arrives as configuration rather than as a package
 	// variable in here so that the ldflags stamp lives in exactly one place,
@@ -132,6 +138,9 @@ func New(cfg Config) (*Server, error) {
 	s.mux.HandleFunc("GET "+BasePath+"/assets", s.handleAssets)
 	s.mux.HandleFunc("GET "+BasePath+"/asset/{assetId}/depth", s.handleDepth)
 	s.mux.HandleFunc("GET "+BasePath+"/asset/{assetId}/history", s.handleHistory)
+	if cfg.ContractOf != nil {
+		s.mux.HandleFunc("GET "+BasePath+"/exposures", s.handleExposures)
+	}
 	return s, nil
 }
 

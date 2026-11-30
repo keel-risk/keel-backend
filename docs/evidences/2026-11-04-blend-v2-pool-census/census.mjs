@@ -33,7 +33,9 @@ const scaled = (amount, decimals) => {
 // The factory has no list function; each pool it deploys leaves one `deploy`
 // event. Soroban RPC keeps events ~7 days, so the history comes from the
 // stellar.expert index. Hubble `history_contract_events` is the independent check.
-const ev = await fetch(`https://api.stellar.expert/explorer/public/contract/${FACTORY}/events?order=asc&limit=200`).then(r => r.json());
+const evRes = await fetch(`https://api.stellar.expert/explorer/public/contract/${FACTORY}/events?order=asc&limit=200`);
+const ev = await evRes.json().catch(() => ({}));
+if (!evRes.ok || !ev._embedded) throw new Error(`stellar.expert events: HTTP ${evRes.status} ${JSON.stringify(ev).slice(0, 200)}`);
 const deploys = ev._embedded.records.filter(e => e.topics[0] === 'deploy');
 
 const pools = [], reserves = [];

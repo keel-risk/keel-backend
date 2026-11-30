@@ -256,25 +256,38 @@ anyone's memory.
 
 1. Does the list page need `spreadPct` on `AssetSummary`, or is the
    `SPREAD_EXTREME` flag enough to mark the row?
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: the flag is enough. `AssetSummary` does not gain
+   `spreadPct`, and the contract does not change.
 2. `criticalDelta` is pinned to one value for every asset. Does the dashboard need
    to choose its own critical delta through a query parameter?
-   **Answered:** not yet. Note this question is now entangled with the open
-   methodology question in section 8: the value itself is disputed, not only
-   whether it is selectable.
+   **Answered:** 24 November 2026, by Al: no. There is no query parameter for
+   `criticalDelta`, and the contract does not change. The frontend reads the value from the
+   response. Note, kept as written and OBSOLETE: "this question is now entangled with the
+   open methodology question in section 8: the value itself is disputed, not only whether
+   it is selectable". The methodology question was closed on 25 August 2026, when
+   `criticalDelta` was settled at 0.5 (section 8.6, "Settled 25 August 2026"), so the value
+   is no longer disputed.
 3. There is no example response with `oracleResistance.ratio` below 1, which is the
    most dangerous state, because no sample asset has both non-zero genuine volume
-   inside a 300 second window and a low manipulation cost. Do we need a purpose
+   inside a 900 second window and a low manipulation cost. Do we need a purpose
    built synthetic example to design that display, or do we wait for real data?
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: no example in the contract, which keeps section 4's
+   refusal to invent numbers. The display is designed from a local fixture in
+   `keel-frontend` that is marked SYNTHETIC in its file name and in its content. Corrected
+   the same day: this question said "300 second window" and the contract has used 900 since
+   1.4.5.
 4. What kind of distinguishing display does `dataSource: trades-implied` need? Its
    depth is a lower bound, not a measurement.
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: already handled in the frontend, and the contract
+   does not change. `dataSource` and `warnings` carry what a consumer needs. Whether the
+   badge reads clearly on screen is checked by Al in the frontend.
 5. `asset-list-mixed.json` holds three rows and all three are
    `bandConfidence: full`. The `partial` case is real on that endpoint. Do you want
    a dedicated list example with a partial row, or is the detail example enough to
    design from?
-   **Answered:** not yet.
+   **Answered:** 24 November 2026, by Al: yes, a list example with a partial row. Contract
+   1.10.1 adds a fourth row to `AssetListMixed`, taken field by field from
+   `AssetBrokenBook`. Example only: no schema and no generated type moved.
 
 ---
 
@@ -636,3 +649,286 @@ It does not move `methodologyVersion` in any example. The methodology set moved 
 `1.1.0-draft` on the same day and `internal/domain.MethodologyVersion` deliberately did
 not, so the examples follow the code constant exactly as section 5 of DEC-014 requires.
 DEC-015 section 4 carries the reasoning and hands the divergence to Al.
+
+---
+
+## 12. What v1.10.0 changed, 24 November 2026
+
+**Al, 2026-11-24.** Recorded from the owner's acceptance of six contract choices, made in
+discussion on 24 November 2026 after reading the draft in `docs/api/keel-openapi.yaml`.
+Claude drafted the contract and this section; the choices are Al's. Nothing above is edited.
+This section adds one endpoint and no existing path, field or enum moves.
+
+### 12.1 What was added
+
+`GET /exposures`, `operationId` `getExposures`, with the schemas `ExposureResponse`,
+`ExposureRow` (a `oneOf` of three variants), `ExposurePool`, `ExposureCaveat` and four enums,
+and the example `ExposureMixed` that generates `docs/api/mocks/exposures-mixed.json`. It is
+a minor bump and not a patch, because the contract gains a capability, on the reasoning of
+sections 8.1 and 11. The decisions it carries out are DEC-025 (sections 3.1 and 3.2),
+DEC-027 and DEC-028, whose section 4 sent the field shape here.
+
+### 12.2 The six choices
+
+1. **The path is `/exposures`.** Not `/blend/exposures`: the rule compares a Blend reserve
+   with an asset Keel measures, and the asset is the row.
+2. **The row order is `asset.code`, then `asset.issuer`, then, within a row, `poolAddress`,
+   ascending in byte order.** DEC-028 section 5 item 2 left the key to the contract. The
+   order is part of the contract so that two responses to the same inputs are identical
+   (`CLAUDE.md`, rule 2; NFR-9).
+3. **The three caveats of `12` section 6 are an array of `{code, text}`.** No record named a
+   field. A code lets a consumer branch, and the text is what must be shown beside the
+   headline (DEC-025 D6). `LIQUIDATION_TERM_ONLY` is present exactly when
+   `manipulationState` is `UNREACHABLE`. `manipulationState` (`REACHABLE`, `UNREACHABLE`,
+   `FREE_TO_MOVE`) carries the "can be moved for free" display of `12` section 4, which names
+   a display and no field.
+4. **`LedgerSeq` on a row with no Keel reading is `poolLedgerSeqMax`.** DEC-028 point 4
+   requires `LedgerSeq` on every row and no record says which ledger it is when there is no
+   Keel reading. On a `MONITORED` row it equals `keelLedgerSeq`. The alternative of omitting
+   it on the two other statuses was rejected because point 4 makes it required.
+5. **`EXCEEDS (C_max = 0)` is the verdict `EXCEEDS` with the required boolean
+   `capacityIsZero` true, not a sixth verdict value.** DEC-025 section 6 left this to the
+   contract. The verdict enum stays at five values (DEC-025 section 3.1), a consumer that
+   reads only the verdict still reads `EXCEEDS`, and the "(C_max = 0)" display is one branch
+   on one field. The rejected alternative is a sixth value `EXCEEDS_CAPACITY_ZERO`, which
+   would have made a filter on `EXCEEDS` miss the most severe case.
+6. **The examples carry `methodologyVersion` `1.3.0-draft`.** Section 5 of DEC-014 says the
+   examples follow the code constant, and the constant (`internal/domain.MethodologyVersion`)
+   is `1.0.8-draft`. This is a deliberate departure: no handler exists, the data the
+   endpoint serves is defined by `12`, and `12` is `1.3.0-draft`. When a handler is written
+   it stamps the constant, and the examples must then read what it returns. If the constant
+   has not moved by then, they move back to its value and this item is reversed by a dated
+   entry here, not edited.
+
+### 12.3 What it encodes, so a reader does not have to infer it
+
+- The asset row is discriminated by `coverage` and each variant is closed with
+  `unevaluatedProperties: false`. A `NOT_MONITORED` row that carries a verdict, and a
+  `MONITORED` row without one, are not valid. This is the property DEC-028 section 2 asks
+  for.
+- `exposureUsdc` is required and nullable on every row. Null is never 0 (DEC-027 D3).
+- Each pool row carries its own `poolLedgerSeq`. The asset row carries
+  `poolLedgerSeqMin` and `poolLedgerSeqMax`, and `ledgerGap` is the largest
+  `| poolLedgerSeq - keelLedgerSeq |` over the pools (DEC-025 section 3.2, item 1).
+- `ratioA`, `ratioLiq` and `ratioMan` are decimal strings, 6 places, rounded up from the
+  exact quotient, and the response says so in `ratioDisplay` (DEC-025 section 3.2).
+
+### 12.4 What this does not do
+
+**It does not write a handler.** None is written until the expected values of the exposure
+comparison are verified by Al and moved to `testdata/fixtures/`, which is the ordering rule
+of DEC-008. Every example is synthetic, taken from the unverified draft in
+`testdata/fixtures-draft/`, and none is an on chain reading.
+
+**It does not change the freeze conditions of section 7.** Condition 4, the questions to the
+frontend builder, is still the one condition this repository cannot close, and the new
+endpoint adds no new condition to the checklist.
+
+### 12.5 This adds an item to what the frontend builder must be told
+
+In the same message as the questions of section 6. It is a behaviour and not a field list:
+
+> **A `NOT_MONITORED` or `QUOTE_ASSET` row is a status, not an error, not an empty state and
+> not a zero.** It carries a supplied amount and no verdict. A consumer that filters or
+> counts by verdict sees `MONITORED` rows only. `ratioLiq` and `ratioMan` are not on the
+> scale of `ratioA` and must not share an axis with it. No ratio and no verdict may be
+> derived from another field: the verdict is final and `ratioA` is a display.
+
+This is the same class of damage as sections 1 and 11.4: nothing fails and the number still
+renders. Only its meaning is wrong.
+
+## 13. What v1.11.0 changed, 28 November 2026
+
+**Al, 2026-11-28.** Recorded from the owner's acceptance in discussion on 28 November 2026
+(option A of three). Claude drafted the change and this section; the choice is Al's. Nothing
+above is edited.
+
+### 13.1 What was added
+
+The schema `ExposureCaveatNotShown` (`code`, `reason`, `text`, each required) and the
+required field `caveatsNotShown` on `ExposureRowMonitored`. It carries the reason a caveat is
+absent where DEC-025 section 3.4 item 2 removes it: `LIQUIDATION_TERM_ONLY` is not shown when
+`maxSafeCollateral` is null, with reason `NO_CAPACITY_FIGURE`. The list is empty on every
+other `MONITORED` row. The example `ExposureMixed` gains the field on its six `MONITORED`
+rows: one entry on the `UNKNOWN` row, an empty list on the other five.
+
+A minor bump and not a patch, because a schema gains a member. Not breaking: nothing renamed,
+no existing enum gained a member, and no existing example value moved. The two new enums
+(`code`, `reason`) are new, each with one member.
+
+### 13.2 Why this shape
+
+The owner decided on 28 November 2026 that the reason for the removal is recorded in a DEC
+and carried in the response (DEC-025 section 3.4 item 2 left the field to this record).
+`{code, reason, text}` follows the `{code, text}` of `caveats` (section 12.2 item 3), so a
+consumer branches on `reason` and displays `text` the way it already does for `caveats`. The
+scope is the one removal that record makes, not every caveat that does not apply on every
+row: a `REACHABLE` row lists nothing, because `LIQUIDATION_TERM_ONLY` never applied to it.
+
+Rejected:
+- **A value `NO_CAPACITY` in `ExposureManipulationState` in place of null.** It carries no
+  text to show, and an existing enum gaining a member is the mark of a breaking change that
+  section 11.2 uses.
+- **A free-text `caveatNote`.** A consumer cannot branch on it.
+
+### 13.3 What follows
+
+- `docs/api/mocks/` must be regenerated with `make api-mocks`; `make api-mocks-check` fails
+  until it is.
+- The frontend's generated types must be regenerated from the contract in `keel-frontend`.
+- No handler is written; section 12.4 still applies, and the ordering rule with it.
+
+## 14. What v1.12.0 changed, 28 November 2026
+
+**Al, 2026-11-28.** Recorded from the owner's choice in discussion on 28 November 2026 (the first
+of three options). Claude drafted the change and this section; the choice is Al's. Nothing above is
+edited.
+
+### 14.1 The problem it answers
+
+Section 12 gave every asset row an `asset` (`code`, `type`, `issuer`), and DEC-028 point 4 says
+every reserve of every pool appears. Keel stores a Blend reserve as the **contract address** the
+pool names it by (`blend_reserve_readings.asset`). A classic asset's address is derived from its
+code and issuer, so Keel can go from a monitored asset to its address. It cannot go the other
+way for an asset it does not monitor: the address says nothing about code or issuer, and a token
+that is not a classic asset (the census shows tokens such as `xSolvBTC`) has no issuer to find.
+The only identity the census file holds for them is a ticker, which `CLAUDE.md` forbids matching
+on. A row that must carry a code and an issuer would have had them guessed.
+
+### 14.2 What changed
+
+- Every asset row gains a required `contractAddress` (`^C[A-Z2-7]{55}$`), the key the pool uses.
+- `asset` leaves `ExposureRowCommon`. It stays required and non-null on `MONITORED` and
+  `QUOTE_ASSET` rows, where Keel knows the asset. On `NOT_MONITORED` rows it is required and
+  **null**.
+- The sort order of section 12 (`asset.code`, then `asset.issuer`) cannot place a row with no
+  asset, so rows that have an `asset` sort that way first and rows whose `asset` is null follow,
+  sorted by `contractAddress`. The example puts the `QUOTE_ASSET` row ahead of the unmonitored ones
+  for that reason.
+- The example `ExposureMixed` gains `contractAddress` on its nine rows and `asset: null` on its
+  two `NOT_MONITORED` rows. The `QUOTE_ASSET` row carries the real USDC reserve address from the
+  4 November census; every other address is synthetic.
+
+### 14.3 Why a minor, and why that is the owner's call
+
+Section 11.2 treats a breaking change as one that renames a field, gains an enum member, or moves
+an existing value. A required field turning null on one variant is arguably that. It is recorded
+as a **minor** because `/exposures` has never been served: no handler exists, no consumer reads
+it, and the frontend has no file that mentions exposure. If the owner reads section 11.2 more
+strictly, the bump class changes and this section is corrected by a dated entry, not edited.
+
+### 14.4 Rejected
+
+- **Resolve the issuer at ingestion** (call `name()` on each Stellar Asset Contract and store the
+  result, migration 0013). It serves classic assets only: a token that is not a classic asset
+  still has no issuer, so the contract would have had to change anyway, and the ingestion change
+  is extra work for a smaller part of the problem.
+- **A static map from address to `CODE:ISSUER` in `configs/`.** Data kept by hand, and an issuer
+  entered wrongly is a row that looks complete.
+- **A `symbol` field.** The census holds a ticker and the store does not. A ticker is not an
+  identity, and adding a field no record can fill is the shape of a contract that promises more
+  than the data holds. It can be added later, as its own minor, when the ingestion stores it.
+
+### 14.5 What follows
+
+- `docs/api/mocks/` is regenerated; `make api-mocks-check` passes.
+- The frontend's generated types are regenerated in `keel-frontend`. A consumer that draws a
+  `NOT_MONITORED` row must show `contractAddress` and must not treat a null `asset` as an error.
+  This adds to the message of section 12.5 and is part of freeze condition 4.
+- The handler may now be written (section 12.4's condition is met: the fixture was verified under
+  DEC-029). It builds the `NOT_MONITORED` row from the contract address alone.
+
+## 15. What v1.12.1 changed, 29 November 2026
+
+**Al, 2026-11-29.** Chosen by the owner in discussion on 29 November 2026. Claude drafted the
+change and this section. Nothing above is edited.
+
+**A REVERSAL, stated as one.** On 24 November 2026 Al accepted `1.3.0-draft` as the
+`methodologyVersion` in the `/exposures` examples, and the contract comment of 1.10.0 records
+it. That value is reversed here: the ten `methodologyVersion` values in `ExposureMixed` move to
+`1.0.8-draft`.
+
+**Why.** DEC-014 section 10 keeps two clocks. The document version, `1.3.0-draft`, is read by
+the files in `docs/methodology/`. Every API output carries the engine version,
+`domain.MethodologyVersion`, which is `1.0.8-draft`, and the section 10 table names "the
+examples in `docs/api/keel-openapi.yaml`" among the things that follow the engine clock. The
+`/exposures` handler sends `1.0.8-draft`
+(`docs/evidences/2026-11-29-blend-exposure-first-run/raw/exposures.json`), and every other
+example in the contract already carried it. The `/exposures` examples were the only ones that
+named the document clock, so a consumer reading the example would have expected a value the
+engine never sends.
+
+**Why a patch.** Example values only. No schema, field, enum or generated type moves, and a
+response that validated against 1.12.0 still validates. `docs/api/mocks/` is regenerated and
+`make api-mocks-check` passes.
+
+**Rejected.** Raising the engine version to `1.3.0-draft` so that the examples become true.
+DEC-014 section 10 moves the engine clock only when the behaviour of the code that computes a
+stored row changes. `/exposures` computes at request time and stores nothing, and raising the
+constant would drop every stored row out of the API until it was recomputed, which is the
+Road A cost section 10 measured and declined.
+
+**What follows.** The copy of the contract in `keel-frontend` (`public/evidence/`, pull request
+#15) is at 1.12.0 and is refreshed with the next change there. No generated type moves, so the
+dashboard is unaffected.
+
+## 16. What v1.13.0 changed, 30 November 2026
+
+**Status: ACCEPTED by Al, 30 November 2026**, with the field name as proposed. Claude drafted
+the change and this section the same day at the owner's request to "start item 4" (the depth
+beside exposure), and held it uncommitted as a proposal until Al accepted it, because every
+contract change since section 12 is the owner's choice. Nothing above is edited.
+
+### 16.1 The problem it answers
+
+SOW 2 Deliverable 1 asks for "a dashboard view that places each reserve's exposure next to
+Keel's depth and maximum safe collateral figures for the same asset". The `MONITORED` row of
+1.12.1 carries `C_max` and both of its terms but no depth, so the dashboard in keel-frontend
+pull request #15 shows exposure beside `C_max` only. DEC-025 section 3.3 left this open in
+so many words: "whether `D_sell` exists on its own for such a row is a contract matter this
+record does not decide".
+
+### 16.2 The change
+
+`ExposureRowMonitored` gains the required, nullable member `sellDepthAtLiquidationDelta`,
+which is `D_sell(δ_liquidation)`. It is not a new figure. It is the depth inside the
+liquidation term (`08-collateral.md`: `D_sell(δ_liquidation) × h`) and the denominator of
+`R_liq` (DEC-025 section 3.2, item C9), already read by `domain.ApplyStoredCapacity` from the
+stored metric that supplies `maxSafeCollateral`, so it sits at `keelLedgerSeq` by
+construction. It is null when that reading holds no depth at the liquidation delta, which is
+also when `ratioLiq` has no denominator. `ExposureMixed` gains the member on its six
+`MONITORED` rows; each value is the row's own liquidation term divided by `h` (0.5), and each
+agrees with the row's `ratioLiq`.
+
+A minor bump, because a schema gains a member. Not breaking: nothing is renamed, no enum gains
+a member, and no existing example value moves.
+
+### 16.3 Why this depth and not another
+
+The question for the owner is which of Keel's depth figures is "Keel's depth" beside an
+exposure. This proposal picks the only one `12` already uses, so that no definition is made
+here (DEC-026 section 2.3 forbids that outside an accepted DEC).
+
+Rejected:
+- **`depth5PctBuySide`, the headline of `/assets`.** It is the other side of the book and
+  another delta, and it enters neither term of `C_max`. Placing it beside a `C_max` built from
+  `D_sell(0.10)` would show two depths a reader cannot connect.
+- **Joining `/assets` in the frontend instead of changing the contract.** It needs no bump,
+  but the two requests can land on either side of a scan, and then one table row shows a
+  depth and a `C_max` from different ledgers with nothing on the row to say so.
+- **The whole depth ladder (`depth[]`).** Three deltas and two sides is the asset view's job
+  (`/asset/{assetId}/depth`), and only one entry of it is in the comparison.
+
+### 16.4 What this does not do
+
+- It does not touch `12`. Section 8 of `12` lists what the output "must be able to show" and
+  does not list `D_sell`; adding it there is a methodology edit and is the owner's.
+- It adds no threshold and no ratio, and changes no verdict.
+
+### 16.5 What follows
+
+- `docs/api/mocks/` is regenerated with `make api-mocks` (done with the draft, so that
+  `TestExposureRowsCarryExactlyTheMembersOfTheContractExample` can see the member).
+- keel-frontend regenerates its types and adds the column to pull request #15.
+- The status line of this section records the owner's acceptance, and the change is
+  committed with it.

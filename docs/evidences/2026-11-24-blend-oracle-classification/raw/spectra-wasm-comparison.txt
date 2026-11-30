@@ -1,0 +1,14 @@
+bytes 29909 29885
+section 1: identical (135 bytes)
+section 2: identical (223 bytes)
+section 3: identical (98 bytes)
+section 5: identical (3 bytes)
+section 6: 4 of 33 bytes differ
+section 7: identical (334 bytes)
+section 10: 365 of 15888 bytes differ
+section 11: lengths differ 2270 vs 2246
+contractspecv0: identical (10719 bytes)
+contractmetav0: identical (139 bytes)
+contractenvmetav0: identical (30 bytes)
+A build paths: ['/home/locallegend/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/soroban-sdk-23.5.1/src/bytes.rs', '/home/locallegend/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/soroban-sdk-23.5.1/src/ledger.rs', '/home/locallegend/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/soroban-sdk-23.5.1/src/num.rs']
+B build paths: ['<home>/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/soroban-sdk-23.5.1/src/bytes.rs', '<home>/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/soroban-sdk-23.5.1/src/ledger.rs', '<home>/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/soroban-sdk-23.5.1/src/num.rs']

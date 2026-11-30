@@ -18,6 +18,10 @@ import (
 const (
 	envDSN = "KEEL_DSN"
 
+	// The Soroban RPC endpoint `keel blend` reads from. Unset means the public
+	// mainnet endpoint, which needs no key.
+	envSorobanRPC = "KEEL_SOROBAN_RPC"
+
 	envDBMaxOpenConns    = "KEEL_DB_MAX_OPEN_CONNS"
 	envDBMaxIdleConns    = "KEEL_DB_MAX_IDLE_CONNS"
 	envDBConnMaxLifetime = "KEEL_DB_CONN_MAX_LIFETIME"

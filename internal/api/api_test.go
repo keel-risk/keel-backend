@@ -37,12 +37,17 @@ type fakeReader struct {
 	askedLedgerSource domain.DataSource
 	history           map[int][]store.Metric
 	summaries         []store.Metric
+	blendReadings     []store.BlendPoolReading
 	total             int
 	lastRun           *store.Run
 	err               error
 
 	// gotSource is what the last MetricsHistory call asked for.
 	gotSource domain.DataSource
+}
+
+func (f *fakeReader) LatestBlendPoolReadings(context.Context, string) ([]store.BlendPoolReading, error) {
+	return f.blendReadings, f.err
 }
 
 func (f *fakeReader) Assets(context.Context, bool) ([]store.Asset, error) {

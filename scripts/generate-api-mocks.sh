@@ -57,6 +57,7 @@ named = {
     "AssetHistorical": "asset-historical.json",
     "AssetListMixed":  "asset-list-mixed.json",
     "HistoryUstry":    "history-ustry.json",
+    "ExposureMixed":   "exposures-mixed.json",
 }
 
 written = []

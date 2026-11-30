@@ -34,11 +34,15 @@ type RunKind string
 // It is the same argument a second time: the trade half of the supporting
 // metrics is a walk too expensive for a scan round, taken on its own cadence, and
 // its pass succeeds or fails independently of any depth measurement.
+// RunBlend was added with migrations/0012 for SOW 2 Deliverable 1: a pass that
+// reads the Blend lending pools from Soroban RPC, which touches no asset's depth
+// and fails for reasons (an RPC endpoint, a contract) none of the others share.
 const (
 	RunScan    RunKind = "scan"
 	RunReplay  RunKind = "replay"
 	RunHolders RunKind = "holders"
 	RunTrades  RunKind = "trades"
+	RunBlend   RunKind = "blend"
 )
 
 // Run is one execution of the engine, recorded so that every stored figure can
@@ -58,9 +62,9 @@ type Run struct {
 // the one recorded, and so this package needs no clock of its own.
 func (s *Store) StartRun(ctx context.Context, kind RunKind, startedAt time.Time) (int64, error) {
 	switch kind {
-	case RunScan, RunReplay, RunHolders, RunTrades:
+	case RunScan, RunReplay, RunHolders, RunTrades, RunBlend:
 	default:
-		return 0, fmt.Errorf("store: run kind %q is not one of scan, replay, holders or trades", kind)
+		return 0, fmt.Errorf("store: run kind %q is not one of scan, replay, holders, trades or blend", kind)
 	}
 	var id int64
 	if err := s.db.QueryRowContext(ctx,

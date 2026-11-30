@@ -1658,6 +1658,21 @@ echo "       header names that as the worst outcome"
 echo "       what it cannot prove: that the row says the right thing. Reclassifying the file, or"
 echo "       moving it to where its class belongs, is a zone decision and is Al's"
 
+# P2-29 is the tightening DEC-026 section 5 left open. testdata/fixtures-draft/ holds
+# numbers Claude drafted, and they are not independent of Claude's reading of the rule.
+# If code under internal/ or cmd/ names that directory, an unverified draft can become
+# the number that tests the code, which is the one guarantee testdata/fixtures/ exists
+# to keep now that compute.go is yellow. Gated on the directory existing, like every
+# finding here that is about a path.
+fixtures_draft_named_by_code(){
+  [ -d testdata/fixtures-draft ] || return 1
+  grep -rlF 'fixtures-draft' --include='*.go' internal cmd 2>/dev/null | grep -q .
+}
+check P2-29 "Go code under internal/ or cmd/ names testdata/fixtures-draft, so an unverified draft can become the number that tests the code" \
+  fixtures_draft_named_by_code
+echo "       what it cannot prove: that no code reaches the directory through a path built at"
+echo "       run time, or from outside internal/ and cmd/. It matches the literal name only"
+
 section "Summary"
 printf "  %s%d claims proven%s, %s%d not%s\n" "$green" "$proven" "$off" "$red" "$not" "$off"
 echo "  The full audit: docs/internal/audit-2026-08-20.md"
