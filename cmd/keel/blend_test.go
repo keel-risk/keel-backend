@@ -103,8 +103,8 @@ func TestFormatOracleResolution(t *testing.T) {
 func TestFormatReserveConfigNeverShowsAnAbsentFieldAsZero(t *testing.T) {
 	idx, cf, lf := uint32(0), uint32(7500000), uint32(7500000)
 	enabled := true
-	cap := decimal.RequireFromString("10000000000")
-	full := blend.ReserveReading{Index: &idx, CFactor: &cf, LFactor: &lf, Enabled: &enabled, SupplyCap: &cap}
+	supplyCap := decimal.RequireFromString("10000000000")
+	full := blend.ReserveReading{Index: &idx, CFactor: &cf, LFactor: &lf, Enabled: &enabled, SupplyCap: &supplyCap}
 	if got, want := formatReserveConfig(full), "index=0 c_factor=7500000 l_factor=7500000 enabled=true supply_cap=10000000000"; got != want {
 		t.Errorf("full:\n got %q\nwant %q", got, want)
 	}

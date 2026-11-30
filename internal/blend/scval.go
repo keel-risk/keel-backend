@@ -65,7 +65,7 @@ func addressString(v xdr.ScVal) (string, error) {
 	}
 }
 
-// fields indexes a contract struct, which Soroban serialises as a map keyed by
+// fields indexes a contract struct, which Soroban serializes as a map keyed by
 // symbol. Lookup only: nothing here iterates the map, so rule 2 (sorted keys) has
 // nothing to bite on.
 type fields map[string]xdr.ScVal

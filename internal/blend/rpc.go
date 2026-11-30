@@ -19,7 +19,6 @@
 // i128), where a wrong width does not fail loudly. The price is that go.mod gains
 // the SDK and the Go directive moves to 1.25, which Dockerfile, ci.yml and
 // record.yml were moved to in the same change.
-
 package blend
 
 import (
@@ -98,7 +97,7 @@ func (c *Client) call(ctx context.Context, method string, params, out interface{
 	if err != nil {
 		return fmt.Errorf("blend: %s: %w", method, err)
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	raw, err := io.ReadAll(io.LimitReader(res.Body, 16<<20))
 	if err != nil {
 		return fmt.Errorf("blend: reading %s response: %w", method, err)

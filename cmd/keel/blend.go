@@ -315,9 +315,9 @@ func formatReserveConfig(v blend.ReserveReading) string {
 	if v.Enabled != nil {
 		enabled = fmt.Sprint(*v.Enabled)
 	}
-	cap := "absent"
+	supplyCap := "absent"
 	if v.SupplyCap != nil {
-		cap = v.SupplyCap.String()
+		supplyCap = v.SupplyCap.String()
 	}
-	return fmt.Sprintf("index=%s c_factor=%s l_factor=%s enabled=%s supply_cap=%s", u(v.Index), u(v.CFactor), u(v.LFactor), enabled, cap)
+	return fmt.Sprintf("index=%s c_factor=%s l_factor=%s enabled=%s supply_cap=%s", u(v.Index), u(v.CFactor), u(v.LFactor), enabled, supplyCap)
 }
