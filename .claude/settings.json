@@ -14,7 +14,9 @@
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(docker compose:*)",
-      "Bash(make:*)"
+      "Bash(make:*)",
+      "Write(testdata/fixtures-draft/**)", 
+      "Edit(testdata/fixtures-draft/**)"
     ],
     "ask": [
       "Bash(git commit:*)",
