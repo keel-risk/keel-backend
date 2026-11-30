@@ -871,3 +871,64 @@ Road A cost section 10 measured and declined.
 **What follows.** The copy of the contract in `keel-frontend` (`public/evidence/`, pull request
 #15) is at 1.12.0 and is refreshed with the next change there. No generated type moves, so the
 dashboard is unaffected.
+
+## 16. What v1.13.0 changed, 30 November 2026
+
+**Status: ACCEPTED by Al, 30 November 2026**, with the field name as proposed. Claude drafted
+the change and this section the same day at the owner's request to "start item 4" (the depth
+beside exposure), and held it uncommitted as a proposal until Al accepted it, because every
+contract change since section 12 is the owner's choice. Nothing above is edited.
+
+### 16.1 The problem it answers
+
+SOW 2 Deliverable 1 asks for "a dashboard view that places each reserve's exposure next to
+Keel's depth and maximum safe collateral figures for the same asset". The `MONITORED` row of
+1.12.1 carries `C_max` and both of its terms but no depth, so the dashboard in keel-frontend
+pull request #15 shows exposure beside `C_max` only. DEC-025 section 3.3 left this open in
+so many words: "whether `D_sell` exists on its own for such a row is a contract matter this
+record does not decide".
+
+### 16.2 The change
+
+`ExposureRowMonitored` gains the required, nullable member `sellDepthAtLiquidationDelta`,
+which is `D_sell(δ_liquidation)`. It is not a new figure. It is the depth inside the
+liquidation term (`08-collateral.md`: `D_sell(δ_liquidation) × h`) and the denominator of
+`R_liq` (DEC-025 section 3.2, item C9), already read by `domain.ApplyStoredCapacity` from the
+stored metric that supplies `maxSafeCollateral`, so it sits at `keelLedgerSeq` by
+construction. It is null when that reading holds no depth at the liquidation delta, which is
+also when `ratioLiq` has no denominator. `ExposureMixed` gains the member on its six
+`MONITORED` rows; each value is the row's own liquidation term divided by `h` (0.5), and each
+agrees with the row's `ratioLiq`.
+
+A minor bump, because a schema gains a member. Not breaking: nothing is renamed, no enum gains
+a member, and no existing example value moves.
+
+### 16.3 Why this depth and not another
+
+The question for the owner is which of Keel's depth figures is "Keel's depth" beside an
+exposure. This proposal picks the only one `12` already uses, so that no definition is made
+here (DEC-026 section 2.3 forbids that outside an accepted DEC).
+
+Rejected:
+- **`depth5PctBuySide`, the headline of `/assets`.** It is the other side of the book and
+  another delta, and it enters neither term of `C_max`. Placing it beside a `C_max` built from
+  `D_sell(0.10)` would show two depths a reader cannot connect.
+- **Joining `/assets` in the frontend instead of changing the contract.** It needs no bump,
+  but the two requests can land on either side of a scan, and then one table row shows a
+  depth and a `C_max` from different ledgers with nothing on the row to say so.
+- **The whole depth ladder (`depth[]`).** Three deltas and two sides is the asset view's job
+  (`/asset/{assetId}/depth`), and only one entry of it is in the comparison.
+
+### 16.4 What this does not do
+
+- It does not touch `12`. Section 8 of `12` lists what the output "must be able to show" and
+  does not list `D_sell`; adding it there is a methodology edit and is the owner's.
+- It adds no threshold and no ratio, and changes no verdict.
+
+### 16.5 What follows
+
+- `docs/api/mocks/` is regenerated with `make api-mocks` (done with the draft, so that
+  `TestExposureRowsCarryExactlyTheMembersOfTheContractExample` can see the member).
+- keel-frontend regenerates its types and adds the column to pull request #15.
+- The status line of this section records the owner's acceptance, and the change is
+  committed with it.

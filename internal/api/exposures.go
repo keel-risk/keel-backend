@@ -103,6 +103,7 @@ type exposureRowMonitoredJSON struct {
 	MaxSafeCollateral             *string                      `json:"maxSafeCollateral"`
 	MaxSafeCollateralLiquidation  *string                      `json:"maxSafeCollateralLiquidation"`
 	MaxSafeCollateralManipulation *string                      `json:"maxSafeCollateralManipulation"`
+	SellDepthAtLiquidationDelta   *string                      `json:"sellDepthAtLiquidationDelta"`
 	ManipulationState             *string                      `json:"manipulationState"`
 	BindingTerm                   *string                      `json:"bindingTerm"`
 	RatioA                        *string                      `json:"ratioA"`
@@ -356,6 +357,9 @@ func monitoredRow(contract string, a *assetJSON, pools []domain.PoolSupply, res 
 		KeelLedgerSeq:                 int64(c.KeelLedger),
 		LedgerGap:                     int64(c.LedgerGap),
 	}
+	// D_sell(δ_liquidation), the depth inside the liquidation term and the
+	// denominator of ratioLiq, read from the same stored metric (contract 1.13.0).
+	row.SellDepthAtLiquidationDelta = dec(in.SellDepth)
 	// A price of 0 is no price and is sent as null (DEC-027 D2).
 	if in.MidPrice != nil && in.MidPrice.IsPositive() {
 		row.MidPrice = dec(in.MidPrice)

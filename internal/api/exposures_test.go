@@ -129,6 +129,7 @@ func TestExposuresReturnsEveryReserveAndClassifiesByContract(t *testing.T) {
 		"verdict": "WITHIN", "ratioA": "1.000000", "ratioLiq": "0.500000", "ratioMan": "0.156250",
 		"suppliedUnits": "1000", "exposureUsdc": "2500", "bindingTerm": "LIQUIDATION",
 		"manipulationState": "REACHABLE", "contractAddress": contractTSTA,
+		"sellDepthAtLiquidationDelta": "5000",
 	} {
 		if got := m[k]; got != want {
 			t.Errorf("monitored %s = %v, want %s", k, got, want)
