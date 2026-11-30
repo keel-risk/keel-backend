@@ -3,7 +3,7 @@
 **Date:** 29 November 2026. The sweep ran from 14:00:40 to 14:05:57 UTC.
 **Zone:** `docs/evidences/` (YELLOW). Every row of `crosscheck-webapp.csv` carries a pool address, an asset contract address, the ledger every RPC response of the app's page reported, and keel's ledger for the same reserve.
 **For:** SOW 2, Deliverable 1: "exposure figures for at least 10 reserves cross-checked against Blend pool contract getters called directly over RPC and against the Blend web app at the same ledger." This file is the web app half. The getter half is `2026-11-29-blend-same-ledger-crosscheck/`.
-**Status:** DRAFT evidence. Claude produced it; Al reviews.
+**Status:** REVIEWED by Al, 30 November 2026. Claude produced the sweep and the comparison; Al checked the result (22 of 22 paired pages at the same ledger).
 **Supersedes, for "at the same ledger" only:** `2026-11-24-blend-webapp-crosscheck/`, whose section 4 says it is not at a stated ledger. That file stays as it is, and its comparison rules are reused here unchanged.
 
 ## Result, stated first

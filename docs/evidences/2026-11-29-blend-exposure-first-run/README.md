@@ -3,7 +3,7 @@
 **Date:** 29 November 2026
 **Zone:** `docs/evidences/` (YELLOW)
 **For:** SOW 2, Deliverable 1. Item 10, the endpoint answering on real data, and item 14, every pool's reserves beside Keel's capacity, now with the ratio and the verdict.
-**Status:** DRAFT evidence. Claude produced it; Al reviews.
+**Status:** REVIEWED by Al, 30 November 2026. Claude produced the run; Al checked the verdicts in `exposures-by-pool.csv`.
 **Follows:** `2026-11-24-blend-pools-beside-keel-depth/`, which put the two columns side by side and deliberately computed no ratio. The rule now has a verified fixture (`testdata/fixtures/exposure-comparison.md`, DEC-029) and the function passes it, so this file is the first one that states a verdict.
 
 ## Provenance

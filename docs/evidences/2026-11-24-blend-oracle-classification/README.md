@@ -5,9 +5,7 @@
 and no resolver was implemented or changed.
 **For:** SOW 2, Deliverable 1, Week 1: "classify oracle source per reserve (SDEX, external
 feed, or NAV)".
-**Status: DRAFT, revised after Al's answers on D1 to D3 (section 5).** Not yet marked ready
-for the Stellar oracle reviewer: the table needs Al's explicit approval first, and the open
-items in section 5 are still open.
+**Status:** APPROVED by Al, 30 November 2026, as the Week 1 classification (section 5, Sheet D5). Claude produced the table; the taxonomy choices in section 5 are Al's.
 Builds on `../2026-11-24-blend-oracle-landscape/README.md` (which classified nothing).
 **Read at RPC ledgers 65635162 to 65635257** (`https://mainnet.sorobanrpc.com`, Stellar CLI
 27.1.0 and `@stellar/stellar-sdk` simulate calls, nothing signed). Each line of `raw/*.ndjson`
@@ -293,6 +291,7 @@ section. Al's answers, recorded in full in the sheet's section G2:
 
 The **Status** line at the top of this file still reads DRAFT and was written on
 24 November. It is not edited here; the answer above is what changed it.
+**30 November 2026:** Al changed the Status line to APPROVED.
 
 ## 6. What is not established
 

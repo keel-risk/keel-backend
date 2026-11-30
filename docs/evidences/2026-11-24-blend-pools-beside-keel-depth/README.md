@@ -3,7 +3,7 @@
 **Date:** 24 November 2026
 **Zone:** `docs/evidences/` (YELLOW)
 **For:** SOW 2, Deliverable 1, evidence item "every pool's reserves next to Keel's depth at a stated ledger".
-**Status:** DRAFT evidence. Claude produced it; Al reviews.
+**Status:** SUPERSEDED by `2026-11-29-blend-exposure-first-run/`. Kept as written.
 
 ## What this is, and what it deliberately is not
 

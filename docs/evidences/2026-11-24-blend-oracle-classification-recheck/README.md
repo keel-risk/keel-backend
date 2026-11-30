@@ -2,8 +2,8 @@
 
 **Date:** 24 November 2026
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT evidence. Claude produced it; Al reviews.
-**Builds on:** `../2026-11-24-blend-oracle-classification/` (a different session's table, unapproved).
+**Status:** REVIEWED by Al, 30 November 2026. Claude produced the re-check; Al checked the 22 rows the resolver cannot follow.
+**Builds on:** `../2026-11-24-blend-oracle-classification/` (approved 30 November 2026).
 
 ## Why this exists
 

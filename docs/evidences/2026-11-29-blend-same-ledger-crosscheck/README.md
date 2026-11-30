@@ -3,7 +3,7 @@
 **Date:** 29 November 2026
 **Zone:** `docs/evidences/` (YELLOW). Every row of `crosscheck.csv` carries a pool address, an asset contract address and the one ledger all three readings were taken at.
 **For:** SOW 2, Deliverable 1: "exposure figures for at least 10 reserves cross-checked against Blend pool contract getters called directly over RPC and against the Blend web app at the same ledger." This file is the getter half. The web app half is `2026-11-24-blend-webapp-crosscheck/`, which is still bracketed.
-**Status:** DRAFT evidence. Claude produced it; Al reviews.
+**Status:** REVIEWED by Al, 30 November 2026. Claude produced the readings and the script; Al checked the result (53 of 53 reserves at the same ledger) and the account of the first run's 20 `DIFFERS`.
 **Supersedes, for the getter half only:** `2026-11-24-blend-reserve-crosscheck/`. That file stays as it is; this one closes the two gaps it named in its own "What this does not show".
 
 ## Result, stated first
