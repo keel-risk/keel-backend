@@ -81,8 +81,14 @@ not a loan that can be liquidated now.
 - **The local scanner wrote nothing for about six hours.** No asset has a stored metric between
   20:39 UTC on 30 November and 02:39 UTC on 1 December; the first pass after the gap reached
   AQUA, ARST, AUDD, BRL and EURC between 02:39 and 02:43, and USTRY only at 03:06. The SOW's D3
-  target is 900 seconds of staleness; this gap is far past it. On 1 December the public API's `/v1/health` also read `degraded` with
-  `latestScanAt: null`. Neither is diagnosed here.
+  target is 900 seconds of staleness; this gap is far past it. **Cause, found the same morning: the host was asleep.** The
+  local store runs on Al's laptop. The `keel-scan` log has no error in the window: the round at
+  20:39:29 UTC ends `8 ok, 0 failed`, and the next line is 02:39:35 UTC. macOS's power log
+  (`pmset -g log`) records `Entering Sleep state due to 'Idle Sleep'` at 03:44 WIB (20:44 UTC),
+  five minutes after that round. So the gap is a property of where the local store runs, not of
+  the scanner, and it says nothing about production. The public API's `/v1/health` read
+  `degraded` with `latestScanAt: null` on 1 December too; that one is NOT explained by this and is
+  not diagnosed here.
 - `ledgerGap` is 8 to 10 ledgers, against 64 to 69 on 29 November, because the pool pass ran
   minutes after a scan.
 - `suppliedUnits` is an upper bound on collateral (DEC-025, D1).

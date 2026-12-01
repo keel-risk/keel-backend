@@ -50,7 +50,7 @@ Two real series matter most:
   22:11, so this blip may be an artifact of one scan pass rather than of the USTRY market. That has
   not been checked, and it matters for B1.
 - **USTRY, 1 December:** LOW until ledger 65757011 (30 November 20:39 UTC), then nothing stored for
-  about six and a half hours, then CRITICAL at 65761657 (03:06 UTC) with `C_max` 20 USDC against
+  about six and a half hours because the laptop running the local store was asleep, then CRITICAL at 65761657 (03:06 UTC) with `C_max` 20 USDC against
   about 64,000 before. Still CRITICAL at the time of writing
   (`docs/evidences/2026-12-01-blend-exposure-sprint-start/`).
 
@@ -186,7 +186,7 @@ does adding `13` move the document set to `1.4.0-draft`, as `12` moved it to `1.
 | E2 | Accept the DEC draft | DEC-026 |
 | E3 | Compute the fixture by hand, or verify it under DEC-029, and move it to `testdata/fixtures/` | RED |
 | E4 | Provide the production history (a database dump or read access) so markers can be shown over "every monitored asset over its full recorded history"; the local store holds 8 assets since 13 November | the host and its credentials are Al's (`scripts/deploy/`) |
-| E5 | Diagnose the scanner gap of 30 November to 1 December, locally and the `degraded` health in production | the box is Al's; Claude can read logs if given them |
+| E5 | Diagnose the `degraded` health in production. The LOCAL gap of 30 November to 1 December is explained: the laptop that runs the local store went to idle sleep at 03:44 WIB (`docs/evidences/2026-12-01-blend-exposure-sprint-start/`, last section) | the box is Al's; Claude can read logs if given them |
 
 ## F. Answer in this form
 
