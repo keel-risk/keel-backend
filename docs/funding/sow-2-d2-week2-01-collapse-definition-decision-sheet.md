@@ -1,6 +1,8 @@
 # SOW 2, Deliverable 2, Part 1: decision sheet for the collapse event definition
 
-**Status:** DRAFT, OPEN. Claude wrote it; every choice below is Al's.
+**Status:** ANSWERED by Al, 1 December 2026: every recommendation taken (section G). The record
+is `docs/decisions/DEC-030-collapse-event-definition.md`, PROPOSED until Al accepts it. Claude wrote
+this sheet; every choice in it is Al's.
 **Date:** 1 December 2026
 **Deadline in the SOW:** "The definition of a collapse event is a methodology decision documented in
 docs/methodology before Week 2 starts (OPEN)." The SOW's own drafting note marks it "Al, RED".
@@ -203,3 +205,29 @@ C3: confirm | other
 D1: A | B
 D2: 1.4.0-draft: yes/no
 ```
+
+## G. The answers, 1 December 2026
+
+Al answered "all recommendations" in discussion on 1 December 2026, after a confirming question
+that set out what that includes (C2 = A, which brings the D3 feed under the same rule). Written out:
+
+```
+A1: A
+A2: not needed (A1 = A)
+B1: B, and N = 4, T = 1 hour
+B2: A
+B3: A, and G = 1 hour
+B4: A
+C1: A
+C2: A
+C3: confirm
+D1: A
+D2: 1.4.0-draft: yes
+```
+
+**D2 had no recommendation in section D**, so its answer is not a choice taken from the sheet. It
+is the rule of DEC-014 section 10, which moves the document version when a definition in any
+methodology file is written, as it moved to `1.3.0-draft` when `12` was written (section 10.1).
+Writing `13` is such a definition. Al confirms or reverses this when accepting DEC-030.
+
+N, T and G are chosen, not calibrated.
