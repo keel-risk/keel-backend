@@ -100,6 +100,18 @@ linters:
         linters: [revive, staticcheck]
         text: "(error-strings|ST1005)"
 
+      # THE SAME KIND OF PAYLOAD, SEEN BY THE SPELLING RULE. The PATH_PAYMENTS_AND_CEX
+      # caveat sentence in this file is quoted verbatim in docs/api/keel-openapi.yaml,
+      # in the generated mocks, and in the raw evidence of
+      # docs/evidences/2026-11-29-blend-exposure-first-run, all with "centralised".
+      # Respelling it here alone would put the code out of step with the contract
+      # and with recorded readings; respelling it everywhere is a contract change
+      # under DEC-003 and a rewrite of raw evidence, which is never done. Scoped to
+      # the file and the one word, so any other misspelling in it is still reported.
+      - path: internal/api/exposures.go
+        linters: [misspell]
+        text: "centralised"
+
 formatters:
   enable:
     - gofmt

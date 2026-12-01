@@ -13,19 +13,19 @@ import (
 type OracleStatus string
 
 const (
-	// OracleResolved: the pool's oracle is an aggregator, it configures the reserve,
+	// OracleResolved means the pool's oracle is an aggregator, it configures the reserve,
 	// and the oracle that actually prices it is known.
 	OracleResolved OracleStatus = "resolved"
-	// OracleNotAggregator: the pool's oracle does not expose `oracles()` and
+	// OracleNotAggregator means the pool's oracle does not expose `oracles()` and
 	// `asset_configs()`, so what it wraps cannot be read through its interface.
 	OracleNotAggregator OracleStatus = "not-aggregator"
-	// OracleBaseAsset: the reserve is the aggregator's own base asset, which is what
+	// OracleBaseAsset means the reserve is the aggregator's own base asset, which is what
 	// every other price is quoted against and so has no entry in asset_configs().
 	// It is reported apart so that the base asset is not mistaken for a gap.
 	OracleBaseAsset OracleStatus = "base-asset"
-	// OracleAssetNotConfigured: the aggregator has no configuration for the reserve.
+	// OracleAssetNotConfigured means the aggregator has no configuration for the reserve.
 	OracleAssetNotConfigured OracleStatus = "asset-not-configured"
-	// OracleIndexUnknown: the reserve's configuration names an oracle index the
+	// OracleIndexUnknown means the reserve's configuration names an oracle index the
 	// aggregator does not list.
 	OracleIndexUnknown OracleStatus = "index-unknown"
 )
@@ -229,7 +229,7 @@ func missing(err error) bool {
 }
 
 // oracleAssetKey renders the oracle's Asset enum, `Stellar(Address)` or
-// `Other(Symbol)`, as "Stellar:C..." or "Other:USD". The enum is serialised as a
+// `Other(Symbol)`, as "Stellar:C..." or "Other:USD". The enum is serialized as a
 // vector of a symbol tag and a payload.
 func oracleAssetKey(v xdr.ScVal) (string, error) {
 	if v.Type != xdr.ScValTypeScvVec || v.Vec == nil || *v.Vec == nil {
@@ -248,7 +248,7 @@ func oracleAssetKey(v xdr.ScVal) (string, error) {
 		return "Stellar:" + a, nil
 	case "Other":
 		if items[1].Type != xdr.ScValTypeScvSymbol || items[1].Sym == nil {
-			return "", fmt.Errorf("Other asset payload is %s, not a symbol", items[1].Type)
+			return "", fmt.Errorf("the Other asset payload is %s, not a symbol", items[1].Type)
 		}
 		return "Other:" + string(*items[1].Sym), nil
 	default:
