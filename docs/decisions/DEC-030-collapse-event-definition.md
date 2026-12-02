@@ -64,6 +64,20 @@ it answers.
     not a separate choice: it is the rule of DEC-014 section 10, applied as section 10.1 applied
     it to `12`. (D2)
 
+### 1.1 The size of the designed fixture, 3 December 2026
+
+Added on 2026-12-03 at Al's instruction. Point 10 above is kept as written.
+
+The designed fixture, `testdata/fixtures-draft/collapse-timeline-draft.md`, holds three series
+and 53 readings, where point 10 says one designed series of about 15. Under point 1 a change of
+methodology version or of data source starts a new series, so a fixture that exercises those two
+boundaries needs more than one series by definition. Series A and B are one asset under two
+methodology versions; series C is the same asset under a second data source, its readings
+interleaved in time with B's under B's methodology version, so that only a series keyed on both
+fields keeps them apart. The other readings give each rule of points 2 to 7, as settled in
+section 4.1, and the window and gap rules of DEC-003 section 17, a case of its own. "About 15"
+was an estimate. No rule changes.
+
 ## 2. Why
 
 The reasons are the sheet's, and are summarised here so that this record stands alone.
@@ -168,6 +182,24 @@ reading (`afterLedger`) and the first reading of that run (`atLedger`). When the
 restarted after a gap, the clean readings before the gap and the gap itself lie inside the
 event under item 3, so the gap is recorded by point 6.
 
+### 4.7 Item 3, confirmed by Al on 2026-12-03
+
+Added on 2026-12-03. Item 3 above is kept as written. Numbered 4.7, not 4.2, because `13` cites
+the six items of this section as 4.1 to 4.6, so 4.2 would read as item 2.
+
+Under item 3 the span inside an event runs from the entry's `atLedger` to the exit's
+`atLedger`. The entry bracket is outside it and the exit bracket is inside it, so the exit
+bracket's interval counts towards the longest interval of point 6 and the entry bracket's does
+not. Item 3 leaves the entry bracket out because the bracket already shows that interval, and
+that reason holds for the exit bracket too, so the drafting of the designed fixture asked
+whether the asymmetry is intended. The question named what it costs: an event with one
+collapsed reading and a wide exit bracket, such as E3 of the designed fixture, carries a long
+gap from its exit bracket alone, while the entry bracket of the 1 December USTRY series, about
+six and a half hours wide, does not set that flag through its own interval.
+
+**Al, in discussion on 3 December 2026, answering that question: "iyaa".** The asymmetry is
+intended. No rule changes.
+
 ## 5. Consequences
 
 **For `docs/methodology/`:** a new `13-collapse-timeline.md`, drafted by Claude once this record
@@ -223,3 +255,5 @@ section it concerns, and no earlier sentence is edited or deleted.
 | 2026-12-01 | Drafted, PROPOSED |
 | 2026-12-02 | Accepted by Al |
 | 2026-12-02 | Section 4 items 1 and 2 decided by Al: item 1 option a, item 2 the run restarts. Section 4.1 added |
+| 2026-12-03 | Section 1.1 added at Al's instruction: the designed fixture of point 10 holds three series and 53 readings |
+| 2026-12-03 | Section 4.7 added: Al confirmed that item 3's asymmetry between the entry and exit brackets is intended |
