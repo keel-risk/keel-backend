@@ -357,7 +357,7 @@ info:
   # `ExposureMixed` gains the field on its six MONITORED rows, each value the row's own
   # liquidation term divided by `h` (0.5). DEC-003 section 16 records it.
   #
-  # 1.14.0, 2 December 2026, PROPOSED and not accepted. `HistoryResponse` gains two
+  # 1.14.0, 2 December 2026, accepted by Al the same day. `HistoryResponse` gains two
   # required members: `collapseEvents`, the collapse events of DEC-030 and
   # `docs/methodology/13-collapse-timeline.md`, and `collapseRule`, the three chosen
   # constants they were computed under. SOW 2 Deliverable 2 asks for "dated markers for
@@ -367,8 +367,8 @@ info:
   # example, `HistoryCollapseTimeline`, carries series A of the UNVERIFIED fixture draft
   # `testdata/fixtures-draft/collapse-timeline-draft.md`. NOT SERVED YET: the handler
   # sends neither member until the marker code exists, and that code waits for the
-  # verified fixtures (DEC-030 section 5). DEC-003 section 17 records it and names the
-  # four points it asks the owner to choose.
+  # verified fixtures (DEC-030 section 5). DEC-003 section 17 records it, and its
+  # section 17.6 the owner's answers to the four points it raised.
   version: 1.14.0
   description: |
     A read-only API for the liquidity risk metrics of Stellar assets.
@@ -1805,9 +1805,9 @@ components:
 
         An event is returned when its POSSIBLE EXTENT overlaps the request: from
         `entry.afterLedgerSeq` (or `entry.atLedgerSeq` when `openAtStart`) to
-        `exit.atLedgerSeq` (or the end of the series when `ongoing`). PROPOSED,
-        DEC-003 section 17 point 1: DEC-030 says "overlapping the window" and does
-        not say which span is tested.
+        `exit.atLedgerSeq` (or the end of the series when `ongoing`). DEC-030 says
+        "overlapping the window" and does not say which span is tested; the owner
+        chose this one (DEC-003 section 17.6, point 1).
 
         Draw an event as a span between its brackets, never as a point. A bracket
         wider than `collapseRule.longGapSeconds` is uncertain and is shown as such,
@@ -1835,8 +1835,8 @@ components:
             The reading at which the exit condition was first met: the moment Keel
             could first say the event had ended, and the moment the Deliverable 3
             feed announces the exit (`13` section 9). Later than `exit.atLedgerSeq`
-            by at least `minCleanSpanSeconds`. Null when `ongoing`. PROPOSED,
-            DEC-003 section 17 point 3.
+            by at least `minCleanSpanSeconds`. Null when `ongoing`. DEC-003
+            section 17.6, point 3.
           oneOf: [{ type: integer, format: int64 }, { type: 'null' }]
         exitQualifiedLedgerClosedAt:
           description: Null exactly when `exitQualifiedLedgerSeq` is null.

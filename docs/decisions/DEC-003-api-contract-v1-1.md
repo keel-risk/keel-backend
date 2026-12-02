@@ -935,11 +935,11 @@ Rejected:
 
 ## 17. What v1.14.0 proposes, 2 December 2026
 
-**Status: PROPOSED, not accepted.** Claude drafted the change and this section on
-2 December 2026 at the owner's request to draft the `/history` contract for SOW 2
-Deliverable 2. Every contract change since section 12 is the owner's choice, so this one is
-not in force until Al accepts it, and the four points of section 17.3 are Al's. Nothing
-above is edited.
+**Status: ACCEPTED by Al, 2 December 2026**, with all four points of section 17.3 as
+proposed (section 17.6). Claude drafted the change and this section the same day at the
+owner's request to draft the `/history` contract for SOW 2 Deliverable 2, and it stood as a
+proposal until Al accepted it, because every contract change since section 12 is the owner's
+choice. Nothing above is edited.
 
 ### 17.1 The problem it answers
 
@@ -976,7 +976,8 @@ SOW 2 puts that timeline in Week 3.
 
 ### 17.3 The four points for the owner
 
-1. **Which span of an event is tested against the window. [OWNER TO CHOOSE]** DEC-030
+1. **Which span of an event is tested against the window. [OWNER TO CHOOSE; chosen
+   2 December 2026, section 17.6]** DEC-030
    section 4 item 4 says the events "overlapping the window" are returned and does not say
    which span. The draft uses the **possible extent**: from `entry.afterLedgerSeq` (or
    `entry.atLedgerSeq` under `openAtStart`) to `exit.atLedgerSeq` (or the end of the series
@@ -1020,3 +1021,17 @@ SOW 2 puts that timeline in Week 3.
 - The marker code and its conformance test, after both fixtures are verified and moved.
 - The handler then reads the whole series for the events, not only the window, which is a
   second read per windowed request.
+
+### 17.6 The owner's answers, 2 December 2026
+
+Al, in discussion on 2 December 2026: "Poin 1 pakai saranmu, poin 2-4 accept".
+
+| Point | Decision |
+|---|---|
+| 1 | An event is returned when its **possible extent** overlaps the request: from `entry.afterLedgerSeq` (or `entry.atLedgerSeq` under `openAtStart`) to `exit.atLedgerSeq` (or the end of the series when ongoing). Rejected: the span inside the event, and entry to the qualifying reading. Taken as a contract detail, so DEC-030 is not amended |
+| 2 | The gap is sent as both `longestGapSeconds` and `longGap` |
+| 3 | `exitQualifiedLedgerSeq` and its close time are kept |
+| 4 | `collapseRule` is sent on every response |
+
+The contract's version note and the two descriptions that said PROPOSED now say accepted. No
+schema, field or example value moved, so the mocks do not change.
