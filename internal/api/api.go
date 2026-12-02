@@ -58,6 +58,7 @@ type Reader interface {
 	LatestSummaries(ctx context.Context, f store.SummaryFilter) ([]store.Metric, int, error)
 	LastRun(ctx context.Context, kind store.RunKind) (store.Run, error)
 	LatestBlendPoolReadings(ctx context.Context, methodologyVersion string) ([]store.BlendPoolReading, error)
+	Transitions(ctx context.Context, since time.Time, methodologyVersion string) ([]store.Transition, error)
 }
 
 // Config is the whole of the server's configuration.
@@ -106,6 +107,8 @@ type Server struct {
 	// handful of entries: a linear scan over four strings is not the cost of a
 	// request, and a slice keeps non-negotiable rule 2 out of the question.
 	origins []string
+	// signals is the one store poller behind every open GET /stream.
+	signals *signalHub
 }
 
 // BasePath is the prefix every route carries. The contract's server URLs end in
@@ -132,12 +135,15 @@ func New(cfg Config) (*Server, error) {
 	}
 
 	s := &Server{cfg: cfg, mux: http.NewServeMux(), origins: origins}
+	s.signals = newSignalHub(s)
 
 	s.mux.HandleFunc("GET "+BasePath+"/health", s.handleHealth)
 	s.mux.HandleFunc("GET "+BasePath+"/methodology", s.handleMethodology)
 	s.mux.HandleFunc("GET "+BasePath+"/assets", s.handleAssets)
 	s.mux.HandleFunc("GET "+BasePath+"/asset/{assetId}/depth", s.handleDepth)
 	s.mux.HandleFunc("GET "+BasePath+"/asset/{assetId}/history", s.handleHistory)
+	s.mux.HandleFunc("GET "+BasePath+"/feed.atom", s.handleSignalFeed)
+	s.mux.HandleFunc("GET "+BasePath+"/stream", s.handleSignalStream)
 	if cfg.ContractOf != nil {
 		s.mux.HandleFunc("GET "+BasePath+"/exposures", s.handleExposures)
 	}
@@ -864,6 +870,7 @@ const (
 	codeAssetNotMonitored     = "ASSET_NOT_MONITORED"
 	codeLedgerNotAvailable    = "LEDGER_NOT_AVAILABLE"
 	codeHistoricalUnavailable = "HISTORICAL_UNAVAILABLE"
+	codeRateLimited           = "RATE_LIMITED"
 )
 
 func (s *Server) writeJSON(w http.ResponseWriter, status int, body any) {
