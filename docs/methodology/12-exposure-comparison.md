@@ -1,6 +1,6 @@
 # Keel: Comparing a Blend Reserve's Exposure with `C_max`
 
-**Methodology version:** 1.3.0-draft
+**Methodology version:** 1.4.0-draft
 **Status:** RATIFIED by Al, 29 November 2026, at `1.3.0-draft` (DEC-014 section 10.2). Transcribes DEC-025 (ACCEPTED, 2026-11-23) as amended by
 its sections 3.1, 3.2 and 3.3, DEC-027 (2026-11-24) and DEC-028 (ACCEPTED, 2026-11-24).
 Written by Claude under DEC-026 section 2.3. A sentence that states a rule cites the
@@ -367,3 +367,4 @@ record of the same decisions.
 | 1.3.0-draft (fourth revision) | 24 November 2026. After a review of the draft: section 4 and section 8 now say when `R_liq` and `R_man` exist (DEC-025 section 3.3, a new section 9 item 14); the binding term is named whenever `C_max` exists, not "always"; the per-pool row of section 8 lists its fields and no ratio, `C_max`, caveat or verdict, as the contract does; the status line no longer claims that every sentence cites a DEC, and a stray word in section 5 is removed. Section 9 has no open item. Version unchanged. No change to `08`'s formulas, no new threshold constant |
 | 1.3.0-draft (fifth revision) | 28 November 2026. After the DEC-029 review: section 4 states that an unreachable manipulation term is reported as absent, section 6 that caveat 2 is not shown when `C_max` is absent, both citing DEC-025 section 3.4; section 9 item 15 added and closed. Version unchanged. No change to `08`'s formulas, no new threshold constant |
 | 1.3.0-draft (ratified) | 29 November 2026. Ratified by Al, by commit. No definition, formula, threshold or verdict row changed: the status line now reads RATIFIED and the sentence that the draft awaits ratification is replaced. The version stays `1.3.0-draft` under DEC-014 section 10.2, because section 10 moves the document version only when a definition is written or changed. Rejected: `1.3.0`, which would say the whole set is settled while `09`'s thresholds are chosen, and `1.4.0-draft`, on the ground that the five revisions above changed rules under one label; they did, but all before anything was in force |
+| 1.4.0-draft | Header synced to the version in force, 2 December 2026. **No content change in this file.** `1.4.0-draft` is the version in which `13-collapse-timeline.md` was written under DEC-030 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
