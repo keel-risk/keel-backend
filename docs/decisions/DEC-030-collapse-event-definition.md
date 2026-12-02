@@ -1,8 +1,9 @@
 # DEC-030: A collapse event is a run of CRITICAL readings, entered at once and left slowly
 
-**Status:** PROPOSED. Drafted by Claude on 2026-12-01 from the owner's answers to the decision
-sheet. Not in force until Al accepts it; acceptance replaces this line and adds a row to section 8.
+**Status:** **ACCEPTED** by Al, 2026-12-02, with the two items of section 4 that were left
+open decided the same day (section 4.1). Drafted by Claude; the decision is Al's.
 **Date drafted:** 2026-12-01
+**Date accepted:** 2026-12-02
 **Kind:** Methodology definition, recorded. It defines what Keel calls a collapse event, how
 its start and end are dated, and the scope over which it is computed. It changes no flag, no
 threshold and no band.
@@ -143,6 +144,30 @@ because the sheet contradicts itself or says nothing.
    closing the event, for example CRITICAL to HIGH and back, is reported by the feed as a plain
    transition and does not affect the event. Only point 4 ends it.
 
+### 4.1 Items 1 and 2, decided by Al on 2026-12-02
+
+Added on 2026-12-02. The text of items 1 and 2 above is kept as drafted, including the
+recommendation of **b** for item 1, which Al did not take.
+
+1. **Item 1: option a.** T is measured from the first clean reading of the run to the last.
+   The time between the last collapsed reading and the first clean one does not count towards
+   T. Under option b, a gap with no readings after the last collapsed reading would satisfy T on
+   its own: a collapsed reading at 20:00, six hours with no readings, then four clean readings
+   between 02:00 and 02:45 would close the event on 45 minutes of clean evidence. That
+   contradicts point 6 (a gap is evidence of nothing) and `11` principle 1. The cost is stated:
+   at the median cadence of 15 minutes a typical exit needs five clean readings, not four. N and
+   T are unchanged.
+2. **Item 2: the run restarts.** When the interval between two consecutive clean readings is
+   greater than G, the clean run restarts at the later of the two, which becomes the first
+   reading of a new run.
+
+Read together with point 4, for the fixture: the event closes at the first reading at which
+the current clean run holds at least N = 4 readings and at least T = 1 hour lies between the
+run's first reading and that reading. The exit bracket of point 5 is then the last collapsed
+reading (`afterLedger`) and the first reading of that run (`atLedger`). When the run was
+restarted after a gap, the clean readings before the gap and the gap itself lie inside the
+event under item 3, so the gap is recorded by point 6.
+
 ## 5. Consequences
 
 **For `docs/methodology/`:** a new `13-collapse-timeline.md`, drafted by Claude once this record
@@ -173,7 +198,7 @@ rows and nothing is stored, the code that computes a stored row has not changed 
 
 ## 6. Not decided by this record
 
-1. The two items marked [OWNER TO CHOOSE] in section 4.
+1. The two items marked [OWNER TO CHOOSE] in section 4. **Decided 2026-12-02, section 4.1.**
 2. Whether the 29 November USTRY blip is a scan artifact. It is a question about the scanner, and
    the answer changes no rule here.
 3. The production history the markers will be computed over (sheet item E4), and the `degraded`
@@ -196,3 +221,5 @@ section it concerns, and no earlier sentence is edited or deleted.
 | Date | Amendment |
 | --- | --- |
 | 2026-12-01 | Drafted, PROPOSED |
+| 2026-12-02 | Accepted by Al |
+| 2026-12-02 | Section 4 items 1 and 2 decided by Al: item 1 option a, item 2 the run restarts. Section 4.1 added |
