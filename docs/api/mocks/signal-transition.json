@@ -1,0 +1,29 @@
+{
+  "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65739398/transition",
+  "kind": "transition",
+  "asset": {
+    "code": "USTRY",
+    "type": "credit_alphanum12",
+    "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+  },
+  "dataSource": "horizon",
+  "methodologyVersion": "1.0.8-draft",
+  "earlier": {
+    "ledgerSeq": 65739220,
+    "ledgerClosedAt": "2026-11-29T19:56:36Z",
+    "computedAt": "2026-11-29T19:56:45.008Z",
+    "band": "LOW"
+  },
+  "later": {
+    "ledgerSeq": 65739398,
+    "ledgerClosedAt": "2026-11-29T20:11:26Z",
+    "computedAt": "2026-11-29T20:11:32.291Z",
+    "band": "CRITICAL"
+  },
+  "flags": [
+    "MANIPULATION_CHEAP",
+    "THIN_DEPTH_5PCT"
+  ],
+  "collapseEvent": null,
+  "emittedAt": "2026-11-29T20:11:47.291Z"
+}

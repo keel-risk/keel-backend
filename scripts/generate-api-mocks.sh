@@ -59,6 +59,7 @@ named = {
     "HistoryUstry":    "history-ustry.json",
     "HistoryCollapseTimeline": "history-collapse-timeline.json",
     "ExposureMixed":   "exposures-mixed.json",
+    "SignalTransition": "signal-transition.json",
 }
 
 written = []

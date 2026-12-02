@@ -1,6 +1,6 @@
 # Keel: Oracle Resilience and Arbitrage Asymmetry
 
-**Methodology version:** 1.4.0-draft
+**Methodology version:** 1.5.0-draft
 **Status:** complete, with one stated assumption. The VWAP window `W` is 15 minutes by
 assumption and is not a confirmed Reflector parameter. Section 1.1 measures how much the
 incident result depends on it.
@@ -143,3 +143,4 @@ is the attack surface.
 | 1.2.0-draft | 25 September 2026. **Status moved from partial to complete, with one stated assumption.** Section 1.1 added: the sensitivity of the incident result to `W`, measured from 1 minute to 24 hours with the genuine rule of `07` section 1 unchanged, and regenerated on 25 September 2026 from the February trade record with identical figures. Section 1 gained the live-ledger reading of condition 5, the most recent complete UTC day median, which the engine already applies. **No definition changed.** Header synced to the version in force under DEC-014 section 10 |
 | 1.3.0-draft | Header synced to the version in force, 24 November 2026. **No content change in this file.** `1.3.0-draft` is the version in which `12-exposure-comparison.md` and the D5 sentence in `08-collateral.md` were written under DEC-025 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
 | 1.4.0-draft | Header synced to the version in force, 2 December 2026. **No content change in this file.** `1.4.0-draft` is the version in which `13-collapse-timeline.md` was written under DEC-030 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
+| 1.5.0-draft | Header synced to the version in force, 3 December 2026. **No content change in this file.** `1.5.0-draft` is the version in which section 11 of `13-collapse-timeline.md` was written under DEC-031 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |

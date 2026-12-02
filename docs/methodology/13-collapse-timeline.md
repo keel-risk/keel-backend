@@ -1,8 +1,9 @@
 # Keel: The Collapse Timeline
 
-**Methodology version:** 1.4.0-draft
+**Methodology version:** 1.5.0-draft
 **Status:** DRAFT, awaiting Al's ratification by commit. Transcribes DEC-030 (ACCEPTED,
-2026-12-02), including its section 4 as settled in section 4.1. Written by Claude under
+2026-12-02), including its section 4 as settled in section 4.1, and since 3 December 2026, in
+section 11, DEC-031 (ACCEPTED, 2026-12-03), cited as "DEC-031 point n" and "DEC-031 4.n". Written by Claude under
 DEC-026 section 2.3. A sentence that states a rule cites the point of DEC-030 that states it,
 as "DEC-030 point n" for section 1 and "DEC-030 4.n" for the items of section 4. Two other
 kinds of source are cited by name where they appear: a methodology file (`09`, `11`) and the
@@ -169,8 +170,70 @@ DEC-030 (its section 6 item 4).
 - Anything about readings Keel did not take. A series with long gaps has events whose brackets
   are wide, and the width is shown, not narrowed.
 
+## 11. Band transitions and their delivery
+
+Added on 3 December 2026 under DEC-031. The feed and the stream of SOW 2 Deliverable 3 publish
+what this section defines, beside the collapse events of sections 4 to 8 (DEC-030 point 9).
+
+### 11.1 What a transition is
+
+```
+transition(r_prev, r)  ⇔  r_prev and r are consecutive readings of one series
+                          AND r_prev.band ≠ r.band
+```
+
+The series is section 1's: one asset, one `data_source`, one `methodology_version`, ordered by
+ledger (DEC-031 point 1). A transition never pairs readings of two series, so a methodology
+version boundary is never a transition. It is dated by the pair, `r_prev` and `r`, each with its
+ledger and close time: a bracket, as in section 6, because the change happened somewhere between
+the two readings (DEC-031 point 1).
+
+**Only `horizon` series are published** (DEC-031 point 2). Reconstructions are history, not
+news.
+
+### 11.2 What is published
+
+Every transition, and every collapse entry and exit of sections 4 and 5 (DEC-031 point 3).
+None is suppressed as noise: a transition that reverses on the next reading is still two
+transitions. A consumer narrows them by asset and by kind; the publisher does not choose for
+the consumer which warnings matter (`11-limitations.md` principle 1).
+
+A collapse entry is announced at the reading that opens the event, and an exit at the reading at
+which it qualifies (section 9). A reading that leaves `CRITICAL` without closing an event is
+published as a plain transition and does not end the event (DEC-030 4.6).
+
+### 11.3 The delivery clock
+
+```
+delivery(transition) = emittedAt − r.ledgerClosedAt   ≤ 900 seconds
+```
+
+`r` is the later reading of the transition, and `emittedAt` is the moment the API first emits it
+(DEC-031 point 4 and 4.1). The clock starts at the ledger close, not at the moment the reading was
+stored, so a scanner that reads a book and stores it late shows as a late delivery rather than
+disappearing from the measure. It does not start at the change in the market, which no reading
+can date (DEC-031 section 3).
+
+**"Every transition observed during the sprint"** is every transition whose `r` closed between
+2026-11-21T00:00:00Z and 2026-12-18T23:59:59Z. Those before the stream went live are delivered by
+replay from recorded history, and the evidence states for each one whether it was delivered live
+or replayed (DEC-031 4.3).
+
+**What the API adds, and what it cannot.** The API reads the store and never writes it, so it
+cannot record when it published; `emittedAt` exists in the stream event and in a client's log of
+it, and nowhere else (DEC-031 4.1). It polls the store at a fixed interval, which bounds what it
+adds after `computedAt` (DEC-031 4.2).
+
+### 11.4 What this does not establish
+
+- How fresh the newest reading is at any moment. That is NFR-1, a property of the scan cadence,
+  and a separate question (DEC-031 section 6 item 3).
+- That a transition is a market event. A change on one reading may reverse on the next; it is
+  published as observed.
+
 ## Version history
 
 | Version | Change |
 |---|---|
 | 1.4.0-draft | Written, 2 December 2026, as the transcription of DEC-030 under DEC-026. New definition: the collapse event, its entry and exit rules, its bracketed markers, its gaps and its marked ends. **The set moved to 1.4.0-draft together** under DEC-014 section 10 (section 10.3). The engine version stays `1.0.8-draft`: no code computes events yet |
+| 1.5.0-draft | Section 11 added, 3 December 2026, as the transcription of DEC-031 under DEC-026. New definition: the band transition, what is published, and the delivery clock of SOW 2 Deliverable 3. **The set moved to 1.5.0-draft together** under DEC-014 section 10 (section 10.4). The engine version stays `1.0.8-draft`: no code computes transitions yet |
