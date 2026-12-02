@@ -370,14 +370,14 @@ info:
   # verified fixtures (DEC-030 section 5). DEC-003 section 17 records it, and its
   # section 17.6 the owner's answers to the four points it raised.
   #
-  # 1.15.0, 3 December 2026, PROPOSED and not accepted. Two new paths for SOW 2
+  # 1.15.0, 3 December 2026, accepted by Al the same day. Two new paths for SOW 2
   # Deliverable 3, `GET /feed.atom` and `GET /stream`, under the new tag `signals`, and
   # the schemas `SignalEvent`, `SignalKind` and `SignalReading` they carry. The event is
   # defined by DEC-031 and `docs/methodology/13-collapse-timeline.md` section 11; the
   # feed's and stream's shape, limits and paths are the answers of
   # `docs/funding/sow-2-d3-week3-01-distribution-decision-sheet.md`. A minor, because
   # paths and schemas are added; nothing existing moves. NOT SERVED YET. DEC-003
-  # section 18 records it and names the points it asks the owner to choose.
+  # section 18 records it, and its section 18.6 the owner's acceptance.
   version: 1.15.0
   description: |
     A read-only API for the liquidity risk metrics of Stellar assets.
@@ -628,7 +628,7 @@ paths:
         (DEC-031 4.1). `title` is a human line such as "USTRY LOW to CRITICAL"; it is
         a convenience and carries nothing the content does not.
 
-        NOT SERVED YET (contract 1.15.0, DEC-003 section 18).
+        NOT SERVED YET (contract 1.15.0, accepted 3 December 2026, DEC-003 section 18).
       operationId: getSignalFeed
       parameters:
         - $ref: '#/components/parameters/SignalAsset'
@@ -694,7 +694,7 @@ paths:
         LIMITS. At most 5 open streams per IP and 500 in total. Past either, 429 with
         `RATE_LIMITED` before the stream opens (D5).
 
-        NOT SERVED YET (contract 1.15.0, DEC-003 section 18).
+        NOT SERVED YET (contract 1.15.0, accepted 3 December 2026, DEC-003 section 18).
       operationId: getSignalStream
       parameters:
         - $ref: '#/components/parameters/SignalAsset'

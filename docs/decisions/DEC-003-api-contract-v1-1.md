@@ -1074,10 +1074,11 @@ field or example value moved.
 
 ## 18. What v1.15.0 proposes, 3 December 2026
 
-**Status: PROPOSED, not accepted.** Claude drafted the change and this section on 3 December
-2026, after Al took every recommendation of the Deliverable 3 decision sheet and accepted
-DEC-031. Every contract change since section 12 is the owner's choice, so this one is not in
-force until Al accepts it, and the points of section 18.3 are Al's. Nothing above is edited.
+**Status: ACCEPTED by Al, 3 December 2026** ("accept 1.15.0"), with all six points of section
+18.3 as proposed. Claude drafted the change and this section the same day, after Al took every
+recommendation of the Deliverable 3 decision sheet and accepted DEC-031, and it stood as a
+proposal until Al accepted it, because every contract change since section 12 is the owner's
+choice. Nothing above is edited.
 
 ### 18.1 The problem it answers
 
@@ -1142,4 +1143,12 @@ DEC-030 marker code (decision sheet section E).
 
 - On acceptance: this section's status line records it, and the handlers follow, `transition`
   first.
+
+### 18.6 Accepted, 3 December 2026
+
+Al accepted 1.15.0 with the six points of section 18.3 as written. Point 3 stands as proposed:
+the 900 second target of DEC-031 point 4 is stated for transitions, and no delivery bound is set
+on collapse exits, so DEC-031 is not amended. The contract's version note and the two path
+descriptions now say accepted. No schema, field or example value moved, so the mocks do not
+change.
 - keel-mcp's `get_band_transitions` returns the feed's events as JSON, unchanged.
