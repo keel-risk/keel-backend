@@ -1,0 +1,283 @@
+{
+  "asset": {
+    "code": "TSTA",
+    "type": "credit_alphanum4",
+    "issuer": "GSYNTHAABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQ"
+  },
+  "quote": {
+    "code": "USDC",
+    "type": "credit_alphanum4",
+    "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+  },
+  "from": 100000,
+  "to": 107740,
+  "resolution": "day",
+  "methodologyVersion": "1.0.8-draft",
+  "dataSource": "horizon",
+  "gaps": [],
+  "points": [
+    {
+      "ledgerSeq": 100000,
+      "ledgerClosedAt": "2026-01-01T00:00:00Z",
+      "band": "CRITICAL",
+      "flags": [
+        "ZERO_DEPTH_2PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 100180,
+      "ledgerClosedAt": "2026-01-01T00:15:00Z",
+      "band": "CRITICAL",
+      "flags": [
+        "ZERO_DEPTH_2PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 100360,
+      "ledgerClosedAt": "2026-01-01T00:30:00Z",
+      "band": "HIGH",
+      "flags": [
+        "MANIPULATION_RATIO_LOW"
+      ]
+    },
+    {
+      "ledgerSeq": 100540,
+      "ledgerClosedAt": "2026-01-01T00:45:00Z",
+      "band": "CRITICAL",
+      "flags": [
+        "ZERO_DEPTH_2PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 100720,
+      "ledgerClosedAt": "2026-01-01T01:00:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 100900,
+      "ledgerClosedAt": "2026-01-01T01:15:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 101080,
+      "ledgerClosedAt": "2026-01-01T01:30:00Z",
+      "band": "MEDIUM",
+      "flags": [
+        "THIN_DEPTH_5PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 101260,
+      "ledgerClosedAt": "2026-01-01T01:45:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 101440,
+      "ledgerClosedAt": "2026-01-01T02:00:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 101620,
+      "ledgerClosedAt": "2026-01-01T02:15:00Z",
+      "band": "CRITICAL",
+      "flags": [
+        "ZERO_DEPTH_2PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 102880,
+      "ledgerClosedAt": "2026-01-01T04:00:00Z",
+      "band": "CRITICAL",
+      "flags": [
+        "ZERO_DEPTH_2PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 103060,
+      "ledgerClosedAt": "2026-01-01T04:15:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 103240,
+      "ledgerClosedAt": "2026-01-01T04:30:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 104320,
+      "ledgerClosedAt": "2026-01-01T06:00:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 104500,
+      "ledgerClosedAt": "2026-01-01T06:15:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 104680,
+      "ledgerClosedAt": "2026-01-01T06:30:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 104860,
+      "ledgerClosedAt": "2026-01-01T06:45:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 105040,
+      "ledgerClosedAt": "2026-01-01T07:00:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 105220,
+      "ledgerClosedAt": "2026-01-01T07:15:00Z",
+      "band": "CRITICAL",
+      "flags": [
+        "ZERO_DEPTH_2PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 106480,
+      "ledgerClosedAt": "2026-01-01T09:00:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 106660,
+      "ledgerClosedAt": "2026-01-01T09:15:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 106840,
+      "ledgerClosedAt": "2026-01-01T09:30:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 107020,
+      "ledgerClosedAt": "2026-01-01T09:45:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 107200,
+      "ledgerClosedAt": "2026-01-01T10:00:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 107380,
+      "ledgerClosedAt": "2026-01-01T10:15:00Z",
+      "band": "CRITICAL",
+      "flags": [
+        "ZERO_DEPTH_2PCT"
+      ]
+    },
+    {
+      "ledgerSeq": 107560,
+      "ledgerClosedAt": "2026-01-01T10:30:00Z",
+      "band": "LOW",
+      "flags": []
+    },
+    {
+      "ledgerSeq": 107740,
+      "ledgerClosedAt": "2026-01-01T10:45:00Z",
+      "band": "LOW",
+      "flags": []
+    }
+  ],
+  "collapseRule": {
+    "minCleanReadings": 4,
+    "minCleanSpanSeconds": 3600,
+    "longGapSeconds": 3600,
+    "definition": "docs/methodology/13-collapse-timeline.md"
+  },
+  "collapseEvents": [
+    {
+      "openAtStart": true,
+      "ongoing": false,
+      "entry": {
+        "afterLedgerSeq": null,
+        "afterLedgerClosedAt": null,
+        "atLedgerSeq": 100000,
+        "atLedgerClosedAt": "2026-01-01T00:00:00Z"
+      },
+      "exit": {
+        "afterLedgerSeq": 100540,
+        "afterLedgerClosedAt": "2026-01-01T00:45:00Z",
+        "atLedgerSeq": 100720,
+        "atLedgerClosedAt": "2026-01-01T01:00:00Z"
+      },
+      "exitQualifiedLedgerSeq": 101440,
+      "exitQualifiedLedgerClosedAt": "2026-01-01T02:00:00Z",
+      "longestGapSeconds": 900,
+      "longGap": false
+    },
+    {
+      "openAtStart": false,
+      "ongoing": false,
+      "entry": {
+        "afterLedgerSeq": 101440,
+        "afterLedgerClosedAt": "2026-01-01T02:00:00Z",
+        "atLedgerSeq": 101620,
+        "atLedgerClosedAt": "2026-01-01T02:15:00Z"
+      },
+      "exit": {
+        "afterLedgerSeq": 102880,
+        "afterLedgerClosedAt": "2026-01-01T04:00:00Z",
+        "atLedgerSeq": 104320,
+        "atLedgerClosedAt": "2026-01-01T06:00:00Z"
+      },
+      "exitQualifiedLedgerSeq": 105040,
+      "exitQualifiedLedgerClosedAt": "2026-01-01T07:00:00Z",
+      "longestGapSeconds": 6300,
+      "longGap": true
+    },
+    {
+      "openAtStart": false,
+      "ongoing": false,
+      "entry": {
+        "afterLedgerSeq": 105040,
+        "afterLedgerClosedAt": "2026-01-01T07:00:00Z",
+        "atLedgerSeq": 105220,
+        "atLedgerClosedAt": "2026-01-01T07:15:00Z"
+      },
+      "exit": {
+        "afterLedgerSeq": 105220,
+        "afterLedgerClosedAt": "2026-01-01T07:15:00Z",
+        "atLedgerSeq": 106480,
+        "atLedgerClosedAt": "2026-01-01T09:00:00Z"
+      },
+      "exitQualifiedLedgerSeq": 107200,
+      "exitQualifiedLedgerClosedAt": "2026-01-01T10:00:00Z",
+      "longestGapSeconds": 6300,
+      "longGap": true
+    },
+    {
+      "openAtStart": false,
+      "ongoing": true,
+      "entry": {
+        "afterLedgerSeq": 107200,
+        "afterLedgerClosedAt": "2026-01-01T10:00:00Z",
+        "atLedgerSeq": 107380,
+        "atLedgerClosedAt": "2026-01-01T10:15:00Z"
+      },
+      "exit": null,
+      "exitQualifiedLedgerSeq": null,
+      "exitQualifiedLedgerClosedAt": null,
+      "longestGapSeconds": 900,
+      "longGap": false
+    }
+  ]
+}

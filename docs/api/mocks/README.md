@@ -19,7 +19,8 @@ contract moved and the mocks did not.
 | `asset-broken-book.json` | A spread of 196 percent. Real on-chain state, every number verified |
 | `asset-historical.json` | A historical replay, `dataSource: hubble` |
 | `asset-list-mixed.json` | The list endpoint, four rows: three bands at `bandConfidence: full` and one `partial` row |
-| `history-ustry.json` | A time series with a gap in it |
+| `history-ustry.json` | A time series with a gap in it. Since contract 1.14.0 (PROPOSED) it carries `collapseRule` and one `collapseEvents` entry, open at the start and ongoing |
+| `history-collapse-timeline.json` | `GET /asset/{assetId}/history` with collapse events (contract 1.14.0, PROPOSED, not served yet). SYNTHETIC: series A of the UNVERIFIED draft `testdata/fixtures-draft/collapse-timeline-draft.md`, four events covering open at start, a long gap, a restarted exit run and ongoing. Draw an event as a span between its brackets, never as a point |
 | `exposures-mixed.json` | `GET /exposures` (contract 1.12.1; handler `internal/api/exposures.go`). `methodologyVersion` is the engine version, `1.0.8-draft`, as in every other mock (DEC-014 section 10). SYNTHETIC: nine rows covering all five verdicts and all three `coverage` values. A `NOT_MONITORED` or `QUOTE_ASSET` row is a status and not an error or a zero |
 | `health.json`, `methodology.json` | The two meta endpoints |
 

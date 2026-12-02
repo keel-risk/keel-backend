@@ -70,5 +70,28 @@
         "HOLDER_CONCENTRATION_EXTREME"
       ]
     }
+  ],
+  "collapseRule": {
+    "minCleanReadings": 4,
+    "minCleanSpanSeconds": 3600,
+    "longGapSeconds": 3600,
+    "definition": "docs/methodology/13-collapse-timeline.md"
+  },
+  "collapseEvents": [
+    {
+      "openAtStart": true,
+      "ongoing": true,
+      "entry": {
+        "afterLedgerSeq": null,
+        "afterLedgerClosedAt": null,
+        "atLedgerSeq": 60890120,
+        "atLedgerClosedAt": "2026-05-17T00:04:11Z"
+      },
+      "exit": null,
+      "exitQualifiedLedgerSeq": null,
+      "exitQualifiedLedgerClosedAt": null,
+      "longestGapSeconds": 212313,
+      "longGap": true
+    }
   ]
 }
