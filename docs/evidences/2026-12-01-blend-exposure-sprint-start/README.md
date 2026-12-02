@@ -2,7 +2,7 @@
 
 **Date:** 1 December 2026
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Claude produced the run and wrote this; Al reviews.
+**Status:** REVIEWED by Al, 02 December 2026. Claude produced the run; Al checked assets with the contracts and pools counting and it's categories.
 **For:** SOW 2, Deliverable 1, evidence "every active Blend pool's reserves next to Keel's depth
 figures at a stated ledger", read as every factory pool (statement 01 section 4).
 **Follows:** `2026-11-29-blend-exposure-first-run/`, same method, on pool readings five days
