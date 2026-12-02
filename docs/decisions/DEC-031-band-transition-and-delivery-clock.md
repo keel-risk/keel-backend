@@ -1,8 +1,9 @@
 # DEC-031: A band transition is a change between two readings of one series, and it is delivered within 900 seconds of its reading's ledger
 
-**Status:** PROPOSED. Drafted by Claude on 2026-12-03 from the owner's answers to the decision
-sheet. Not in force until Al accepts it; acceptance replaces this line and adds a row to section 7.
+**Status:** **ACCEPTED** by Al, 2026-12-03, with the four drafted readings of section 4 as
+written. Drafted by Claude; the decision is Al's.
 **Date drafted:** 2026-12-03
+**Date accepted:** 2026-12-03
 **Kind:** Methodology definition, recorded. It defines what Keel publishes as a band transition
 and which clock the Deliverable 3 delivery target is measured on. It changes no flag, no
 threshold, no band and no collapse rule.
@@ -120,3 +121,4 @@ section it concerns, and no earlier sentence is edited or deleted.
 | Date | Amendment |
 | --- | --- |
 | 2026-12-03 | Drafted, PROPOSED |
+| 2026-12-03 | Accepted by Al ("accept DEC-031"), section 4 included as drafted |
