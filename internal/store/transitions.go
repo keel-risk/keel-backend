@@ -75,7 +75,7 @@ func (s *Store) Transitions(ctx context.Context, since time.Time, methodologyVer
 		SELECT a.id, a.code, a.issuer, a.type, a.quote_code, a.quote_issuer, a.quote_type, a.active,
 		       COALESCE(a.selection_note, ''),
 		       s.prev_seq, s.prev_closed, s.prev_computed, s.prev_band,
-		       s.ledger_seq, s.ledger_closed_at, s.computed_at, s.band, s.flags
+		       s.ledger_seq, s.ledger_closed_at, s.computed_at, s.band, to_jsonb(s.flags)
 		  FROM series s
 		  JOIN assets a ON a.id = s.asset_id
 		 WHERE s.prev_band IS NOT NULL AND s.prev_band <> s.band
