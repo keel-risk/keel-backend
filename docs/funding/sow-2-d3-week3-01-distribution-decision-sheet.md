@@ -1,6 +1,9 @@
 # SOW 2, Deliverable 3, Part 1: decision sheet for the risk signal distribution
 
-**Status:** OPEN. Claude wrote this sheet on 3 December 2026; every choice in it is Al's.
+**Status:** ANSWERED by Al, 3 December 2026: every recommendation taken (section K). **Section L
+corrects Claude's B1 table the same day**: b holds without changing the scan. The definitions of A1
+and B1 go into DEC-031, PROPOSED until Al accepts it. Claude wrote this sheet
+on 3 December 2026; every choice in it is Al's.
 **Date:** 3 December 2026 (Jakarta), Week 3 begins 5 December (decision sheet of Deliverable 1,
 section G3).
 **Purpose:** put every choice the feed, the stream and the keel-mcp release need in one place,
@@ -205,3 +208,75 @@ F1 to F3: take the recommendations | list the ones to change
 G1: @keel-official/mcp | @keel-risk/mcp
 G2 to G5: take the recommendations | list the ones to change
 ```
+
+## K. The answers, 3 December 2026
+
+Al, in discussion on 3 December 2026: "ambil semua rekomendasi" (take every recommendation).
+Written out:
+
+```
+A1: A    a transition is two consecutive readings of one series whose bands differ; horizon only
+A2: DEC  A1, A3 and B1 go into DEC-031, and the code waits for it
+A3: A    one feed and one stream, every kind, filtered by ?asset= and ?kind=
+B1: b    the 900 seconds run from the ledger close of the reading to publication
+C1: Atom only, at /v1/feed.atom
+C2 to C5: the recommendations (one feed, 200 entries or 7 days, tag: ids, the C5 payload)
+D1 to D6: the recommendations (/v1/stream, 30 s heartbeat, Last-Event-ID resume,
+          a 15 s store poll fanned out, 5 streams per IP and 500 in total, nginx changes)
+E: A     ship `transition` in Week 3; add the collapse kinds when the markers land
+F1 to F3: the recommendations (nginx limit_req, 60 a minute burst 30, allow every User-Agent)
+G1: @keel-official/mcp
+G2 to G5: the recommendations (get_exposures, get_collapse_events, get_band_transitions;
+          the API body verbatim; 0.3.0; mcpName unchanged)
+```
+
+**What B1 = b commits Al to, stated because it was a condition of the recommendation.** The scan
+moves from 15 to 10 minutes only after Al measures, on the box, that the Horizon budget shared
+by `keel-scan`, `keel-holders` and `keel-trades` allows it (I2). Until then the target is not met
+at worst, and the evidence will say so rather than measure the easier clock.
+
+**G2, read as answered.** Taking the recommendation reads the SOW's "at least three new keel-mcp
+tools" as counting `get_band_transitions`, a Deliverable 3 figure, beside the two that return
+Deliverable 1 and 2 figures. If a reviewer reads the target more narrowly, `get_asset_exposure`
+is the fallback named in G2.
+
+## L. Correction to B1, 3 December 2026, after the answers
+
+Added the same day, before any code. Sections B1 and K are kept as written. **Claude's B1 table
+was wrong about option b, and Al answered on it.**
+
+**What was wrong.** The row for b said it does not hold today and needs the scan at 10 minutes.
+It confused two clocks. Under b the delay runs from the ledger close **of the reading that shows
+the change** to publication. A scan reads a book at ledger L and stores the reading seconds
+later, so that delay is `computedAt − ledgerClosedAt` plus the API's poll, not the scan interval.
+Measured on the local store over the last seven days, `computedAt − ledgerClosedAt` on `horizon`
+readings: **median 6.2 s, 95th percentile 9.3 s, maximum 6,381 s**. Production answered
+`x-keel-staleness-seconds: 3` on 2 December. So b holds today, with no change to the scan, by a
+margin of about 880 seconds.
+
+**What the 15 to 18 minutes was.** The time from a change **in the market** to the next reading
+that sees it: up to one scan interval plus a round. Section B1 already said no clock sees the
+market. That quantity is NFR-1's ("behind the latest ledger", the age of the newest reading at
+any moment), and it is a different promise from delivering a transition once it is observed.
+
+**What changes.**
+
+| Item | Before this correction | After |
+|---|---|---|
+| B1 | b, as answered | **b, unchanged.** The decision stands; only its stated cost was wrong |
+| I2 | Al measures the Horizon budget before the scan moves to 10 minutes | **no longer a condition of Deliverable 3.** It becomes a separate, optional question about NFR-1 (section M) |
+| K, the paragraph on B1 | "until then the target is not met at worst" | superseded by this section: the target is met today unless the scanner stalls between reading a book and storing it |
+
+**What b can still fail on, and the evidence must show it.** The 6,381 s maximum above is a reading
+stored about an hour and three quarters after its ledger closed, the local scanner stalling mid
+round, most likely the laptop sleeping. A transition carried by such a reading would be delivered
+late, and the Week 4 log of every transition with its three times (B2) is what shows it, rather
+than an average.
+
+## M. Open after the correction: NFR-1 itself
+
+Not a Deliverable 3 question, and not answered by K. NFR-1 asks that live metrics be at most
+15 minutes behind the latest ledger. With `keel-scan -interval 15m` and a round of about
+3 minutes, the newest reading of the last asset in a round can be about 18 minutes behind just
+before the next round ends. Whether to move the scan to 10 minutes for NFR-1, after measuring the
+shared Horizon budget on the box, is Al's, and nothing in Deliverable 3 waits for it.
