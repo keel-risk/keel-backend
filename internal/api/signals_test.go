@@ -1,0 +1,291 @@
+package api
+
+import (
+	"bufio"
+	"bytes"
+	"encoding/json"
+	"encoding/xml"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/Keel-Official/keel-backend/internal/domain"
+	"github.com/Keel-Official/keel-backend/internal/store"
+)
+
+// ustryTransition is the transition the contract's SignalTransition example is
+// built from: local store metrics ids 2271 and 2279, USTRY LOW to CRITICAL on
+// 29 November 2026. Its close times are moved to `at`, so the feed's seven day
+// window holds it whenever the test runs.
+func ustryTransition(at time.Time) store.Transition {
+	return store.Transition{
+		Asset:              ustryPair(7),
+		DataSource:         domain.DataSourceHorizon,
+		MethodologyVersion: domain.MethodologyVersion,
+		Earlier: store.TransitionReading{LedgerSeq: 65739220, LedgerClosedAt: at.Add(-890 * time.Second),
+			ComputedAt: at.Add(-881 * time.Second), Band: domain.BandLow},
+		Later: store.TransitionReading{LedgerSeq: 65739398, LedgerClosedAt: at,
+			ComputedAt: at.Add(6 * time.Second), Band: domain.BandCritical},
+		Flags: []domain.Flag{domain.FlagManipulationCheap, domain.FlagThinDepth5Pct},
+	}
+}
+
+func signalServer(t *testing.T, f *fakeReader) (*Server, http.Handler) {
+	t.Helper()
+	s, err := New(Config{Reader: f, Params: domain.DefaultParams(),
+		AllowedOrigins: []string{testOrigin}, Logf: func(string, ...any) {}})
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	return s, s.Handler()
+}
+
+type feedDoc struct {
+	Updated string `xml:"updated"`
+	Entries []struct {
+		ID      string `xml:"id"`
+		Title   string `xml:"title"`
+		Updated string `xml:"updated"`
+		Content struct {
+			Type string `xml:"type,attr"`
+			Body string `xml:",chardata"`
+		} `xml:"content"`
+	} `xml:"entry"`
+}
+
+// An entry's content is the SignalEvent the stream sends, without emittedAt
+// (contract 1.15.0, DEC-003 section 18.3 point 2). Its members must be exactly
+// those of the contract's example, less emittedAt, and its id must be the tag URI
+// of point 1.
+func TestFeedEntryIsTheContractEventWithoutEmittedAt(t *testing.T) {
+	at := time.Now().UTC().Add(-time.Hour).Truncate(time.Second)
+	nonPrimary := ustryTransition(at.Add(-time.Minute))
+	nonPrimary.Asset.Quote = domain.Asset{Code: "XLM", Type: domain.AssetTypeNative}
+	f := &fakeReader{transitions: []store.Transition{nonPrimary, ustryTransition(at)}}
+	_, h := signalServer(t, f)
+
+	rec := get(t, h, BasePath+"/feed.atom")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d: %s", rec.Code, rec.Body.String())
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.HasPrefix(ct, "application/atom+xml") {
+		t.Errorf("Content-Type = %q", ct)
+	}
+	var doc feedDoc
+	if err := xml.Unmarshal(rec.Body.Bytes(), &doc); err != nil {
+		t.Fatalf("not Atom: %v", err)
+	}
+	if len(doc.Entries) != 1 {
+		t.Fatalf("entries = %d, want 1: only the primary pair is published", len(doc.Entries))
+	}
+	e := doc.Entries[0]
+	wantID := "tag:api.keels.app,2026:USTRY:" + testUSTRY.Issuer + "/horizon/" + domain.MethodologyVersion + "/65739398/transition"
+	if e.ID != wantID {
+		t.Errorf("id = %q, want %q", e.ID, wantID)
+	}
+	if e.Title != "USTRY LOW to CRITICAL" || e.Content.Type != "application/json" {
+		t.Errorf("title = %q, content type = %q", e.Title, e.Content.Type)
+	}
+
+	var got map[string]any
+	dec := json.NewDecoder(strings.NewReader(e.Content.Body))
+	dec.UseNumber()
+	if err := dec.Decode(&got); err != nil {
+		t.Fatalf("content is not JSON: %v", err)
+	}
+	raw, err := os.ReadFile("../../docs/api/mocks/signal-transition.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var mock map[string]any
+	if err := json.Unmarshal(raw, &mock); err != nil {
+		t.Fatal(err)
+	}
+	delete(mock, "emittedAt")
+	if g, w := sortedKeys(got), sortedKeys(mock); strings.Join(g, ",") != strings.Join(w, ",") {
+		t.Errorf("members differ from the contract example\n  got:  %v\n  want: %v", g, w)
+	}
+	if got["collapseEvent"] != nil {
+		t.Errorf("collapseEvent = %v, want null on a transition", got["collapseEvent"])
+	}
+}
+
+func TestFeedFiltersAndRefusals(t *testing.T) {
+	at := time.Now().UTC().Add(-time.Hour)
+	f := &fakeReader{
+		transitions: []store.Transition{ustryTransition(at)},
+		pairs:       map[string][]store.Asset{"USTRY|" + testUSTRY.Issuer: {ustryPair(7)}},
+	}
+	_, h := signalServer(t, f)
+
+	cases := []struct {
+		query   string
+		status  int
+		entries int
+	}{
+		{"?kind=transition", http.StatusOK, 1},
+		{"?kind=collapse_entry,collapse_exit", http.StatusOK, 0},
+		{"?asset=USTRY:" + testUSTRY.Issuer, http.StatusOK, 1},
+		{"?kind=everything", http.StatusBadRequest, 0},
+		{"?asset=AQUA:" + testUSTRY.Issuer, http.StatusNotFound, 0},
+	}
+	for _, c := range cases {
+		rec := get(t, h, BasePath+"/feed.atom"+c.query)
+		if rec.Code != c.status {
+			t.Errorf("%s: status = %d, want %d: %s", c.query, rec.Code, c.status, rec.Body.String())
+			continue
+		}
+		if c.status != http.StatusOK {
+			continue
+		}
+		var doc feedDoc
+		if err := xml.Unmarshal(rec.Body.Bytes(), &doc); err != nil {
+			t.Fatalf("%s: %v", c.query, err)
+		}
+		if len(doc.Entries) != c.entries {
+			t.Errorf("%s: entries = %d, want %d", c.query, len(doc.Entries), c.entries)
+		}
+	}
+
+	// Older than the seven day window: not in the feed.
+	old := &fakeReader{transitions: []store.Transition{ustryTransition(time.Now().UTC().Add(-8 * 24 * time.Hour))}}
+	_, h = signalServer(t, old)
+	var doc feedDoc
+	if err := xml.Unmarshal(get(t, h, BasePath+"/feed.atom").Body.Bytes(), &doc); err != nil {
+		t.Fatal(err)
+	}
+	if len(doc.Entries) != 0 {
+		t.Errorf("an eight day old transition is in the feed")
+	}
+}
+
+// A client that reconnects with a Last-Event-ID the window does not hold is
+// replayed the whole window (D3), with emittedAt stamped, before the live part
+// of the stream begins.
+func TestStreamResumesFromTheWindow(t *testing.T) {
+	at := time.Now().UTC().Add(-time.Hour)
+	f := &fakeReader{transitions: []store.Transition{ustryTransition(at)}}
+	_, h := signalServer(t, f)
+	srv := httptest.NewServer(h)
+	defer srv.Close()
+
+	req, err := http.NewRequest(http.MethodGet, srv.URL+BasePath+"/stream", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Last-Event-ID", "tag:api.keels.app,2026:unknown")
+	resp, err := srv.Client().Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != http.StatusOK || !strings.HasPrefix(resp.Header.Get("Content-Type"), "text/event-stream") {
+		t.Fatalf("status = %d, Content-Type = %q", resp.StatusCode, resp.Header.Get("Content-Type"))
+	}
+
+	var block bytes.Buffer
+	sc := bufio.NewScanner(resp.Body)
+	for sc.Scan() {
+		line := sc.Text()
+		if line == ": connected" {
+			break
+		}
+		block.WriteString(line + "\n")
+	}
+	got := block.String()
+	if !strings.Contains(got, "id: tag:api.keels.app,2026:USTRY:") || !strings.Contains(got, "event: transition\n") {
+		t.Fatalf("no replayed event before the live stream:\n%s", got)
+	}
+	var data map[string]any
+	for _, line := range strings.Split(got, "\n") {
+		if strings.HasPrefix(line, "data: ") {
+			if err := json.Unmarshal([]byte(strings.TrimPrefix(line, "data: ")), &data); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if data["emittedAt"] == nil {
+		t.Error("a streamed event carries no emittedAt")
+	}
+}
+
+// At most five open streams per address and five hundred in total (D5).
+func TestStreamCapsPerAddress(t *testing.T) {
+	s, _ := signalServer(t, &fakeReader{})
+	var subs []*subscriber
+	for i := 0; i < signalStreamsPerIP; i++ {
+		sub, ok := s.signals.subscribe("203.0.113.7", signalFilter{})
+		if !ok {
+			t.Fatalf("stream %d refused under the cap", i+1)
+		}
+		subs = append(subs, sub)
+	}
+	if _, ok := s.signals.subscribe("203.0.113.7", signalFilter{}); ok {
+		t.Error("a sixth stream from one address was accepted")
+	}
+	if _, ok := s.signals.subscribe("203.0.113.8", signalFilter{}); !ok {
+		t.Error("another address was refused")
+	}
+	s.signals.unsubscribe(subs[0])
+	if _, ok := s.signals.subscribe("203.0.113.7", signalFilter{}); !ok {
+		t.Error("a stream closed did not free its place")
+	}
+}
+
+func TestClientIPPrefersCloudflare(t *testing.T) {
+	r := httptest.NewRequest(http.MethodGet, "/", nil)
+	r.RemoteAddr = "10.0.0.1:5555"
+	if got := clientIP(r); got != "10.0.0.1" {
+		t.Errorf("no headers: %q", got)
+	}
+	r.Header.Set("X-Real-IP", "172.68.1.1")
+	r.Header.Set("CF-Connecting-IP", "198.51.100.4")
+	if got := clientIP(r); got != "198.51.100.4" {
+		t.Errorf("behind Cloudflare: %q", got)
+	}
+}
+
+// The hub's first poll remembers what already exists and emits nothing; a
+// transition that appears afterwards goes to every matching stream, stamped with
+// emittedAt, and to no stream whose filter excludes it (D4).
+func TestHubEmitsOnlyWhatAppearsAfterItStarts(t *testing.T) {
+	at := time.Now().UTC().Add(-2 * time.Hour)
+	f := &fakeReader{transitions: []store.Transition{ustryTransition(at)}}
+	s, _ := signalServer(t, f)
+	hub := s.signals
+
+	all := &subscriber{ip: "a", filter: signalFilter{kinds: map[string]bool{kindTransition: true}}, ch: make(chan signalEventJSON, 4)}
+	collapses := &subscriber{ip: "b", filter: signalFilter{kinds: map[string]bool{kindCollapseEntry: true}}, ch: make(chan signalEventJSON, 4)}
+	hub.subs[all] = struct{}{}
+	hub.subs[collapses] = struct{}{}
+
+	seen := map[string]time.Time{}
+	hub.poll(seen, false)
+	if len(all.ch) != 0 {
+		t.Fatal("the seeding poll emitted an existing transition")
+	}
+
+	next := ustryTransition(at.Add(time.Hour))
+	next.Later.LedgerSeq = 65740000
+	f.transitions = append(f.transitions, next)
+	hub.poll(seen, true)
+
+	if len(all.ch) != 1 {
+		t.Fatalf("matching stream got %d events, want 1", len(all.ch))
+	}
+	e := <-all.ch
+	if e.EmittedAt == nil || !strings.HasSuffix(e.ID, "/65740000/transition") {
+		t.Errorf("event = %s, emittedAt = %v", e.ID, e.EmittedAt)
+	}
+	if len(collapses.ch) != 0 {
+		t.Error("a stream filtered to collapse entries received a transition")
+	}
+
+	hub.poll(seen, true)
+	if len(all.ch) != 0 {
+		t.Error("an event was emitted twice")
+	}
+}

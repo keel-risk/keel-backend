@@ -628,7 +628,9 @@ paths:
         (DEC-031 4.1). `title` is a human line such as "USTRY LOW to CRITICAL"; it is
         a convenience and carries nothing the content does not.
 
-        NOT SERVED YET (contract 1.15.0, accepted 3 December 2026, DEC-003 section 18).
+        Served by `internal/api/signals.go` from the release that carries it. Only
+        `transition` events are emitted until the DEC-030 marker code exists (contract
+        1.15.0, accepted 3 December 2026, DEC-003 section 18).
       operationId: getSignalFeed
       parameters:
         - $ref: '#/components/parameters/SignalAsset'
@@ -694,7 +696,9 @@ paths:
         LIMITS. At most 5 open streams per IP and 500 in total. Past either, 429 with
         `RATE_LIMITED` before the stream opens (D5).
 
-        NOT SERVED YET (contract 1.15.0, accepted 3 December 2026, DEC-003 section 18).
+        Served by `internal/api/signals.go` from the release that carries it. Only
+        `transition` events are emitted until the DEC-030 marker code exists (contract
+        1.15.0, accepted 3 December 2026, DEC-003 section 18).
       operationId: getSignalStream
       parameters:
         - $ref: '#/components/parameters/SignalAsset'
