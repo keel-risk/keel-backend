@@ -55,6 +55,7 @@ func runServe(args []string) error {
   GET /v1/health
   GET /v1/methodology
   GET /v1/assets            ?band= &hasFlag= &limit= &offset=
+  GET /v1/exposures
   GET /v1/asset/{id}/depth  ?quote= &ledger=
   GET /v1/asset/{id}/history ?from= &to= &resolution=
 

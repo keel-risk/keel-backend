@@ -1,0 +1,144 @@
+{
+  "bids": [
+    {
+      "price_r": {
+        "n": 1074231,
+        "d": 1000000
+      },
+      "price": "1.0742310",
+      "amount": "0.4350699"
+    },
+    {
+      "price_r": {
+        "n": 10000000,
+        "d": 9372071
+      },
+      "price": "1.0670000",
+      "amount": "56.9464488"
+    },
+    {
+      "price_r": {
+        "n": 53,
+        "d": 50
+      },
+      "price": "1.0600000",
+      "amount": "14.9999999"
+    },
+    {
+      "price_r": {
+        "n": 59,
+        "d": 2500
+      },
+      "price": "0.0236000",
+      "amount": "19.0000000"
+    },
+    {
+      "price_r": {
+        "n": 189,
+        "d": 10000
+      },
+      "price": "0.0189000",
+      "amount": "5.0000000"
+    },
+    {
+      "price_r": {
+        "n": 53,
+        "d": 10000
+      },
+      "price": "0.0053000",
+      "amount": "2.9999999"
+    },
+    {
+      "price_r": {
+        "n": 1,
+        "d": 2500
+      },
+      "price": "0.0004000",
+      "amount": "2.0000000"
+    },
+    {
+      "price_r": {
+        "n": 3899,
+        "d": 10000000
+      },
+      "price": "0.0003899",
+      "amount": "1.9999999"
+    },
+    {
+      "price_r": {
+        "n": 7,
+        "d": 25000
+      },
+      "price": "0.0002800",
+      "amount": "1.4000000"
+    },
+    {
+      "price_r": {
+        "n": 1,
+        "d": 100000
+      },
+      "price": "0.0000100",
+      "amount": "0.2500000"
+    },
+    {
+      "price_r": {
+        "n": 1,
+        "d": 1000000
+      },
+      "price": "0.0000010",
+      "amount": "0.2500000"
+    },
+    {
+      "price_r": {
+        "n": 1,
+        "d": 2147483647
+      },
+      "price": "0.0000000",
+      "amount": "0.0000002"
+    }
+  ],
+  "asks": [
+    {
+      "price_r": {
+        "n": 221,
+        "d": 200
+      },
+      "price": "1.1050000",
+      "amount": "18.0995475"
+    },
+    {
+      "price_r": {
+        "n": 11061911,
+        "d": 10000000
+      },
+      "price": "1.1061911",
+      "amount": "54.2401760"
+    },
+    {
+      "price_r": {
+        "n": 266843207,
+        "d": 2500000
+      },
+      "price": "106.7372828",
+      "amount": "1.1684309"
+    },
+    {
+      "price_r": {
+        "n": 2147483647,
+        "d": 1
+      },
+      "price": "2147483647.0000000",
+      "amount": "0.0000005"
+    }
+  ],
+  "base": {
+    "asset_type": "credit_alphanum12",
+    "asset_code": "USTRY",
+    "asset_issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+  },
+  "counter": {
+    "asset_type": "credit_alphanum4",
+    "asset_code": "USDC",
+    "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+  }
+}

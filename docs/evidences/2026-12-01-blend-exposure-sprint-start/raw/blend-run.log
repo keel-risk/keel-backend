@@ -1,0 +1,15 @@
+seed: 12 pool(s) from docs/evidences/2026-11-04-blend-v2-pool-census/pools.json
+discover: 0 deploy event(s) in the RPC window, 0 new
+read   CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY status=setup reserves=5 ledger=65761900 consistent=true -> stored id=25
+read   CAE7QVOMBLZ53CDRGK3UNRRHG5EZ5NQA7HHTFASEMYBWHG6MDFZTYHXC status=admin frozen reserves=4 ledger=65761901 consistent=true -> stored id=26
+read   CAIYBZSBI6XXI3W7EDXDRWLUBK3RCAPHTK4DNX74DZGWE53KYWBHE236 status=setup reserves=3 ledger=65761901 consistent=true -> stored id=27
+read   CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD status=on-ice reserves=3 ledger=65761901 consistent=true -> stored id=28
+read   CALRF5I2OCJCU577R6MZBCY5IIXNMAAG6PNMN7GUKEYIXBJCJN2FJRVI status=setup reserves=5 ledger=65761902 consistent=true -> stored id=29
+read   CB4OFHAY2TAEYUVPOJS36S657C6NYMSIFUNCCA5AHYT46Y5XUID3O2ED status=setup reserves=4 ledger=65761902 consistent=true -> stored id=30
+read   CBNR7PYFY775UG7W37B4OJG2OBBUKLFW6VIBHFDKKLR2HECPRMRZMDK3 status=setup reserves=7 ledger=65761903 consistent=true -> stored id=31
+read   CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF status=frozen reserves=4 ledger=65761903 consistent=true -> stored id=32
+read   CC4HHXPKR3FIXUQEC53MAK2IVWD6APAEBBXP5XCIW5FISN6PQOAC6UXG status=on-ice reserves=4 ledger=65761904 consistent=true -> stored id=33
+read   CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS status=on-ice reserves=8 ledger=65761906 consistent=true -> stored id=34
+read   CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI status=admin frozen reserves=5 ledger=65761906 consistent=true -> stored id=35
+read   CDZVHCO7LDUJZSME3PJPJXAKT7F6W5IXSOXTJ2QEK3Y2X2CDUREBUMUY status=admin on-ice reserves=1 ledger=65761907 consistent=true -> stored id=36
+pass: 12 pool(s) read, 0 failed, 0 on an inconsistent ledger; rpc https://mainnet.sorobanrpc.com

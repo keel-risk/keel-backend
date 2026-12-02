@@ -1,7 +1,7 @@
 # Runbook: reading the Blend v2 pools (`keel blend`)
 
 **Status:** DRAFT. Claude wrote it; Al reviews and applies the scheduling half.
-**Date:** 24 November 2026
+**Date:** 24 November 2026, sections 7 and 9 updated 1 December 2026
 **For:** SOW 2, Deliverable 1, evidence item "the ingestion runbook".
 **Zone:** `scripts/` (GREEN). Same split as `scripts/deploy/`: Claude prepares, Al applies. Nothing
 here installs a schedule, touches a host or holds a key.
@@ -110,8 +110,9 @@ Al's. Claude does not hold the host or its credentials (`scripts/deploy/RUNBOOK.
 
 - Sign or submit a transaction, or call any state-changing function.
 - Overwrite a stored reading, or delete one.
-- Compare exposure with `C_max`. That rule is a draft (`docs/methodology/12-exposure-comparison.md`)
-  and is not implemented.
+- Compare exposure with `C_max`. `keel blend` only reads and stores. The comparison is made at
+  request time by `GET /v1/exposures` (`keel serve`), under `docs/methodology/12-exposure-comparison.md`
+  (ratified at 1.3.0-draft) and DEC-025, DEC-027 and DEC-028. Section 9 shows how to capture it.
 
 ## 8. Known limits (as of 24 November 2026)
 
@@ -123,3 +124,29 @@ Al's. Claude does not hold the host or its credentials (`scripts/deploy/RUNBOOK.
   from bTokens, and `borrowed` is rounded up, as the pool contract does.
 - The two cross-checks live in `docs/evidences/2026-11-24-blend-reserve-crosscheck/` and
   `docs/evidences/2026-11-24-blend-webapp-crosscheck/`; re-run them after any change to the reader.
+  The same-ledger cross-checks of 29 November are `docs/evidences/2026-11-29-blend-same-ledger-crosscheck/`
+  and `docs/evidences/2026-11-29-blend-webapp-same-ledger/`.
+- On 1 December 2026 the count was re-run at sprint start: still 12 pools, 53 reserves, none
+  active (`docs/evidences/2026-11-30-blend-pool-recount-sprint-start/`).
+
+## 9. Capturing the exposure comparison as evidence
+
+Run on 1 December 2026 to produce `docs/evidences/2026-12-01-blend-exposure-sprint-start/`.
+
+```bash
+# 1. fresh pool readings, minutes after a scan so the ledger gap stays small
+go run ./cmd/keel blend
+
+# 2. the read-only API on loopback
+go build -o /tmp/keel ./cmd/keel && /tmp/keel serve -addr 127.0.0.1:3099 &
+
+# 3. the response, unedited, and its flattened table
+D=docs/evidences/$(date -u +%F)-blend-exposure
+mkdir -p "$D/raw"
+curl -s http://127.0.0.1:3099/v1/exposures > "$D/raw/exposures.json"
+python3 -I scripts/blend-exposure-evidence/flatten.py "$D/raw/exposures.json" "$D/exposures-by-pool.csv"
+```
+
+`flatten.py` copies strings and does no arithmetic, so the CSV can be checked against the JSON
+by eye. The Keel side of the comparison is whatever the store being served holds: a local run
+compares against the local scanner's monitored set, which is not the public API's.
