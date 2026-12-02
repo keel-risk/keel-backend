@@ -932,3 +932,106 @@ Rejected:
 - keel-frontend regenerates its types and adds the column to pull request #15.
 - The status line of this section records the owner's acceptance, and the change is
   committed with it.
+
+## 17. What v1.14.0 proposes, 2 December 2026
+
+**Status: ACCEPTED by Al, 2 December 2026**, with all four points of section 17.3 as
+proposed (section 17.6). Claude drafted the change and this section the same day at the
+owner's request to draft the `/history` contract for SOW 2 Deliverable 2, and it stood as a
+proposal until Al accepted it, because every contract change since section 12 is the owner's
+choice. Nothing above is edited.
+
+### 17.1 The problem it answers
+
+SOW 2 Deliverable 2: "Extend GET /asset/{assetId}/history and the asset detail view with
+dated markers for when an asset entered and left a collapsed state", with the "contract
+change released under DEC-003 with regenerated mocks and frontend types". DEC-030 defines the
+event and its section 5 lists what the contract must carry: each event's entry bracket, its
+exit bracket or `ongoing`, `openAtStart`, and the gap of its point 6.
+
+### 17.2 The change
+
+`HistoryResponse` gains two required members.
+
+- **`collapseEvents`**, an array of `CollapseEvent`, empty and never null when there are
+  none. Each event carries `openAtStart`, `ongoing`, an `entry` and an `exit` (null when
+  ongoing), each a `CollapseMarker` of two readings (`afterLedgerSeq` and `atLedgerSeq`, each
+  with its close time), the reading at which the exit qualified, `longestGapSeconds` and
+  `longGap`. Every field transcribes `13-collapse-timeline.md`; none defines anything.
+- **`collapseRule`**: `N`, `T` and `G` as integers, and the path of the defining file.
+
+`HistoryUstry` gains both members. A new example, `HistoryCollapseTimeline`, carries series A
+of the unverified fixture draft, and `make api-mocks` writes it to
+`docs/api/mocks/history-collapse-timeline.json`.
+
+A minor, because a schema gains members. Not breaking: nothing is renamed, no enum gains a
+member and no existing value moves.
+
+**Not served yet.** The handler sends neither member until the marker code exists, and the
+code waits for both fixtures to be verified and moved (DEC-030 section 5). So from the commit
+of this change until that code lands, the served `/history` lacks two members the contract
+calls required. That is stated rather than hidden: the alternative, holding the contract
+back until the code exists, leaves the frontend no types to build the timeline against, and
+SOW 2 puts that timeline in Week 3.
+
+### 17.3 The four points for the owner
+
+1. **Which span of an event is tested against the window. [OWNER TO CHOOSE; chosen
+   2 December 2026, section 17.6]** DEC-030
+   section 4 item 4 says the events "overlapping the window" are returned and does not say
+   which span. The draft uses the **possible extent**: from `entry.afterLedgerSeq` (or
+   `entry.atLedgerSeq` under `openAtStart`) to `exit.atLedgerSeq` (or the end of the series
+   when ongoing), because the collapse may have been under way anywhere in that range, and
+   `11-limitations.md` principle 1 picks the reading that hides nothing. The alternatives are
+   the span inside the event (`entry.atLedgerSeq` to `exit.atLedgerSeq`, DEC-030 section 4
+   item 3), which drops an event whose entry bracket alone overlaps the window, and entry to
+   the qualifying reading, which reaches past the point where the collapse is known to have
+   ended. This is also item 5 of the fixture draft's verifier list. If Al reads it as a
+   methodology choice rather than a contract detail, it belongs in an amendment to DEC-030
+   first.
+2. **The gap as seconds and as a flag.** DEC-030 section 5 leaves "seconds, a flag over G,
+   or both" to the contract. The draft sends both: `longestGapSeconds` so a reader sees how
+   long, and `longGap` so no consumer re-derives `G` and drifts from it when `G` changes.
+   `longestGapSeconds` is null when only one reading lies inside an event, because there is
+   no interval, and `longGap` is then false.
+3. **`exitQualifiedLedgerSeq`.** Not in DEC-030 section 5's list. It is the reading at which
+   the exit condition was first met, which is when the Deliverable 3 feed announces the exit
+   (`13` section 9), so carrying it lets a reader match a feed item to a timeline event. The
+   alternative is to leave it to the feed alone. Kept, because otherwise the timeline cannot
+   say when Keel knew.
+4. **`collapseRule` on every response.** Not in DEC-030 section 5's list either. It sends
+   the three chosen constants beside the events, as `ratioDisplay` sends the rounding beside
+   the ratios of `/exposures`. The alternative is to leave them to `/methodology`. Kept,
+   because a reader who sees a five reading exit should not have to look elsewhere to learn
+   why.
+
+### 17.4 What this does not do
+
+- It changes no definition in `13` and no point of DEC-030.
+- It does not touch `HistoryPoint`. A reading's band is already there; an event is a
+  property of the series, not of a point.
+- It does not decide the engine version. If events are computed at request time and nothing
+  is stored, `methodologyVersion` stays `1.0.8-draft` (DEC-030 section 5).
+
+### 17.5 What follows
+
+- On acceptance: the status line of this section records it, and the change merges.
+- keel-frontend regenerates its types from 1.14.0. The handoff for the timeline view is
+  DEC-030 section 5, "For the frontend".
+- The marker code and its conformance test, after both fixtures are verified and moved.
+- The handler then reads the whole series for the events, not only the window, which is a
+  second read per windowed request.
+
+### 17.6 The owner's answers, 2 December 2026
+
+Al, in discussion on 2 December 2026: "Poin 1 pakai saranmu, poin 2-4 accept".
+
+| Point | Decision |
+|---|---|
+| 1 | An event is returned when its **possible extent** overlaps the request: from `entry.afterLedgerSeq` (or `entry.atLedgerSeq` under `openAtStart`) to `exit.atLedgerSeq` (or the end of the series when ongoing). Rejected: the span inside the event, and entry to the qualifying reading. Taken as a contract detail, so DEC-030 is not amended |
+| 2 | The gap is sent as both `longestGapSeconds` and `longGap` |
+| 3 | `exitQualifiedLedgerSeq` and its close time are kept |
+| 4 | `collapseRule` is sent on every response |
+
+The contract's version note and the two descriptions that said PROPOSED now say accepted. No
+schema, field or example value moved, so the mocks do not change.
