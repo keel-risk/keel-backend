@@ -32,6 +32,7 @@ import (
 // ExposureCoverage says whether the comparison is made for an asset (DEC-028).
 type ExposureCoverage string
 
+// The three coverage states of DEC-028.
 const (
 	CoverageMonitored    ExposureCoverage = "MONITORED"
 	CoverageQuoteAsset   ExposureCoverage = "QUOTE_ASSET"
@@ -42,6 +43,7 @@ const (
 // the contract (ExposureVerdict in docs/api/keel-openapi.yaml).
 type ExposureVerdict string
 
+// The verdicts a MONITORED row can carry.
 const (
 	VerdictNoExposure       ExposureVerdict = "NO_EXPOSURE"
 	VerdictUnknown          ExposureVerdict = "UNKNOWN"
@@ -53,6 +55,7 @@ const (
 // ExposureBindingTerm names the smaller term of C_max (12 section 4).
 type ExposureBindingTerm string
 
+// The two terms of C_max.
 const (
 	BindingLiquidation  ExposureBindingTerm = "LIQUIDATION"
 	BindingManipulation ExposureBindingTerm = "MANIPULATION"
@@ -62,6 +65,7 @@ const (
 // and 6).
 type ManipulationState string
 
+// The three states of the manipulation term.
 const (
 	ManipulationReachable   ManipulationState = "REACHABLE"
 	ManipulationUnreachable ManipulationState = "UNREACHABLE"
@@ -72,6 +76,7 @@ const (
 // sentence belongs to the API layer.
 type ExposureCaveat string
 
+// The three caveats of 12 section 6.
 const (
 	CaveatChosenNotCalibrated ExposureCaveat = "CHOSEN_NOT_CALIBRATED"
 	CaveatLiquidationTermOnly ExposureCaveat = "LIQUIDATION_TERM_ONLY"

@@ -262,7 +262,7 @@ func suppliedTokens(bSupply, bRate *big.Int, decimals uint32) decimal.Decimal {
 }
 
 // borrowedTokens is ceil(d_supply * d_rate / 1e12), written as whole tokens. UP, because
-// that is to_asset_from_d_token (fixed_mul_ceil): a debt is rounded in the pool's favour.
+// that is to_asset_from_d_token (fixed_mul_ceil): a debt is rounded in the pool's favor.
 // This function rounded down too until the Blend web app disagreed by one smallest unit
 // on two borrowed amounts on 24 November 2026, which the Stellar CLI comparison could not
 // show because it compares the raw integers and not the converted amounts.

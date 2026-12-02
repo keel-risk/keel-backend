@@ -3,7 +3,6 @@ package blend
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"math/big"
 	"net/http"
 	"net/http/httptest"
@@ -361,7 +360,7 @@ func TestDeployedPoolsAndNewPools(t *testing.T) {
 
 func TestStatusLabelUnknown(t *testing.T) {
 	if StatusLabel(1) != "active" || StatusLabel(99) != "unknown" {
-		t.Error(fmt.Sprintf("labels: %q %q", StatusLabel(1), StatusLabel(99)))
+		t.Errorf("labels: %q %q", StatusLabel(1), StatusLabel(99))
 	}
 }
 

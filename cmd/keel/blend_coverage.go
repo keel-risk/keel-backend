@@ -88,7 +88,7 @@ func fetchKeelAssets(ctx context.Context, apiBase string) ([]blend.AssetRef, err
 	if err != nil {
 		return nil, fmt.Errorf("blend: fetching the monitored assets: %w", err)
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	raw, err := io.ReadAll(io.LimitReader(res.Body, 8<<20))
 	if err != nil {
 		return nil, err
