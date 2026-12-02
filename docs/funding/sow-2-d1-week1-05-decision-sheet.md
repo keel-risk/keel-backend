@@ -2,6 +2,8 @@
 
 **Status:** ANSWERED by Al, 29 November 2026. Every choice below is Al's.
 **Date:** 24 November 2026
+**Update, 3 December 2026:** Al decided E5: the sprint started on 21 November 2026, the day the
+funds were disbursed. Section G3 records it with the week dates and what they change.
 **Update, 29 November 2026:** Al answered D1 to D6 (section D head and section G2). D4 part (b)
 was chosen in conversation the same day: the class attaches to the pair (route, asset asked),
 not to an oracle alone. Section E carries a status note of the same date. The two updates
@@ -185,6 +187,44 @@ per pool and not across pools**, which agrees with the ledgers 65645424 to 65645
 on 24 November. Each `ReserveReading` carries its own ledger and each `PoolReading` carries
 the first call's. The choice this sheet left to Al is made in DEC-025 section 3.2: the
 methodology shows per-pool ledgers and the maximum gap, so the reader needs no change.
+
+## G3. Decision of 3 December 2026: the sprint start date (E5)
+
+Added on 3 December 2026. The E table above is kept as written; its line "E5 | Open" was true
+on 29 November.
+
+**Al, in discussion on 3 December 2026: the sprint started on 21 November 2026, the day the
+funds were disbursed.** The proposed 1 December and the question of whether pre-sprint work
+counts are both superseded: no work in this sprint is pre-sprint, because the first Blend
+commit is dated 24 November.
+
+**The weeks, read as four consecutive seven day weeks from day one.** That reading is the
+drafting's, and it is stated because the SOW names weeks without dates. It ends on the day the
+work is to be submitted, 18 December 2026, which is the reason to believe it.
+
+| Week | Dates (2026) |
+|---|---|
+| 1 | 21 to 27 November |
+| 2 | 28 November to 4 December |
+| 3 | 5 to 11 December |
+| 4 | 12 to 18 December |
+
+**What the date changes, measured against the SOW's own deadlines.** Each is a fact about
+dates already in the repository, not a judgement.
+
+| SOW clause | Deadline | What happened | Result |
+|---|---|---|---|
+| D1: the comparison rule "documented in docs/methodology before Week 1 ends" | 27 November | `12-exposure-comparison.md` written 24 November as a draft, ratified 29 November | documented in time; ratified two days into Week 2 |
+| D1: "the pool count recorded in Week 1" | 27 November | statement 01 signed 23 November (12 pools); first `keel blend` pass stored 24 November | met |
+| D1: "all active Blend v2 pools at sprint start covered" | | the census reads the factory's `deploy` events through 4 November; the RPC event window checked on 30 November reaches back to about 23 November | **not shown for 4 to 23 November**: a pool deployed in that window is not ruled out. The weekly pass of E3 closes it |
+| D2: the collapse definition "documented in docs/methodology before Week 2 starts" | 28 November | decision sheet 1 December, DEC-030 accepted and `13` drafted 2 December | **late by five days**, and `13` is not yet ratified |
+| Week 1 output: "first interviews scheduled" | 27 November | none scheduled | **missed** (E4) |
+| Week 2 outputs: Exposure Map live on the API and dashboard; collapse markers on `/history`; contract bump | 4 December | `/v1/exposures` answers 404 in production on 3 December; PR #15 open; markers wait for the fixtures; contract 1.14.0 proposed in PR #5 | **at risk**: Week 2 ends tomorrow |
+
+**Records this makes stale, kept as written.** `docs/evidences/2026-11-30-blend-pool-recount-sprint-start/`
+is titled "at sprint start" and is a Week 2 recount; its count, 12 pools, is unchanged from Week 1.
+Part 4 section 4 says the percentages "measure work done before the sprint"; from this decision
+they measure work inside it.
 
 ## H. What rests on the exposure rule, and which records state it
 
