@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "latestScanAt": "2026-12-02T18:55:43.942932Z",
+  "latestScanLedgerSeq": 65790308,
+  "assetsMonitored": 85,
+  "methodologyVersion": "1.0.8-draft",
+  "historicalAvailable": true,
+  "buildRevision": "030b584c1e7ed67b415fb988014fd104861c5769"
+}

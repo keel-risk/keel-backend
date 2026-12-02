@@ -1,0 +1,13 @@
+# GET https://api.keels.app/v1/health, polled every ~15 s from a laptop, 2 December 2026, UTC.
+# Columns: time, status, latestScanAt. Two single reads before the poll are included first.
+18:39:25 ok 2026-12-02T18:35:55.211421Z
+18:40:24 degraded None
+18:40:42 degraded None
+18:40:57 degraded None
+18:41:13 degraded None
+18:41:28 degraded None
+18:41:43 degraded None
+18:41:59 degraded None
+18:42:14 degraded None
+18:42:29 degraded None
+18:42:45 ok 2026-12-02T18:42:44.283028Z
