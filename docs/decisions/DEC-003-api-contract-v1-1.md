@@ -1071,3 +1071,75 @@ contract read "or the end of the series when `ongoing`". Version 1.14.0 had not 
 was aligned inside 1.14.0 rather than in a later change, and it now names the last stored
 reading. No version bump: the text describes the rule this section records, and no schema,
 field or example value moved.
+
+## 18. What v1.15.0 proposes, 3 December 2026
+
+**Status: PROPOSED, not accepted.** Claude drafted the change and this section on 3 December
+2026, after Al took every recommendation of the Deliverable 3 decision sheet and accepted
+DEC-031. Every contract change since section 12 is the owner's choice, so this one is not in
+force until Al accepts it, and the points of section 18.3 are Al's. Nothing above is edited.
+
+### 18.1 The problem it answers
+
+SOW 2 Deliverable 3: "Publish band transitions per asset through channels that need no
+registration: an RSS/Atom feed and a Server-Sent Events stream, both served from the existing
+read-only API." DEC-031 defines the event; `docs/funding/sow-2-d3-week3-01-distribution-decision-sheet.md`
+sections C, D and F, as answered, set the shape and the limits.
+
+### 18.2 The change
+
+- **`GET /feed.atom`**, Atom 1.0, the newest 200 entries or 7 days, whichever is fewer.
+- **`GET /stream`**, Server-Sent Events: `id:`, `event:` and one JSON `data:` line per event, a
+  heartbeat comment every 30 seconds, resume by `Last-Event-ID`, at most 5 open streams per IP
+  and 500 in total, past which 429 `RATE_LIMITED`.
+- Both filter by `?asset=` and `?kind=` (new parameters `SignalAsset` and `SignalKind`).
+- New schemas: **`SignalEvent`**, **`SignalKind`** (`transition`, `collapse_entry`,
+  `collapse_exit`) and **`SignalReading`**. A new tag, `signals`.
+- A new example, **`SignalTransition`**, from two real readings of the local store (USTRY, 29
+  November 2026, metrics ids 2271 and 2279), with an illustrative `emittedAt`. `make api-mocks`
+  writes it to `docs/api/mocks/signal-transition.json`.
+
+A minor, because paths and schemas are added; nothing existing is renamed or moved, and no enum
+gains a member. **Not served yet**: no handler exists, and the collapse kinds wait for the
+DEC-030 marker code (decision sheet section E).
+
+### 18.3 The points for the owner
+
+1. **The event `id`.** `tag:api.keels.app,2026:{assetId}/{dataSource}/{methodologyVersion}/{later.ledgerSeq}/{kind}`.
+   It is built from the series key, the ledger and the kind, so it is the same in every response
+   and after a restart or a database restore, and a feed reader never sees one event twice.
+   Rejected: the metrics row id, which a restore renumbers.
+2. **The Atom entry's content is the JSON event.** `<content type="application/json">` holds the
+   `SignalEvent` exactly as the stream sends it, without `emittedAt`, and `<title>` carries a
+   human line ("USTRY LOW to CRITICAL"). RFC 4287 allows a media type as the content type. A
+   generic feed reader shows the title and the raw JSON; a program reads the same object from
+   both channels. Rejected: an XHTML summary, which is a second rendering that can drift from the
+   JSON.
+3. **A collapse event's bracket.** On `collapse_entry` and `collapse_exit`, `earlier` and `later`
+   are the marker's `after` and `at` readings, the bracket `/history` sends (DEC-030 section 4
+   item 5). The exit is emitted when it qualifies, which is later; the qualifying reading is in
+   `collapseEvent`. So the 900 second target of DEC-031 point 4 is stated for transitions only,
+   which is what the SOW's success target names. **If Al wants a delivery bound on collapse exits
+   too, it is measured from the qualifying reading, and that needs a sentence in DEC-031.**
+4. **`updated`** on an entry is the later reading's `computedAt`, and the feed's `updated` is the
+   newest entry's.
+5. **A `Last-Event-ID` outside the window** resumes from the start of the window rather than
+   failing, so a client away for longer than the window loses what fell out of it, and nothing
+   else.
+6. **Two lint warnings, expected.** Redocly reports `SignalEvent` and `SignalTransition` as never
+   used, because Atom and Server-Sent Events bodies are text that OpenAPI cannot type. The
+   media types name them in `x-keel-event` and `x-keel-event-example`, which the linter does not
+   count. The contract stays valid.
+
+### 18.4 What this does not do
+
+- No rate limit for the other paths. The contract's `RateLimited` response already states 60 a
+  minute; nginx `limit_req` (decision sheet F1) is prepared in `scripts/deploy/` and applied by Al.
+- No change to `HistoryResponse`. The collapse kinds reuse `CollapseEvent` as `/history` sends it.
+- The engine version stays `1.0.8-draft`: events are computed at request time from stored rows.
+
+### 18.5 What follows
+
+- On acceptance: this section's status line records it, and the handlers follow, `transition`
+  first.
+- keel-mcp's `get_band_transitions` returns the feed's events as JSON, unchanged.
