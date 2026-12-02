@@ -2,7 +2,7 @@
 
 **Date:** 2 December 2026 (UTC; 3 December in Jakarta)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Claude read the public API and wrote this; Al reviews.
+**Status:** Reviewed by Al by checking through the VPS to make sure all running on the production servers.
 **For:** SOW 2, Deliverable 1. Requirement 10, the read-only endpoint, now answering on the
 public API, and requirement 14, every pool's reserves beside Keel's depth figures at a stated
 ledger, read as every factory pool (statement 01 section 4).
