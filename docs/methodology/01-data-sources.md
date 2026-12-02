@@ -1,6 +1,6 @@
 # Keel: Data Sources
 
-**Methodology version:** 1.3.0-draft
+**Methodology version:** 1.4.0-draft
 **Status:** complete. Every claim here was verified against Horizon mainnet during this
 project; none is quoted from documentation alone.
 
@@ -247,3 +247,4 @@ responses.
 | 1.2.0-draft | 2026-09-14 | Added §1.4 (offers-implied reconstruction with hand-proven removals) per DEC-021. |
 | 1.2.0-draft | 2026-09-25 | Header corrected from `1.2.0` to `1.2.0-draft`. The suffix had been dropped without a recorded decision, and the thresholds remain chosen rather than calibrated, so `-draft` stays. No content change. DEC-014 section 10. |
 | 1.3.0-draft | 2026-11-24 | Header synced to the version in force, 24 November 2026. **No content change in this file.** `1.3.0-draft` is the version in which `12-exposure-comparison.md` and the D5 sentence in `08-collateral.md` were written under DEC-025 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
+| 1.4.0-draft | 2026-12-02 | Header synced to the version in force, 2 December 2026. **No content change in this file.** `1.4.0-draft` is the version in which `13-collapse-timeline.md` was written under DEC-030 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
