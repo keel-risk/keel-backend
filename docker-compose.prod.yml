@@ -232,7 +232,7 @@ services:
   # the deployment's decision. NFR-6 caps this repository at 3000 Horizon requests
   # an hour.
   keel-scan:
-    image: ${KEEL_IMAGE:-ghcr.io/keel-official/keel-backend}:${KEEL_IMAGE_TAG:?set KEEL_IMAGE_TAG in .env to a commit SHA}
+    image: ${KEEL_IMAGE:-ghcr.io/keel-risk/keel-backend}:${KEEL_IMAGE_TAG:?set KEEL_IMAGE_TAG in .env to a commit SHA}
     container_name: keel-prod-scan
     depends_on:
       postgres:
@@ -288,7 +288,7 @@ services:
   # reads as the feature never having worked. Shipping the schedule beside the
   # binary means the same CI that deploys one deploys the other.
   keel-holders:
-    image: ${KEEL_IMAGE:-ghcr.io/keel-official/keel-backend}:${KEEL_IMAGE_TAG:?set KEEL_IMAGE_TAG in .env to a commit SHA}
+    image: ${KEEL_IMAGE:-ghcr.io/keel-risk/keel-backend}:${KEEL_IMAGE_TAG:?set KEEL_IMAGE_TAG in .env to a commit SHA}
     container_name: keel-prod-holders
     depends_on:
       postgres:
@@ -376,7 +376,7 @@ services:
   # by the CI that deploys the binary, and the failure mode when somebody forgets
   # a cron is silent.
   keel-trades:
-    image: ${KEEL_IMAGE:-ghcr.io/keel-official/keel-backend}:${KEEL_IMAGE_TAG:?set KEEL_IMAGE_TAG in .env to a commit SHA}
+    image: ${KEEL_IMAGE:-ghcr.io/keel-risk/keel-backend}:${KEEL_IMAGE_TAG:?set KEEL_IMAGE_TAG in .env to a commit SHA}
     container_name: keel-prod-trades
     depends_on:
       postgres:
@@ -430,6 +430,58 @@ services:
       resources:
         limits:
           memory: 256M
+
+  # ---------------------------------------------------------------- the Blend pools
+  #
+  # WHAT /v1/exposures READS. `keel blend` stores one reading of every Blend v2
+  # pool and its reserves (SOW 2 Deliverable 1, migration 0012). Without this
+  # service the endpoint answers from whatever pass somebody last ran by hand,
+  # and on 29 November 2026 that was five days old.
+  #
+  # EVERY SIX HOURS, chosen by Al on 3 December 2026. The pool ledger and the Keel
+  # ledger are shown side by side with their gap (DEC-025 section 3.2), and a gap
+  # of days says less than one of hours. A pass is 12 pools and about 70 RPC
+  # simulations, so the cadence costs the public RPC little. Discovery needs only
+  # weekly, and six hours is well inside that.
+  #
+  # THE CENSUS FILE IS MOUNTED FROM THE CHECKOUT, because the image is distroless
+  # and holds the binary and nothing else. The deploy job checks this repository
+  # out at the deployed commit in the directory compose runs from, so the file
+  # read is always the one committed beside the binary. It is mounted read only.
+  #
+  # A FAILED PASS DOES NOT RESTART THE CONTAINER. The loop logs it and waits for
+  # the next tick (cmd/keel/blend.go), so a bad minute at the RPC is not answered
+  # with a pass every few seconds.
+  keel-blend:
+    image: ${KEEL_IMAGE:-ghcr.io/keel-risk/keel-backend}:${KEEL_IMAGE_TAG:?set KEEL_IMAGE_TAG in .env to a commit SHA}
+    container_name: keel-prod-blend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # THE SAME EXPRESSION AS THE OTHER FOUR, CHARACTER FOR CHARACTER.
+      KEEL_DSN: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+      KEEL_DB_MAX_OPEN_CONNS: ${KEEL_DB_MAX_OPEN_CONNS:-}
+      KEEL_DB_MAX_IDLE_CONNS: ${KEEL_DB_MAX_IDLE_CONNS:-}
+      KEEL_DB_CONN_MAX_LIFETIME: ${KEEL_DB_CONN_MAX_LIFETIME:-}
+      KEEL_DB_CONN_MAX_IDLE_TIME: ${KEEL_DB_CONN_MAX_IDLE_TIME:-}
+      KEEL_DB_PING_TIMEOUT: ${KEEL_DB_PING_TIMEOUT:-}
+      # Empty means the default in internal/blend, https://mainnet.sorobanrpc.com.
+      KEEL_SOROBAN_RPC: ${KEEL_SOROBAN_RPC:-}
+    volumes:
+      - ./docs/evidences/2026-11-04-blend-v2-pool-census/pools.json:/etc/keel/blend-pools.json:ro
+    command: ["blend", "-interval", "6h", "-seed", "/etc/keel/blend-pools.json"]
+    networks:
+      - data
+    restart: unless-stopped
+    # 64M. A pass holds twelve pool readings of at most eight reserves each and
+    # the JSON of one simulation at a time; nothing in it grows with history.
+    # THE SUM IS STILL A PROPERTY OF THE HOST: the five limits above come to about
+    # 1.5 GB and this makes it about 1.55 GB. Check `free -m` on the box.
+    deploy:
+      resources:
+        limits:
+          memory: 64M
 
 networks:
   data:

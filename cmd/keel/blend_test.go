@@ -117,3 +117,18 @@ func TestFormatReserveConfigNeverShowsAnAbsentFieldAsZero(t *testing.T) {
 		t.Errorf("a real zero and a real false must still be printed as such: %q", got)
 	}
 }
+
+// A pool found by discovery is stored, and discovery only sees about seven days of
+// events, so every later pass has to read it back from the store. The seed keeps
+// its order and nothing is listed twice.
+func TestMergePoolsAddsStoredPoolsOnce(t *testing.T) {
+	seed := []string{"CA", "CB"}
+	got := mergePools(seed, []string{"CB", "CC", "CC"})
+	want := []string{"CA", "CB", "CC"}
+	if strings.Join(got, ",") != strings.Join(want, ",") {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+	if got := mergePools(seed, nil); strings.Join(got, ",") != "CA,CB" {
+		t.Fatalf("with nothing stored, got %v", got)
+	}
+}

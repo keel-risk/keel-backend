@@ -22,7 +22,7 @@ infrastructure the deliverable's evidence is served from.
 
 | File | What it is |
 |---|---|
-| `docker-compose.prod.yml` | the three services, at the repository root |
+| `docker-compose.prod.yml` | the services, at the repository root: postgres, `keel-serve`, `keel-scan`, `keel-holders`, `keel-trades` and, since 3 December 2026, `keel-blend` |
 | `scripts/deploy/nginx-keel.conf` | TLS, the reverse proxy and the access log. Installed into `/etc/nginx` by hand. Section 3.8 |
 | `scripts/deploy/dump-database.sh` | one dump, called by cron. Section 6 |
 | `.github/workflows/deploy.yml` | the deploy job, gated until section 10 is done |
@@ -274,7 +274,7 @@ sudo apt-get install -y git
 export KEEL_DIR=/srv/app/keel/keel-backend
 
 sudo mkdir -p "$KEEL_DIR" && sudo chown <VPS_USER> "$KEEL_DIR"
-git clone https://github.com/Keel-Official/keel-backend.git "$KEEL_DIR"
+git clone https://github.com/keel-risk/keel-backend.git "$KEEL_DIR"
 cd "$KEEL_DIR"
 ```
 
@@ -318,7 +318,7 @@ file and never by a typo here.
 | `POSTGRES_USER` | yes | **must be `keel`**, see the warning below |
 | `POSTGRES_PASSWORD` | yes | the database password, and the only secret on this box. `openssl rand -base64 32` |
 | `KEEL_CORS_ORIGINS` | yes | the dashboard's origins. Section 7 |
-| `KEEL_IMAGE` | yes | `ghcr.io/keel-official/keel-backend`. It had a default until 11 September 2026 and `keel-serve` now requires it, while `keel-scan` still defaults. Setting it satisfies both |
+| `KEEL_IMAGE` | yes | `ghcr.io/keel-risk/keel-backend` since the move of section 12 (it was `ghcr.io/keel-official/keel-backend` before). It had a default until 11 September 2026 and `keel-serve` now requires it, while `keel-scan` still defaults. Setting it satisfies both |
 | `KEEL_BIND_ADDR` | no | where the API listens on this box. Defaults to `127.0.0.1:3000`. Section 3.8 |
 | `KEEL_DB_MAX_OPEN_CONNS` | no | connection pool ceiling. Default 8 |
 | `KEEL_DB_MAX_IDLE_CONNS` | no | idle connections kept. Default 4, and capped at the ceiling above |
@@ -390,7 +390,7 @@ POSTGRES_PASSWORD=REPLACE_WITH_A_GENERATED_PASSWORD
 
 # The image, which stopped having a default in the compose file on 11 September
 # 2026. Without this line compose stops and names the variable.
-KEEL_IMAGE=ghcr.io/keel-official/keel-backend
+KEEL_IMAGE=ghcr.io/keel-risk/keel-backend
 
 # WHERE THE API LISTENS ON THIS BOX, for nginx to proxy to. Optional: leave it out
 # and the compose file uses 127.0.0.1:3000. Set it if another application on this
@@ -445,7 +445,7 @@ image the deploy workflow has published works:
 
 ```bash
 # from a laptop, list what has been published
-gh api /orgs/Keel-Official/packages/container/keel-backend/versions \
+gh api /orgs/keel-risk/packages/container/keel-backend/versions \
   --jq '.[].metadata.container.tags[]' | head
 ```
 
@@ -1644,7 +1644,7 @@ different database.
 11 September 2026 and should no longer happen: the image is published for both
 architectures. If it does, the tag in `KEEL_IMAGE_TAG` predates that change.
 Check with `docker buildx imagetools inspect
-ghcr.io/keel-official/keel-backend:$(grep '^KEEL_IMAGE_TAG=' .env | cut -d= -f2)`,
+ghcr.io/keel-risk/keel-backend:$(grep '^KEEL_IMAGE_TAG=' .env | cut -d= -f2)`,
 which lists the platforms in the manifest, and move to a newer tag. Section 3.3.
 
 **The dashboard sees a network error with no status code, and `curl` works.**
@@ -1838,3 +1838,136 @@ replace are struck from the queue below:
 - **A restore.** No dump has been restored into an empty database. Section 6.1
   says this, and with the stack now holding real measurements it is the gap most
   worth closing first: there is now something to lose.
+
+---
+
+## 12. Moving the deploy to keel-risk/keel-backend, 3 December 2026
+
+**Status: PREPARED, NOT APPLIED.** Every step below is Al's, for the reason at the top of
+this file. Claude wrote it on 3 December 2026 and has run none of it against the host.
+
+**Why.** The backend moved to `keel-risk/keel-backend` on 1 December 2026, and production
+was still built from `Keel-Official/keel-backend` (commit `5d230a54`, its pull request #26).
+On 3 December 2026 the new repository held no deploy variable, no deploy secret and no tag,
+so a tag pushed there builds and publishes an image and then stops at "no deploy target
+configured". `GET /v1/exposures` answered 404 in production the same day, because the
+build there predates SOW 2 Deliverable 1.
+
+**Decided by Al on 3 December 2026:** the same host, not a new one, so the stored history
+of 85 assets that Deliverable 2 is computed over stays where it is; `keel blend` as a
+compose service with its own loop; a pass every six hours.
+
+### 12.1 What changes in this repository (done in the commit that added this section)
+
+| File | Change |
+|---|---|
+| `cmd/keel/blend.go` | `-interval`, so the pass repeats inside the process like `holders` and `trades`. A failed pass is logged and waits for the next tick instead of exiting. Every pass also reads back the pools already stored, so a pool found by discovery is not lost when its deploy event leaves the RPC's seven day window |
+| `docker-compose.prod.yml` | a sixth service, `keel-blend`, `blend -interval 6h`, with the census file mounted read only from the checkout, and 64M of memory. The image default of every service now names `ghcr.io/keel-risk/keel-backend` |
+| `Dockerfile` | the image's source label names the new repository |
+| this file | the clone URL, `KEEL_IMAGE`, and the package commands name the new repository |
+
+### 12.2 On GitHub, in `keel-risk/keel-backend`
+
+1. **Copy the five deploy settings** from `Keel-Official/keel-backend` (section 10 says
+   what each one is). The values seen on 3 December 2026, secrets excepted:
+
+   | Setting | Kind | Value |
+   |---|---|---|
+   | `KEEL_DEPLOY_TARGET` | variable | `keel-deployer@43.156.234.180` |
+   | `KEEL_DEPLOY_PATH` | variable | `/srv/app/keel/keel-backend` |
+   | `KEEL_HEALTH_URL` | variable | `https://api.keels.app/v1/health` |
+   | `KEEL_DEPLOY_SSH_KEY` | secret | the same private key, or a new pair with its public half added to the deploy user's `authorized_keys` |
+   | `KEEL_DEPLOY_KNOWN_HOSTS` | secret | the same `ssh-keyscan` output |
+
+   A secret's value cannot be read back from the old repository. If the private key is not
+   kept anywhere else, generate a new pair rather than look for it.
+2. **Decide what happens to the old repository's deploy settings.** While both hold a
+   target, a tag pushed to either one deploys to the same box. Removing them from
+   `Keel-Official/keel-backend` after the first deploy from here succeeds is the clean end
+   state. That is a loosening of nothing, but it is Al's call.
+3. **The image package.** The first tag creates `ghcr.io/keel-risk/keel-backend`. The host
+   pulls without logging in, so the package has to be public, or the host has to run
+   `docker login ghcr.io` with a token that can read it. Check it after the first image
+   job, before the deploy step reaches `compose pull`: in the organisation's Packages
+   tab, or `gh api /orgs/keel-risk/packages/container/keel-backend --jq .visibility` with
+   a token that has `read:packages`.
+4. **The hourly recorder** (`.github/workflows/record.yml`) runs on a schedule in every
+   repository that holds it, so it now runs in both. Disable it in one of them.
+5. **The recordings archive** trusts the old repository by name:
+   `scripts/s3-archive/github-oidc-trust-policy.json` reads
+   `repo:Keel-Official/keel-backend:ref:refs/heads/main`. If that role is applied in AWS,
+   it has to name the new repository before a workflow here can assume it. Adding a
+   principal to an IAM trust policy is Al's, so this file is not changed here.
+
+### 12.3 On the host, once
+
+```bash
+cd /srv/app/keel/keel-backend
+
+# 1. The checkout follows the new repository. The deploy job runs
+#    `git fetch origin <sha>`, and a commit made only in keel-risk is not in the
+#    old one.
+git remote set-url origin https://github.com/keel-risk/keel-backend.git
+git fetch origin main
+
+# 2. The image comes from the new package. KEEL_IMAGE_TAG is left alone: the
+#    deploy job rewrites it.
+sed -i 's|^KEEL_IMAGE=.*|KEEL_IMAGE=ghcr.io/keel-risk/keel-backend|' .env
+grep '^KEEL_IMAGE' .env
+
+# 3. Memory. The six limits sum to about 1.55 GB (docker-compose.prod.yml).
+free -m
+```
+
+### 12.4 The schema, before the first deploy from here
+
+Production lacks one migration, `0012_blend_pool_readings.sql`. It is the only file in
+`migrations/` added since commit `5d230a54`. The deploy job never migrates (section 3.5),
+and `keel blend` refuses to write without it, so it is applied by hand first. It creates two
+tables and changes none, so the running API is unaffected by it.
+
+```bash
+cd /srv/app/keel/keel-backend
+git fetch origin main && git checkout --detach origin/main   # the deploy job moves it again
+COMPOSE_FILE=docker-compose.prod.yml bash scripts/migrate.sh
+```
+
+### 12.5 The deploy
+
+Push a tag from a commit on `main` that contains this section:
+
+```bash
+git tag -a v0.1.0-production -m "SOW 2 Deliverable 1: Blend exposure, first deploy from keel-risk" \
+  && git push origin v0.1.0-production
+```
+
+The name is a suggestion. The old repository's last deploy tag was `v0.0.26-development`,
+and tags are not carried across repositories, so any `v*-production` or `v*-development`
+name works. A bare `v0.1.0` triggers nothing (section 10).
+
+Watch the run in the Actions tab. The deploy job's own last step asserts that
+`/v1/health` reports the methodology version this commit compiles, which is
+`1.0.8-draft`, unchanged.
+
+### 12.6 What proves it worked
+
+```bash
+# the stack, with keel-blend among it
+docker compose -f docker-compose.prod.yml ps
+
+# the first blend pass, which starts when the container does
+docker compose -f docker-compose.prod.yml logs --tail 30 keel-blend
+#   seed: 12 pool(s) from /etc/keel/blend-pools.json
+#   pass: 12 pool(s) read, 0 failed, ...
+
+# from anywhere
+curl -s https://api.keels.app/v1/health
+curl -s -o /dev/null -w '%{http_code}\n' https://api.keels.app/v1/exposures   # 200, not 404
+```
+
+If `/v1/exposures` answers 200 with every row `NOT_MONITORED`, or no row at all, the blend
+pass has not stored yet or has failed: read its log before anything else.
+
+**What it does not prove.** That the dashboard shows exposure: that is keel-frontend pull
+request #15, and it reads the API this section deploys. And that a redeploy keeps working,
+until the second tag goes through the same path.

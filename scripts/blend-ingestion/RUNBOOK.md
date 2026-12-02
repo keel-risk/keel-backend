@@ -94,6 +94,12 @@ not seen in that window is missed. This is why the cadence below is weekly at th
 
 ## 6. Scheduling it (prepared, not applied)
 
+**Decided by Al on 3 December 2026, and superseding the weekly cron below for production:**
+the pass runs every six hours as the `keel-blend` service in `docker-compose.prod.yml`
+(`keel blend -interval 6h`), deployed by the same CI as the binary.
+`scripts/deploy/RUNBOOK.md` section 12 is the route to production. The rest of this section
+is kept as written: `weekly.sh` still serves a host or a laptop that runs one pass at a time.
+
 `scripts/blend-ingestion/weekly.sh` runs the pass with a timestamp on every line and passes the
 exit code through. It reads `KEEL_DSN` and, optionally, `KEEL_BIN` (default `keel`).
 

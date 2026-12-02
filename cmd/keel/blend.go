@@ -28,6 +28,7 @@ import (
 	"os"
 	"os/signal"
 	"sort"
+	"syscall"
 	"time"
 
 	"github.com/Keel-Official/keel-backend/internal/blend"
@@ -55,6 +56,8 @@ func runBlend(args []string) error {
 	coverage := fs.Bool("coverage", false, "report which census reserves are assets Keel monitors, then exit; no RPC and no database")
 	apiBase := fs.String("api", "https://api.keels.app/v1", "with -coverage, the Keel API the monitored assets are read from")
 	oracles := fs.Bool("oracles", false, "also follow each reserve to the oracle that prices it; report only, implies -dry-run")
+	interval := fs.Duration("interval", 0,
+		"repeat the pass on this cadence instead of exiting. 0 runs once. 6h is what a deployment wants")
 
 	fs.Usage = func() {
 		fmt.Fprint(os.Stderr, `keel blend - read the Blend v2 lending pools from Soroban RPC
@@ -64,10 +67,12 @@ func runBlend(args []string) error {
   keel blend -no-discover    skip the search for newly deployed pools
   keel blend -coverage       which reserves are assets Keel monitors (report only)
   keel blend -oracles        which oracle prices each reserve, no classification (report only)
+  keel blend -interval 6h    repeat the pass every six hours, as the deployment does
 
 Needs no API key. Every call is a simulation; nothing is ever signed or sent.
 Run it at least once a week: new pools are found from factory events, and the RPC
-keeps events for about seven days.
+keeps events for about seven days. A pool found once is stored, and every later
+pass reads it again from the database, so it is not lost when its event ages out.
 
 `)
 		fs.PrintDefaults()
@@ -80,26 +85,109 @@ keeps events for about seven days.
 		// nothing yet that belongs in a table.
 		*dryRun = true
 	}
-
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer stop()
-	ctx, cancel := context.WithTimeout(ctx, *timeout)
-	defer cancel()
-
-	if *coverage {
-		return runBlendCoverage(ctx, *apiBase, *seed)
+	if *interval > 0 && (*dryRun || *coverage) {
+		return errors.New("blend: -interval stores a reading on a cadence; it cannot be combined with -dry-run, -oracles or -coverage")
 	}
 
-	client := blend.NewClient(*rpcURL)
+	// SIGTERM as well as SIGINT, for the same reason as holders.go: with -interval
+	// this is a service, every redeploy sends SIGTERM, and a pass killed outright
+	// leaves an open run row, which runs.go reads as a job that died.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
-	pools, err := loadSeedPools(*seed)
+	if *coverage {
+		cctx, cancel := context.WithTimeout(ctx, *timeout)
+		defer cancel()
+		return runBlendCoverage(cctx, *apiBase, *seed)
+	}
+
+	seedPools, err := loadSeedPools(*seed)
 	if err != nil {
 		return err
 	}
-	fmt.Printf("seed: %d pool(s) from %s\n", len(pools), *seed)
+	fmt.Printf("seed: %d pool(s) from %s\n", len(seedPools), *seed)
 
-	if !*noDiscover {
-		found, err := client.DeployedPools(ctx, *factory)
+	client := blend.NewClient(*rpcURL)
+	pass := &blendPass{
+		client:   client,
+		seed:     seedPools,
+		factory:  *factory,
+		discover: !*noDiscover,
+		oracles:  *oracles,
+		rpcURL:   *rpcURL,
+		reader:   &blend.Reader{RPC: client, MethodologyVersion: domain.MethodologyVersion},
+		resolver: blend.NewOracleResolver(client, domain.MethodologyVersion),
+	}
+	if !*dryRun {
+		s, err := openStore(ctx, *dsn)
+		if err != nil {
+			return err
+		}
+		defer func() { _ = s.Close() }()
+		if err := requireMigration(ctx, s); err != nil {
+			return err
+		}
+		pass.store = s
+	}
+
+	if *interval <= 0 {
+		return pass.run(ctx, *timeout)
+	}
+
+	// THE SAME SHAPE AS holders AND scan, and the argument above holders' loop
+	// applies unchanged: the image is distroless and has no shell for a cron, and a
+	// schedule that ships in the compose file is deployed by the CI that deploys the
+	// binary.
+	//
+	// ONE DIFFERENCE, ON PURPOSE. A failed pass is logged and the loop waits for
+	// the next tick instead of exiting. One pool's RPC error already makes a pass
+	// fail, and exiting would let `restart: unless-stopped` start the process again
+	// at once, so a public RPC having a bad minute would be met with a pass every
+	// few seconds instead of one every interval.
+	fmt.Printf("interval %s, Ctrl-C to stop\n", *interval)
+	ticker := time.NewTicker(*interval)
+	defer ticker.Stop()
+	for {
+		if err := pass.run(ctx, *timeout); err != nil {
+			fmt.Fprintf(os.Stderr, "pass failed: %v (next pass in %s)\n", err, *interval)
+		}
+		select {
+		case <-ctx.Done():
+			fmt.Println("stopped")
+			return nil
+		case <-ticker.C:
+		}
+	}
+}
+
+// blendPass is everything one pass needs, held across passes when -interval
+// repeats it.
+type blendPass struct {
+	client   *blend.Client
+	store    *store.Store // nil on a dry run
+	seed     []string
+	factory  string
+	discover bool
+	oracles  bool
+	rpcURL   string
+	reader   *blend.Reader
+	resolver *blend.OracleResolver
+}
+
+// run reads every known pool once, bounded by timeout, and opens and closes its
+// own run row. One run row PER PASS, as in holdersPass, so a long-lived service
+// does not report one run that never finishes.
+func (b *blendPass) run(parent context.Context, timeout time.Duration) error {
+	ctx, cancel := context.WithTimeout(parent, timeout)
+	defer cancel()
+
+	pools, err := b.knownPools(ctx)
+	if err != nil {
+		return err
+	}
+
+	if b.discover {
+		found, err := b.client.DeployedPools(ctx, b.factory)
 		if err != nil {
 			// Discovery failing must not stop the known pools being read; it is
 			// reported and the pass continues on the seed.
@@ -115,20 +203,12 @@ keeps events for about seven days.
 	}
 	sort.Strings(pools)
 
+	s := b.store
 	var (
-		s     *store.Store
 		runID *int64
 		start = time.Now().UTC()
 	)
-	if !*dryRun {
-		s, err = openStore(ctx, *dsn)
-		if err != nil {
-			return err
-		}
-		defer func() { _ = s.Close() }()
-		if err := requireMigration(ctx, s); err != nil {
-			return err
-		}
+	if s != nil {
 		id, err := s.StartRun(ctx, store.RunBlend, start)
 		if err != nil {
 			return err
@@ -136,11 +216,9 @@ keeps events for about seven days.
 		runID = &id
 	}
 
-	reader := &blend.Reader{RPC: client, MethodologyVersion: domain.MethodologyVersion}
-	resolver := blend.NewOracleResolver(client, domain.MethodologyVersion)
 	ok, failed, inconsistent := 0, 0, 0
 	for _, pool := range pools {
-		reading, err := reader.ReadPool(ctx, pool)
+		reading, err := b.reader.ReadPool(ctx, pool)
 		if err != nil {
 			failed++
 			fmt.Printf("FAIL  %s: %v\n", pool, err)
@@ -160,9 +238,9 @@ keeps events for about seven days.
 					v.Asset, v.Supplied, v.Borrowed, v.LedgerSeq, v.BSupply, v.BRate, v.DSupply, v.DRate)
 				fmt.Printf("                 config %s\n", formatReserveConfig(v))
 			}
-			if *oracles {
+			if b.oracles {
 				fmt.Printf("         oracle %s\n", reading.Oracle)
-				resolved, err := resolver.ResolvePool(ctx, reading)
+				resolved, err := b.resolver.ResolvePool(ctx, reading)
 				if err != nil {
 					failed++
 					fmt.Printf("FAIL  %s: oracles: %v\n", pool, err)
@@ -185,9 +263,12 @@ keeps events for about seven days.
 		fmt.Printf("%s -> %s id=%d\n", line, map[bool]string{true: "stored", false: "already stored at this ledger"}[inserted], id)
 	}
 
-	note := fmt.Sprintf("%d pool(s) read, %d failed, %d on an inconsistent ledger; rpc %s", ok, failed, inconsistent, *rpcURL)
+	note := fmt.Sprintf("%d pool(s) read, %d failed, %d on an inconsistent ledger; rpc %s", ok, failed, inconsistent, b.rpcURL)
 	if s != nil && runID != nil {
-		if err := s.FinishRun(ctx, *runID, time.Now().UTC(), ok, failed, note); err != nil {
+		// The pass context may be the one that ran out, and a run row left open
+		// reads as a job that died, so the row is closed on the parent's
+		// lifetime rather than the pass's.
+		if err := s.FinishRun(context.WithoutCancel(ctx), *runID, time.Now().UTC(), ok, failed, note); err != nil {
 			return fmt.Errorf("blend: %w", err)
 		}
 	}
@@ -196,6 +277,45 @@ keeps events for about seven days.
 		return fmt.Errorf("%d of %d pool(s) failed to read", failed, len(pools))
 	}
 	return nil
+}
+
+// knownPools is the seed plus every pool this database already holds a reading
+// of. Discovery sees only the RPC's event window of about seven days, so a pool
+// found once would drop out of the list when its deploy event aged out, or when
+// the service restarted, if the stored readings were not read back.
+func (b *blendPass) knownPools(ctx context.Context) ([]string, error) {
+	if b.store == nil {
+		return mergePools(b.seed, nil), nil
+	}
+	rows, err := b.store.LatestBlendPoolReadings(ctx, domain.MethodologyVersion)
+	if err != nil {
+		return nil, fmt.Errorf("blend: reading stored pools: %w", err)
+	}
+	stored := make([]string, 0, len(rows))
+	for _, r := range rows {
+		stored = append(stored, r.Pool)
+	}
+	pools := mergePools(b.seed, stored)
+	if added := len(pools) - len(mergePools(b.seed, nil)); added > 0 {
+		fmt.Printf("stored: %d pool(s) not in the seed, read from earlier passes\n", added)
+	}
+	return pools, nil
+}
+
+// mergePools returns the seed followed by every stored pool the seed does not
+// already list, each pool once.
+func mergePools(seed, stored []string) []string {
+	seen := make(map[string]bool, len(seed)+len(stored))
+	out := make([]string, 0, len(seed)+len(stored))
+	for _, list := range [][]string{seed, stored} {
+		for _, p := range list {
+			if !seen[p] {
+				seen[p] = true
+				out = append(out, p)
+			}
+		}
+	}
+	return out
 }
 
 // requireMigration refuses to write against a schema that predates the tables, so
