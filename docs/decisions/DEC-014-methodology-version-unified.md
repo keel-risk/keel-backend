@@ -119,6 +119,7 @@ below the section it concerns, and no earlier sentence is edited or deleted.
 | 25 September 2026 | Section 10 added. **Road B taken** and `1.2.0-draft` chosen, which REVERSES section 1 for the code constant only. Decided by Al in a working session; drafted and applied by Claude. Section 1 is left as written, as the zone rule requires |
 | 24 November 2026 | Section 10.1 added. The document version moved from `1.2.0-draft` to `1.3.0-draft` when `12-exposure-comparison.md` was written under DEC-025 and DEC-026. No clock was changed; the rule in section 10 was applied. Drafted and applied by Claude |
 | 2 December 2026 | Section 10.3 added. The document version moved from `1.3.0-draft` to `1.4.0-draft` when `13-collapse-timeline.md` was written under DEC-030 and DEC-026. No clock was changed; the rule in section 10 was applied. Drafted and applied by Claude |
+| 3 December 2026 | Section 10.4 added. The document version moved from `1.4.0-draft` to `1.5.0-draft` when section 11 of `13-collapse-timeline.md` was written under DEC-031 and DEC-026. No clock was changed; the rule in section 10 was applied. Drafted and applied by Claude |
 
 ---
 
@@ -288,3 +289,19 @@ The suffix stays, for the reason of section 10 and 10.2: the thresholds in `09` 
 chosen rather than calibrated, and `13` adds three more constants of the same kind (`N`, `T`,
 `G`). `13` is a draft until Al ratifies it, and under section 10.2 ratifying it will not move the
 version again. Cross-reference: DEC-030 point 11 and section 5, and DEC-026.
+
+### 10.4 `1.5.0-draft`, 3 December 2026
+
+Section 10 says the document version moves when a definition in any methodology file is
+written or changed. One was: `13-collapse-timeline.md` gained section 11, written to carry
+DEC-031 (ACCEPTED 2026-12-03), whose section 4 item 4 names this move. So the document version
+is now **`1.5.0-draft`**. The same fifteen files carry it as in section 10.3; no file is new.
+
+| Clock | Value | Changed by this |
+|---|---|---|
+| Document version | `1.5.0-draft` | yes, from `1.4.0-draft` |
+| Engine version | `1.0.8-draft` | no. No code computes transitions yet, and the behaviour of the code that computes a stored row has not changed |
+
+Each file gained one version-history row, and the README's consolidated history gained one.
+The suffix stays, for the reason of section 10 and 10.2. `13` is still a draft until Al ratifies
+it, and under section 10.2 ratifying it will not move the version again.

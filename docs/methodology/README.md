@@ -1,6 +1,6 @@
 # Keel methodology: index and status
 
-**Methodology version in force:** `1.4.0-draft`
+**Methodology version in force:** `1.5.0-draft`
 **Engine version:** `internal/domain.MethodologyVersion` at `1.0.8-draft`.
 
 **TWO CLOCKS, AND THE DIFFERENCE IS THE RULE, NOT A DRIFT.** Decided 25 September 2026
@@ -47,7 +47,7 @@ One subject per file. The file that owns a subject wins wherever two files touch
 | `10-validation.md` | the three validation layers, and the 22 February 2026 case | protocol complete, execution not started |
 | `11-limitations.md` | the conservative principle, and what Keel cannot see | complete |
 | `12-exposure-comparison.md` | the rule that compares a Blend reserve's exposure with `C_max`: `R_A` and the raw ratios `R_liq` and `R_man`, five verdicts, three caveats, the Keel ledger and one ledger per pool | RATIFIED, 29 November 2026 |
-| `13-collapse-timeline.md` | the collapse event on a stored series: entry on one `CRITICAL` reading, exit on `N` clean readings spanning `T`, bracketed markers, long gaps noted, ends marked | DRAFT, awaiting ratification |
+| `13-collapse-timeline.md` | the collapse event on a stored series: entry on one `CRITICAL` reading, exit on `N` clean readings spanning `T`, bracketed markers, long gaps noted, ends marked; since 3 December 2026 also the band transition and the delivery clock of Deliverable 3 (section 11) | DRAFT, awaiting ratification |
 
 The golden fixture and all of its expected values live in
 `testdata/fixtures/ustry_pre_exploit.md`, computed by hand before any implementation
@@ -140,6 +140,7 @@ when its content moved.
 | 1.3.0-draft | **DEC-025**, written 24 November 2026 under DEC-026: `12-exposure-comparison.md` is new, and `08` gained section 2, the sentence that `C_max` is the aggregate capacity of the whole market for the asset. **The set moved to 1.3.0-draft together** under DEC-014 section 10; the other eleven headers changed with no content change. Two points in `12` are unresolved and marked `[OWNER TO CHOOSE]`: precision and rounding of `R_A`, and the verdict when exposure cannot be converted to USDC. **The engine version stays `1.0.8-draft`**, because no code computes this comparison yet |
 | 1.3.0-draft (`12` ratified) | 29 November 2026. Al ratified `12-exposure-comparison.md` by commit. Between 24 and 28 November its open points were closed by DEC-025 sections 3.1 to 3.4, DEC-027 and DEC-028 (a fifth verdict, `EXPOSURE_UNPRICED`; ratios to 6 places, rounded up; per-pool ledgers), all inside `1.3.0-draft` while `12` was a draft. Ratification changed no definition, so **the set stays at `1.3.0-draft`** (DEC-014 section 10.2) and no other header moves. The comparison is now computed, at request time, by `GET /v1/exposures`; it writes no stored row, so **the engine version stays `1.0.8-draft`** |
 | 1.4.0-draft | **DEC-030**, accepted 2 December 2026, with its section 4 items 1 and 2 settled the same day (section 4.1). `13-collapse-timeline.md` is new and transcribes it under DEC-026: the collapse event, entry on one `CRITICAL` reading, exit on at least `N` = 4 clean readings spanning at least `T` = 1 hour measured across the clean readings only, a run that restarts after a gap over `G` = 1 hour, bracketed markers, and marked ends. **The set moved to 1.4.0-draft together** under DEC-014 section 10 (section 10.3); the other thirteen headers changed with no content change. `13` is a draft until Al ratifies it. **The engine version stays `1.0.8-draft`**, because no code computes events yet |
+| 1.5.0-draft | **DEC-031**, accepted 3 December 2026. `13-collapse-timeline.md` gained section 11, transcribing it under DEC-026: a band transition is a change of band between two consecutive readings of one `horizon` series, every one is published beside the collapse events, and the 900 second delivery target of Deliverable 3 runs from the ledger close of the later reading to the moment the API emits it. **The set moved to 1.5.0-draft together** under DEC-014 section 10 (section 10.4); the other fourteen headers changed with no content change. **The engine version stays `1.0.8-draft`**, because no code computes transitions yet |
 
 Every file in this folder must be raised together. A result produced under one engine
 version cannot be compared with a result produced under another.

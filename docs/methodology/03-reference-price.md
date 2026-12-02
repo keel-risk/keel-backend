@@ -1,6 +1,6 @@
 # Keel: Reference Price
 
-**Methodology version:** 1.4.0-draft
+**Methodology version:** 1.5.0-draft
 **Status:** complete. The `P0` ladder changed in 1.0.3 and the reason is recorded below.
 
 `P0` is the price every other quantity in this methodology is measured against, so a
@@ -88,3 +88,4 @@ safety metric. What saves the analysis is the large delta ladder in
 | 1.2.0-draft | Header synced to the version in force, 25 September 2026. **No content change in this file.** `1.2.0-draft` is the version DEC-021 opened in `01` and `11` on 14 September 2026; this row closes the drift DEC-014 section 9 measured, when the set carried three versions. Under DEC-014 section 10 the document set carries one version and `internal/domain.MethodologyVersion` is versioned separately, as the label of the computation that produced a stored row. README section 4 carries the reasoning |
 | 1.3.0-draft | Header synced to the version in force, 24 November 2026. **No content change in this file.** `1.3.0-draft` is the version in which `12-exposure-comparison.md` and the D5 sentence in `08-collateral.md` were written under DEC-025 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
 | 1.4.0-draft | Header synced to the version in force, 2 December 2026. **No content change in this file.** `1.4.0-draft` is the version in which `13-collapse-timeline.md` was written under DEC-030 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
+| 1.5.0-draft | Header synced to the version in force, 3 December 2026. **No content change in this file.** `1.5.0-draft` is the version in which section 11 of `13-collapse-timeline.md` was written under DEC-031 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |

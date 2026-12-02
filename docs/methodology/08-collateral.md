@@ -1,6 +1,6 @@
 # Keel: Maximum Safe Collateral Size
 
-**Methodology version:** 1.4.0-draft
+**Methodology version:** 1.5.0-draft
 **Status:** complete for 1.0.x. A better form with no chosen constant is a candidate for 1.1.
 
 `C_max` is the only number in this methodology that tells a lender what to do rather
@@ -76,3 +76,4 @@ The one comparison the methodology defines is in `12-exposure-comparison.md`.
 | 1.2.0-draft | Header synced to the version in force, 25 September 2026. **No content change in this file.** `1.2.0-draft` is the version DEC-021 opened in `01` and `11` on 14 September 2026; this row closes the drift DEC-014 section 9 measured, when the set carried three versions. Under DEC-014 section 10 the document set carries one version and `internal/domain.MethodologyVersion` is versioned separately, as the label of the computation that produced a stored row. README section 4 carries the reasoning |
 | 1.3.0-draft | Section 2 added, 24 November 2026: the DEC-025 D5 sentence, `C_max` is the aggregate capacity of the whole market for the asset and not a per-position limit. **No formula, parameter or default changed.** The header moved with the document set under DEC-014 section 10. The comparison that reads `C_max` is defined in `12-exposure-comparison.md` |
 | 1.4.0-draft | Header synced to the version in force, 2 December 2026. **No content change in this file.** `1.4.0-draft` is the version in which `13-collapse-timeline.md` was written under DEC-030 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
+| 1.5.0-draft | Header synced to the version in force, 3 December 2026. **No content change in this file.** `1.5.0-draft` is the version in which section 11 of `13-collapse-timeline.md` was written under DEC-031 and DEC-026. Under DEC-014 section 10 the document set carries one version and the engine version is unchanged |
