@@ -1805,9 +1805,10 @@ components:
 
         An event is returned when its POSSIBLE EXTENT overlaps the request: from
         `entry.afterLedgerSeq` (or `entry.atLedgerSeq` when `openAtStart`) to
-        `exit.atLedgerSeq` (or the end of the series when `ongoing`). DEC-030 says
-        "overlapping the window" and does not say which span is tested; the owner
-        chose this one (DEC-003 section 17.6, point 1).
+        `exit.atLedgerSeq` (or, when `ongoing`, the last stored reading of the
+        series, so a window wholly after that reading does not return it). DEC-030
+        says "overlapping the window" and does not say which span is tested; the
+        owner chose this one (DEC-003 section 17.6, point 1, and 17.7).
 
         Draw an event as a span between its brackets, never as a point. A bracket
         wider than `collapseRule.longGapSeconds` is uncertain and is shown as such,

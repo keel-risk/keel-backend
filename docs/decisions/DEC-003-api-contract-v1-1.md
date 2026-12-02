@@ -1035,3 +1035,39 @@ Al, in discussion on 2 December 2026: "Poin 1 pakai saranmu, poin 2-4 accept".
 
 The contract's version note and the two descriptions that said PROPOSED now say accepted. No
 schema, field or example value moved, so the mocks do not change.
+
+### 17.7 The end of the series, 3 December 2026
+
+Added on 3 December 2026. Section 17.6 is kept as written.
+
+Point 1 of section 17.6 ends an ongoing event's extent at "the end of the series", and did not
+say whether that is the series' last stored reading or no end at all. The drafting of the
+designed collapse fixture found the gap (`testdata/fixtures-draft/collapse-timeline-draft.md`,
+"Rules exercised"), and Claude recommended the last reading.
+
+**Al, in discussion on 3 December 2026, taking that recommendation: "tulis dong dan
+representasikan saya".**
+
+| Point | Decision |
+|---|---|
+| 1, clarified | The end of the series is its **last stored reading**. An ongoing event's possible extent runs from `entry.afterLedgerSeq` (or `entry.atLedgerSeq` under `openAtStart`) to the last reading of its series, and a window that lies wholly after that reading does not return it. Rejected: an extent with no end, open to the present |
+
+**Why.** It gives an ongoing event one end, the same one `13` section 7 uses for the span inside
+it ("to the last reading of the series if ongoing"). An open extent would return an event of a
+series that has stopped, such as one ended by a methodology version boundary (`13` section 8),
+in every later window, and would claim a collapse over a stretch that holds no reading, which
+DEC-030 point 6 refuses: a gap is evidence of nothing.
+
+**The cost, stated.** On a live series, a window short enough to hold no reading at all does
+not return a collapse still under way. Such a window returns no history point either, so the
+events and the points of one response agree.
+
+**What it changes.** No schema, field or example value, so the mocks do not change. This
+section was written without reading `docs/api/keel-openapi.yaml`; if a description there says
+"the end of the series", it is aligned with this section in the next contract change.
+
+**Aligned the same day, 3 December 2026.** One description said it: `CollapseEvent` in the
+contract read "or the end of the series when `ongoing`". Version 1.14.0 had not merged, so it
+was aligned inside 1.14.0 rather than in a later change, and it now names the last stored
+reading. No version bump: the text describes the rule this section records, and no schema,
+field or example value moved.

@@ -1,28 +1,38 @@
 # Fixture draft: the collapse timeline, designed series
 
 **Status:** **DRAFT, UNVERIFIED.** Not a fixture and never read by code (P2-29). Al verifies
-every number, or has it verified under DEC-029, and moves the file to `testdata/fixtures/`
-himself (DEC-026). Until then no marker code is written (DEC-030 section 5, and the ordering
-rule in `CLAUDE.md`).
+every number by hand (DEC-026 section 2.2; Al chose this over DEC-029 on 3 December 2026) and
+moves the file to `testdata/fixtures/` himself. Until then no marker code is written (DEC-030
+section 5, and the ordering rule in `CLAUDE.md`).
 **MethodologyVersion:** 1.4.0-draft (`docs/methodology/13-collapse-timeline.md`)
 **Source:** SYNTHETIC. Every reading below is invented to exercise one rule. None is an
 on-chain reading. The ledgers are not real ledgers: they are `100000 + 12 × minutes` from
 00:00, so 15 minutes is always 180 ledgers, which keeps them checkable by hand.
 **Written by:** Claude, under DEC-026, on 2 December 2026, from DEC-030 as accepted and settled
 on 2 December 2026 (its section 4.1) and from `13` as drafted the same day.
-**The second series of DEC-030 point 10**, the real USTRY readings of 29 November to
+**Amended:** 3 December 2026, by Claude at Al's instruction. Added series C, events E8 and E9,
+the windows, and the contract rules of DEC-003 section 17 as accepted on 2 December 2026. The
+verifier list now records what is settled and where. Window W4 added the same day, after
+DEC-003 section 17.7. **Series A and B, and events E1 to E7, are unchanged**, so the example
+`HistoryCollapseTimeline` built from series A (DEC-003 17.2) does not move.
+**Size:** three series, 53 readings, where DEC-030 point 10 estimated one series of about 15.
+DEC-030 section 1.1 records why.
+**The second fixture of DEC-030 point 10**, the real USTRY readings of 29 November to
 1 December 2026, is a separate file. It needs the local store running and is not drafted yet.
 
-**What this file is.** Two series of one synthetic asset, written so that every rule of `13`
-is exercised at least once, with the events a function must return and every step that leads
-to them. The expected values are the ones a function must meet. They are never adjusted to
-match code.
+**What this file is.** Three series of one synthetic asset, written so that every rule of `13`,
+and the window and gap rules of DEC-003 section 17, are exercised at least once, with the
+events and windows a function must return and every step that leads to them. The expected
+values are the ones a function must meet. They are never adjusted to match code. What is not
+exercised is listed under "Rules exercised".
 
 ---
 
-## Rules applied, quoted from `13`
+## Rules applied, quoted from `13` and DEC-003 section 17
 
 ```
+series        one asset, one data_source, one methodology_version,
+              ordered by ledger; events never cross series            13 §1
 collapsed(r)  ⇔  r.band == CRITICAL                                   13 §2
 N = 4,  T = 1 hour,  G = 1 hour                                       13 §3
 
@@ -45,11 +55,17 @@ longestGap     the largest interval between consecutive readings
 openAtStart    first collapsed reading is the series' first reading:
                no entry afterLedger                                   13 §8
 ongoing        not closed by the series' last reading: no exit        13 §8
+
+longestGap     null when one reading lies inside; longGap then false   DEC-003 17.3 point 2
+extent         from the entry's afterLedger (its atLedger under
+               openAtStart) to the exit's atLedger (the series'
+               last reading if ongoing)                                DEC-003 17.6 point 1, 17.7
+window         returns every event whose extent overlaps it            DEC-003 17.6 point 1
 ```
 
 "Qualifies at" below is the reading at which the exit condition is first met. It is the
-moment the Deliverable 3 feed announces the exit (`13` section 9). Whether `/history` carries
-it is a contract question (verifier item 6).
+moment the Deliverable 3 feed announces the exit (`13` section 9), and `/history` carries it
+as `exitQualifiedLedgerSeq` (DEC-003 17.6 point 3).
 
 ---
 
@@ -114,6 +130,24 @@ Same asset, same data source, the next methodology version. It starts after seri
 | B16 | 111760 | 16:20 | LOW | 30 |
 | B17 | 112120 | 16:50 | LOW | 30 |
 
+### Series C: `data_source = offers-implied`, `methodology_version = vB`
+
+Same asset, the same methodology version as series B, a second data source (`01-data-sources.md`
+section 1.4). Its readings fall between series B's in time, on ledgers of their own, so the two
+series overlap. Interval is still minutes since the previous reading of series C.
+
+| Reading | Ledger | Time | Band | Interval |
+|---|---:|---|---|---:|
+| C1 | 107800 | 10:50 | LOW | |
+| C2 | 108040 | 11:10 | LOW | 20 |
+| C3 | 108940 | 12:25 | CRITICAL | 75 |
+| C4 | 109120 | 12:40 | LOW | 15 |
+| C5 | 109300 | 12:55 | LOW | 15 |
+| C6 | 109480 | 13:10 | LOW | 15 |
+| C7 | 109660 | 13:25 | LOW | 15 |
+| C8 | 109840 | 13:40 | LOW | 15 |
+| C9 | 110200 | 14:10 | CRITICAL | 30 |
+
 ---
 
 ## Expected events
@@ -127,8 +161,11 @@ Same asset, same data source, the next methodology version. It starts after seri
 | E5 | B | true | absent | B1 107920 11:00 | B2 108100 11:15 | B3 108280 11:30 | false | B7 12:30 | 900 | false |
 | E6 | B | false | B7 109000 12:30 | B8 109180 12:45 | B8 109180 12:45 | B9 109420 13:05 | false | B12 14:35 | 1200 | false |
 | E7 | B | false | B12 110500 14:35 | B13 110680 14:50 | B13 110680 14:50 | B14 111040 15:20 | false | B17 16:50 | 1800 | false |
+| E8 | C | false | C2 108040 11:10 | C3 108940 12:25 | C3 108940 12:25 | C4 109120 12:40 | false | C8 13:40 | 900 | false |
+| E9 | C | false | C8 109840 13:40 | C9 110200 14:10 | absent | absent | true | absent | null | false |
 
-Seven events: four in series A, three in series B. No other reading opens an event.
+Nine events: four in series A, three in series B, two in series C. No other reading opens an
+event.
 
 ---
 
@@ -186,7 +223,8 @@ readings (DEC-030 4.1 item 1), needs a fifth.
 **What this case catches.** This is the rule DEC-030 4.1 item 1 chose. Under option b, which
 measured T from the last collapsed reading, A23 would have closed E3: 07:15 to 09:45 is
 150 minutes and the count is 4. Under the rule taken it closes at A24. A function that closes E3
-at A23 has implemented the rejected option.
+at A23 has implemented the rejected option. Its brackets are the same under both options, so
+only the qualifying reading shows the difference (verifier item 2).
 
 ### E4: ongoing at the end of a series
 
@@ -218,9 +256,12 @@ it and is not closed by B's clean readings, because an event never crosses a met
 - Exit marker: `afterLedger` B8, `atLedger` B9. Inside E6 = B8 to B9: one interval, 20 min.
   longestGap **1200 s**, not over G.
 
-**What this case catches.** The boundary of G (a function using `≥ G` would restart at B10 and
-close at a later reading), and that the 60 minute interval B9→B10 lies after the exit's
-`atLedger`, so it is outside the event and is not E6's longestGap (`13` §7).
+**What this case catches.** The boundary of G. A function using `≥ G` restarts the run at B10,
+so the run holds only B10, B11 and B12 when B13 arrives, B13 ends it, and the event continues.
+Series B then holds two events, not three: E5, and one event from B8 that closes at B17 with
+exit `afterLedger` B13 and `atLedger` B14. This case also shows that the 60 minute interval
+B9→B10 lies after the exit's `atLedger`, so it is outside the event and is not E6's longestGap
+(`13` §7).
 
 ### E7: N binding when the cadence is slow
 
@@ -231,7 +272,110 @@ close at a later reading), and that the 60 minute interval B9→B10 lies after t
 - Exit marker: `afterLedger` B13, `atLedger` B14. Inside B13 to B14: 30 min. longestGap 1800 s.
 
 **What this case catches.** With readings 30 minutes apart, T is reached on the third clean
-reading and N decides. Together with E1, both halves of the AND in `13` §5.3 bind once.
+reading and N decides. Together with E1, both halves of the AND in `13` §5.3 bind once. E7 also
+closes on the last reading of its series, so a function that does not test the exit condition
+on a series' last reading reports it as ongoing.
+
+### E8: an entry bracket longer than G lies outside the event
+
+- **C1** LOW and **C2** LOW, the first two readings of series C. No event, so E8 below is not
+  `openAtStart`.
+- **C3** CRITICAL, 75 minutes after C2. E8 opens. Entry `afterLedger` C2, `atLedger` C3. The
+  entry bracket is 75 minutes wide, over G.
+- **C4** LOW: run `{C4}`, count 1. **C5** count 2, span 15. **C6** count 3, span 30. **C7**
+  count 4, span 45: N is met, T is not.
+- **C8** count 5, span 12:40 to 13:40 = 60 min. **E8 closes; it qualifies at C8.**
+- Exit marker: `afterLedger` C3, `atLedger` C4.
+- Inside E8 = C3 to C4: one interval, 15 min. longestGap **900 s**, not over G. The 75 minute
+  interval C2→C3 is the entry bracket, which is outside the event (`13` §7).
+
+**What this case catches.** In every event of series A and B the entry bracket is 15 minutes,
+so a function that measures the event from the entry's `afterLedger` passes them all. Here it
+reports 4500 s and `longGap: true`. Under option b E8 would qualify at C7 (12:25 to 13:25 is
+60 minutes and the count is 4), with the same brackets.
+
+### E9: an event that opens on the last reading of a series
+
+- **C9** CRITICAL, 30 minutes after C8, and the last reading of series C. E8 closed at C8, so
+  E9 opens. Entry `afterLedger` C8, `atLedger` C9.
+- No reading follows: `ongoing: true`, no exit marker, no qualifying reading (`13` §8).
+- Inside E9 = C9 to the last reading of the series, which is C9 itself. One reading, no
+  interval: `longestGapSeconds` is **null** and `longGap` is **false** (DEC-003 17.3 point 2).
+
+**What this case catches.** The null of the contract, which no other event reaches, and an
+event whose entry is the series' last reading. A function that starts the event at the entry's
+`afterLedger` reports 1800 s here.
+
+### Series C as a whole: the key of a series is both fields
+
+Series C shares series B's methodology version and overlaps it in time. Only its data source
+differs. So:
+
+- A function that keys a series on the asset and `methodology_version` only merges B and C.
+  The merged readings hold two events where this file expects five (E5 to E9). The first of them is not `openAtStart`, because C1 (10:50) precedes B1 (11:00), and it
+  closes at B10 with exit `afterLedger` B8 and `atLedger` C5.
+- A function that sorts all readings by ledger and starts a new series whenever the key changes
+  between consecutive readings, instead of grouping by the key, cuts B and C into many short
+  series, and nearly every event it finds is both `openAtStart` and `ongoing`.
+
+Series A and B, which follow each other in time, cannot tell these functions from a correct
+one. Series C can.
+
+---
+
+## Expected windows
+
+A window returns every event whose extent overlaps it (DEC-003 17.6 point 1). The extent runs
+from the entry's `afterLedger`, or its `atLedger` under `openAtStart`, to the exit's
+`atLedger`, or to the last reading of its series when the event is ongoing (DEC-003 17.7).
+
+### Extent of every event
+
+| Event | From | To |
+|---|---|---|
+| E1 | A1 100000 (`openAtStart`, so the entry's `atLedger`) | A5 100720 |
+| E2 | A9 101440 | A14 104320 |
+| E3 | A18 105040 | A20 106480 |
+| E4 | A24 107200 | A27 107740, the last reading of series A (ongoing) |
+| E5 | B1 107920 (`openAtStart`) | B3 108280 |
+| E6 | B7 109000 | B9 109420 |
+| E7 | B12 110500 | B14 111040 |
+| E8 | C2 108040 | C4 109120 |
+| E9 | C8 109840 | C9 110200, the last reading of series C (ongoing) |
+
+### Windows
+
+The windows are tested against all three series. If `/history` serves one series per request,
+the conformance test sends each window for each series, and the union is the list below. No
+window bound equals the edge of any extent, so the result does not depend on whether the bounds
+are inclusive, which is the contract's to say.
+
+| Window | From | To | Events returned |
+|---|---|---|---|
+| W1 | 108400 11:40 | 108580 11:55 | E8 |
+| W2 | 100900 01:15 | 101260 01:45 | none |
+| W3 | 107500 10:25 | 107620 10:35 | E4 |
+| W4 | 107800 10:50 | 107860 10:55 | none |
+
+- **W1** lies inside E8's entry bracket (C2 108040 to C3 108940) and holds no reading of
+  series C. E8's extent overlaps it. E5 ends at 108280 and E6 starts at 109000, so neither
+  does. **What it catches:** the rejected span "inside the event" (entry `atLedger` to exit
+  `atLedger`, 108940 to 109120) misses it and returns nothing.
+- **W2** lies between E1's exit `atLedger` (A5 100720) and its qualifying reading (A9 101440),
+  and ends before E2's extent starts at 101440. It returns no event, although E1 had not yet
+  qualified as closed at those readings. **What it catches:** the rejected span "entry to the
+  qualifying reading" returns E1. This is the consequence of DEC-003 17.6 point 1, shown on
+  purpose: the extent ends where the collapse is known to have ended, not where Keel came to
+  know it.
+- **W3** lies inside E4's extent, after its entry `atLedger` A25 (107380). E5, the next event
+  of the asset in time, starts at B1 107920. **What it catches:** a function that gives an
+  `openAtStart` event an extent reaching back to the start of history returns E5 as well, and
+  a function that ends an ongoing event's extent at its entry `atLedger` misses E4.
+- **W4** lies after A27 (107740), the last reading of series A, and before B1 (107920). The
+  only reading in it is C1, a clean reading of series C. E4 is ongoing, but its extent ends at
+  A27 (DEC-003 17.7), so it is not returned; E5 starts at 107920 and E8 at 108040. **What it
+  catches:** an extent left open to the present returns E4 here, and in every later window,
+  although series A has had no reading since 10:45.
 
 ---
 
@@ -239,46 +383,64 @@ reading and N decides. Together with E1, both halves of the AND in `13` §5.3 bi
 
 | Rule | Where |
 |---|---|
-| Entry on one collapsed reading | every event; E3 and E6 hold a single collapsed reading |
+| Entry on one collapsed reading | every event; E3, E4, E6, E7, E8 and E9 hold a single collapsed reading |
 | A non-CRITICAL band inside an event does not close it | E1 (A3 HIGH) |
 | A collapsed reading resets the run | E1 (A4) |
-| T measured across the clean readings only | E1, E3 (option b would differ at A23) |
+| T measured across the clean readings only | E1, E3, E5, E8 (option b differs only in the qualifying reading, verifier item 2) |
 | N binding when T is already met | E6 (B10, B11), E7 (B16) |
+| The exit condition is tested on a series' last reading | E7 (B17) |
 | A gap over G inside a run restarts it | E2 (A14) |
 | A gap of exactly G does not | E6 (B10) |
 | A gap before the first clean reading is no part of T | E3 |
 | A long gap inside an event is noted, not an exit | E2 (A10→A11), E3 |
 | Exit bracket spans pre-gap clean readings | E2 (A12, A13) |
+| The exit bracket lies inside the event | E3 (6300 s from A19→A20) |
+| The entry bracket lies outside the event | E8 (C2→C3, 75 min, not counted) |
+| One reading inside: `longestGapSeconds` null, `longGap` false | E9 |
 | `openAtStart` | E1, E5 |
-| `ongoing` | E4 |
+| `ongoing` | E4, E9 |
 | A methodology boundary ends a series | E4 and E5 |
+| A data source boundary ends a series | B and C, under one methodology version |
+| A series is keyed on asset, data source and methodology version together | C interleaved with B |
 | MEDIUM is clean | E1 (A7) |
+| A window returns events by their possible extent, entry bracket included | W1 |
+| The extent ends at the exit's `atLedger`, not at the qualifying reading | W2 |
+| An `openAtStart` extent starts at the entry's `atLedger`; an ongoing one runs past it | W3 |
+| An ongoing extent ends at its series' last reading | W4 |
 
-**Not exercised here.** A data source boundary (it works as the methodology boundary does,
-`13` §1), `bandConfidence` (`13` §2 reads only the band), and a `/history` window (verifier item
-5).
+**Not exercised here.**
+
+- `bandConfidence`: `13` §2 reads only the band.
+- A window bound equal to the edge of an extent. Whether the bounds are inclusive is the
+  contract's to say, and a case can be added once it does.
 
 ---
 
 ## For the verifier
 
-1. **Recompute every row of "Expected events"** from the input tables and the rules above,
-   without reading the worked steps first.
-2. **E3's longestGap.** Inside an event runs to the exit's `atLedger` (DEC-030 4.3), so the
-   105 minute interval A19→A20 counts although it is also the exit bracket. That is the drafting's
-   reading of 4.3, which excludes only the entry bracket. If you read 4.3 as excluding the exit
-   bracket too, E3's longestGap has no interval at all, and that case needs a rule.
-3. **E2's exit `atLedger` is A14, not A12.** This follows from DEC-030 point 5 ("the first reading
-   of the run that closed the event") with the restart of 4.1 item 2. Confirm that is what you
-   meant: the alternative is A12, the first clean reading after the last collapsed one.
-4. **The boundary of G** is "longer than", strictly (`13` §3, from DEC-030 point 6 "over G"). E6
-   depends on it. **The boundary of T** is "at least" (DEC-030 point 4). E1, E2, E3 and E5 depend
-   on it.
-5. **A window on `/history`** is not a case here, because DEC-030 4.4 says events "overlapping the
-   window" are returned and does not say what span of an event is tested for overlap: entry
-   `afterLedger` to exit `atLedger`, entry `atLedger` to exit `atLedger`, or to the qualifying
-   reading. That is an open point for the contract change, and a case can be added once it is
-   settled.
-6. **"Qualifies at"** is stated for the feed (`13` §9). Whether `/history` carries it is a contract
-   detail. If the contract does not carry it, the conformance test checks it only through the
-   feed.
+1. **Recompute every row of "Expected events" and "Expected windows"** from the input tables
+   and the rules above, without reading the worked steps first.
+2. **The conformance test must compare the qualifying reading.** An implementation of option b
+   of DEC-030 4.1 item 1, which Al rejected, gives the same brackets, flags and gaps as this file.
+   It differs only in the qualifying reading: E1 at A8, E3 at A23, E5 at B6, E8 at C7. (E2 is left
+   out because option b does not say how it meets a restarted run.) A test that compares brackets
+   alone passes it. `/history` carries `exitQualifiedLedgerSeq` (DEC-003 17.6 point 3), so the
+   test can compare it, and must.
+
+**Settled, with where each is settled.** These were open questions in the first draft of this
+file. None is open now, and none is to be reopened from a number.
+
+- **The exit bracket counts towards longestGap; the entry bracket does not.** Inside an event
+  runs from the entry's `atLedger` to the exit's `atLedger` (`13` §7, DEC-030 4.3). Al confirmed on
+  3 December 2026 that the asymmetry is intended (DEC-030 section 4.7). E3's 6300 s comes from its
+  exit bracket alone, and E8's 75 minute entry bracket is not counted.
+- **E2's exit `atLedger` is A14, not A12.** The exit bracket ends at the first reading of the run
+  that closed the event, and the clean readings before a restart lie inside it (DEC-030 4.1,
+  closing paragraph).
+- **G is "longer than", strictly** (`13` §3 and §5.2, DEC-030 4.1 item 2). E6 depends on it. **T
+  and N are "at least"** (DEC-030 point 4, 4.1). E1, E2, E3, E5 and E8 qualify exactly at T.
+- **A window returns events by their possible extent** (DEC-003 17.6 point 1), and an ongoing
+  event's extent ends at its series' last reading (DEC-003 17.7). W1 to W4 depend on it.
+- **`/history` carries the qualifying reading** (DEC-003 17.6 point 3), and **`longestGapSeconds`
+  is null when one reading lies inside an event** (DEC-003 17.3 point 2). E9 depends on the
+  second.
