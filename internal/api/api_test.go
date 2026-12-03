@@ -45,7 +45,9 @@ type fakeReader struct {
 	// gotSource is what the last MetricsHistory call asked for.
 	gotSource domain.DataSource
 
-	transitions []store.Transition
+	transitions    []store.Transition
+	collapseSeries []store.SignalSeries
+	collapseReads  int
 }
 
 func (f *fakeReader) Transitions(_ context.Context, since time.Time, _ string) ([]store.Transition, error) {
@@ -56,6 +58,11 @@ func (f *fakeReader) Transitions(_ context.Context, since time.Time, _ string) (
 		}
 	}
 	return out, f.err
+}
+
+func (f *fakeReader) CollapseSeries(context.Context, string) ([]store.SignalSeries, error) {
+	f.collapseReads++
+	return f.collapseSeries, f.err
 }
 
 func (f *fakeReader) LatestBlendPoolReadings(context.Context, string) ([]store.BlendPoolReading, error) {

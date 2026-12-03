@@ -4,9 +4,11 @@ package api
 //
 // WHAT IS PUBLISHED is DEC-031 and docs/methodology/13-collapse-timeline.md
 // section 11: every change of band between consecutive readings of one horizon
-// series, none suppressed. The collapse kinds of DEC-030 are in the contract and
-// in the `kind` filter, and nothing emits them yet: they wait for the marker code
-// (decision sheet of Deliverable 3, section E).
+// series, none suppressed, and every collapse entry and exit of DEC-030, computed
+// by the same domain.CollapseEvents that /history runs over the same whole series,
+// so the feed and the timeline give the same brackets (section 11.2, DEC-030
+// point 9). The collapse kinds shipped after the transitions, once the marker code
+// existed (decision sheet of Deliverable 3, section E).
 //
 // THE API STILL ONLY READS. The stream's hub polls the store and remembers what it
 // has emitted in memory; it writes nothing. So `emittedAt` exists in the event and
@@ -69,13 +71,17 @@ type signalEventJSON struct {
 	Earlier            *signalReadingJSON `json:"earlier"`
 	Later              signalReadingJSON  `json:"later"`
 	Flags              []domain.Flag      `json:"flags"`
-	// CollapseEvent is always null until the marker code exists. It is a typed
-	// nil rather than an omitted field because the contract requires the member.
-	CollapseEvent *struct{}  `json:"collapseEvent"`
-	EmittedAt     *time.Time `json:"emittedAt,omitempty"`
+	// CollapseEvent is null on a transition. A typed nil rather than an omitted
+	// field, because the contract requires the member.
+	CollapseEvent *collapseEventJSON `json:"collapseEvent"`
+	EmittedAt     *time.Time         `json:"emittedAt,omitempty"`
 
-	// closedAt orders events; it is not on the wire.
+	// closedAt orders events and knownAt dates a feed entry; neither is on the
+	// wire. Both are the reading at which the event became known: `later` for a
+	// transition and an entry, the qualifying reading for an exit, which comes at
+	// least minCleanSpan after `later` (contract, SignalEvent).
 	closedAt time.Time
+	knownAt  time.Time
 }
 
 // signalID is the contract's stable id (DEC-003 section 18.3 point 1): built from
@@ -105,7 +111,53 @@ func transitionEvent(t store.Transition) signalEventJSON {
 		Later:              signalReading(t.Later),
 		Flags:              flagsOrEmpty(t.Flags),
 		closedAt:           t.Later.LedgerClosedAt,
+		knownAt:            t.Later.ComputedAt,
 	}
+}
+
+// collapseSignals turns one whole series into its collapse_entry and collapse_exit
+// events. An entry is announced at the reading that opens the event and an exit at
+// the reading at which it qualifies; each carries its marker's `after` and `at` as
+// `earlier` and `later` (13-collapse-timeline.md section 11.2). An entry that is
+// openAtStart has no reading before it, so its `earlier` is null.
+func collapseSignals(series store.SignalSeries) []signalEventJSON {
+	readings := make([]domain.SeriesReading, len(series.Readings))
+	byLedger := make(map[uint32]store.SignalReading, len(series.Readings))
+	for i, r := range series.Readings {
+		readings[i] = domain.SeriesReading{LedgerSeq: r.LedgerSeq, LedgerClosedAt: r.LedgerClosedAt, Band: r.Band}
+		byLedger[r.LedgerSeq] = r
+	}
+
+	event := func(kind string, m domain.CollapseMarker, known store.SignalReading, wire collapseEventJSON) signalEventJSON {
+		at := byLedger[m.At.LedgerSeq]
+		out := signalEventJSON{
+			ID:                 signalID(series.Asset.Base, series.DataSource, series.MethodologyVersion, at.LedgerSeq, kind),
+			Kind:               kind,
+			Asset:              asset(series.Asset.Base),
+			DataSource:         series.DataSource,
+			MethodologyVersion: series.MethodologyVersion,
+			Later:              signalReading(at.TransitionReading),
+			Flags:              flagsOrEmpty(at.Flags),
+			CollapseEvent:      &wire,
+			closedAt:           known.LedgerClosedAt,
+			knownAt:            known.ComputedAt,
+		}
+		if m.After != nil {
+			earlier := signalReading(byLedger[m.After.LedgerSeq].TransitionReading)
+			out.Earlier = &earlier
+		}
+		return out
+	}
+
+	var out []signalEventJSON
+	for _, e := range domain.CollapseEvents(readings, domain.DefaultCollapseRule) {
+		wire := collapseEvent(e)
+		out = append(out, event(kindCollapseEntry, e.Entry, byLedger[e.Entry.At.LedgerSeq], wire))
+		if e.Exit != nil && e.ExitQualified != nil {
+			out = append(out, event(kindCollapseExit, *e.Exit, byLedger[e.ExitQualified.LedgerSeq], wire))
+		}
+	}
+	return out
 }
 
 // ---------------------------------------------------------------- filters
@@ -178,13 +230,17 @@ func (s *Server) parseSignalFilter(ctx context.Context, r *http.Request) (signal
 
 // ---------------------------------------------------------------- reading events
 
-// signalEvents returns the published events whose later reading closed at or after
-// since, oldest first. Only the primary pair of each asset is published, because
+// signalEvents returns the published events that became known at or after since
+// (closedAt above), oldest first. Only the primary pair of each asset is published, because
 // the event id is keyed by the asset and not by the pair: two quotes of one asset
 // would otherwise produce two events with one id. Every monitored pair is quoted
 // in USDC today, so nothing is lost by it.
 func (s *Server) signalEvents(ctx context.Context, since time.Time) ([]signalEventJSON, error) {
 	rows, err := s.cfg.Reader.Transitions(ctx, since, domain.MethodologyVersion)
+	if err != nil {
+		return nil, err
+	}
+	collapses, err := s.collapseEvents(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -196,8 +252,56 @@ func (s *Server) signalEvents(ctx context.Context, since time.Time) ([]signalEve
 		}
 		out = append(out, transitionEvent(t))
 	}
+	for _, e := range collapses {
+		if !e.closedAt.Before(since) {
+			out = append(out, e)
+		}
+	}
 	sortEvents(out)
 	return out, nil
+}
+
+// collapseCache keeps the collapse events of one whole-series read.
+//
+// WHY A CACHE HERE AND NOWHERE ELSE IN THIS PACKAGE. Every other route reads rows
+// bounded by a request. This one reads the whole series of every asset that was
+// ever CRITICAL, which grows by a reading per asset per scan, and it is read by
+// every feed request and by every poll of the stream. Kept for signalPollInterval,
+// the store sees at most one such read per interval whatever the traffic, and the
+// delivery clock grows by at most that interval, which the poll already adds
+// (DEC-031 4.2).
+//
+// Rejected alternative: reading only the series whose newest reading changed. It
+// reads less, and it needs per-asset state that has to agree with the store's,
+// which is the kind of state this read-only package has avoided so far.
+type collapseCache struct {
+	mu     sync.Mutex
+	at     time.Time
+	events []signalEventJSON
+}
+
+// collapseEvents returns every collapse_entry and collapse_exit of the primary
+// pairs, from the cache when it is younger than signalPollInterval. The events
+// are copied out, because the stream stamps emittedAt on its own copies.
+func (s *Server) collapseEvents(ctx context.Context) ([]signalEventJSON, error) {
+	c := &s.collapses
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.events == nil || time.Since(c.at) >= signalPollInterval {
+		series, err := s.cfg.Reader.CollapseSeries(ctx, domain.MethodologyVersion)
+		if err != nil {
+			return nil, err
+		}
+		primary := domain.GlobalQuote()
+		events := []signalEventJSON{}
+		for _, ser := range series {
+			if ser.Asset.Quote.Equal(primary) {
+				events = append(events, collapseSignals(ser)...)
+			}
+		}
+		c.events, c.at = events, time.Now()
+	}
+	return append([]signalEventJSON(nil), c.events...), nil
 }
 
 // sortEvents orders oldest first by the later reading's close time, then by id, so
@@ -286,13 +390,13 @@ func (s *Server) handleSignalFeed(w http.ResponseWriter, r *http.Request) {
 			s.fail(w, "feed: encode", err)
 			return
 		}
-		updated := e.Later.ComputedAt.Format(time.RFC3339)
+		updated := e.knownAt.Format(time.RFC3339)
 		if i == 0 {
 			feed.Updated = updated
 		}
 		feed.Entries = append(feed.Entries, atomEntry{
 			ID:       e.ID,
-			Title:    fmt.Sprintf("%s %s to %s", e.Asset.Code, bandOf(e.Earlier), e.Later.Band),
+			Title:    signalTitle(e),
 			Updated:  updated,
 			Link:     atomLink{Rel: "related", Href: "https://api.keels.app" + BasePath + "/asset/" + assetIDOf(e.Asset) + "/history"},
 			Category: atomCategory{Term: e.Kind},
@@ -309,6 +413,16 @@ func (s *Server) handleSignalFeed(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write([]byte(xml.Header))
 	_, _ = w.Write(out)
+}
+
+func signalTitle(e signalEventJSON) string {
+	switch e.Kind {
+	case kindCollapseEntry:
+		return e.Asset.Code + " collapse entered"
+	case kindCollapseExit:
+		return e.Asset.Code + " collapse exit qualified"
+	}
+	return fmt.Sprintf("%s %s to %s", e.Asset.Code, bandOf(e.Earlier), e.Later.Band)
 }
 
 func bandOf(r *signalReadingJSON) domain.Band {

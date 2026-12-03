@@ -289,3 +289,156 @@ func TestHubEmitsOnlyWhatAppearsAfterItStarts(t *testing.T) {
 		t.Error("an event was emitted twice")
 	}
 }
+
+// ustrySeries is one horizon series of USTRY, a reading every 15 minutes from
+// start, 180 ledgers apart, each computed 6 seconds after its ledger closed, with
+// the flags of a CRITICAL reading on the CRITICAL ones.
+func ustrySeries(start time.Time, bands ...domain.Band) store.SignalSeries {
+	s := store.SignalSeries{Asset: ustryPair(7), DataSource: domain.DataSourceHorizon, MethodologyVersion: domain.MethodologyVersion}
+	for i, b := range bands {
+		closed := start.Add(time.Duration(i) * 15 * time.Minute)
+		r := store.SignalReading{TransitionReading: store.TransitionReading{LedgerSeq: 65739220 + uint32(i)*180,
+			LedgerClosedAt: closed, ComputedAt: closed.Add(6 * time.Second), Band: b}, Flags: []domain.Flag{}}
+		if b == domain.BandCritical {
+			r.Flags = []domain.Flag{domain.FlagManipulationCheap}
+		}
+		s.Readings = append(s.Readings, r)
+	}
+	return s
+}
+
+func feedEvents(t *testing.T, h http.Handler, path string) ([]signalEventJSON, feedDoc) {
+	t.Helper()
+	rec := get(t, h, path)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("%s: status %d: %s", path, rec.Code, rec.Body.String())
+	}
+	var doc feedDoc
+	if err := xml.Unmarshal(rec.Body.Bytes(), &doc); err != nil {
+		t.Fatalf("not Atom: %v", err)
+	}
+	out := make([]signalEventJSON, len(doc.Entries))
+	for i, e := range doc.Entries {
+		if err := json.Unmarshal([]byte(e.Content.Body), &out[i]); err != nil {
+			t.Fatalf("entry %d: %v", i, err)
+		}
+	}
+	return out, doc
+}
+
+// A collapse entry and exit carry the brackets /history sends for the same event,
+// and the whole event as /history sends it (contract SignalEvent, DEC-030 4.5). The
+// exit is announced at the reading at which it qualifies, so its entry is dated by
+// that reading (13-collapse-timeline.md section 11.2).
+func TestFeedPublishesCollapseEntryAndExitWithTheHistoryBrackets(t *testing.T) {
+	start := time.Now().UTC().Add(-6 * time.Hour).Truncate(time.Second)
+	series := ustrySeries(start, domain.BandLow, domain.BandCritical, domain.BandHigh,
+		domain.BandLow, domain.BandLow, domain.BandLow, domain.BandLow, domain.BandLow)
+	_, h := signalServer(t, &fakeReader{collapseSeries: []store.SignalSeries{series}})
+
+	events := make([]domain.SeriesReading, len(series.Readings))
+	for i, r := range series.Readings {
+		events[i] = domain.SeriesReading{LedgerSeq: r.LedgerSeq, LedgerClosedAt: r.LedgerClosedAt, Band: r.Band}
+	}
+	want := domain.CollapseEvents(events, domain.DefaultCollapseRule)
+	if len(want) != 1 || want[0].Exit == nil || want[0].ExitQualified == nil {
+		t.Fatalf("the series must hold one closed event: %+v", want)
+	}
+	wantWire, _ := json.Marshal(collapseEvent(want[0]))
+
+	got, doc := feedEvents(t, h, BasePath+"/feed.atom?kind=collapse_entry,collapse_exit")
+	if len(got) != 2 || got[0].Kind != kindCollapseExit || got[1].Kind != kindCollapseEntry {
+		t.Fatalf("events = %+v, want the exit then the entry, newest first", got)
+	}
+	exit, entry := got[0], got[1]
+	r := series.Readings
+
+	bracket := func(name string, e signalEventJSON, after, at store.SignalReading, m domain.CollapseMarker) {
+		t.Helper()
+		if e.Earlier == nil || e.Earlier.LedgerSeq != after.LedgerSeq || e.Later.LedgerSeq != at.LedgerSeq {
+			t.Errorf("%s = %+v to %+v, want %d to %d", name, e.Earlier, e.Later, after.LedgerSeq, at.LedgerSeq)
+		}
+		if m.After == nil || m.After.LedgerSeq != after.LedgerSeq || m.At.LedgerSeq != at.LedgerSeq {
+			t.Errorf("%s does not match the /history marker %+v", name, m)
+		}
+		if !e.Later.ComputedAt.Equal(at.ComputedAt) || !e.Earlier.ComputedAt.Equal(after.ComputedAt) {
+			t.Errorf("%s computedAt = %v, %v", name, e.Earlier.ComputedAt, e.Later.ComputedAt)
+		}
+		if body, _ := json.Marshal(e.CollapseEvent); string(body) != string(wantWire) {
+			t.Errorf("%s collapseEvent = %s, want /history's %s", name, body, wantWire)
+		}
+	}
+	bracket("entry", entry, r[0], r[1], want[0].Entry)
+	bracket("exit", exit, r[1], r[2], *want[0].Exit)
+
+	if len(entry.Flags) != 1 || len(exit.Flags) != 0 {
+		t.Errorf("flags = %v and %v, want the `later` reading's", entry.Flags, exit.Flags)
+	}
+	wantID := "tag:api.keels.app,2026:USTRY:" + testUSTRY.Issuer + "/horizon/" + domain.MethodologyVersion + "/65739580/collapse_exit"
+	if exit.ID != wantID {
+		t.Errorf("exit id = %q, want %q", exit.ID, wantID)
+	}
+	qualified := r[len(r)-1]
+	for _, q := range r {
+		if q.LedgerSeq == want[0].ExitQualified.LedgerSeq {
+			qualified = q
+		}
+	}
+	if doc.Entries[0].Updated != qualified.ComputedAt.Format(time.RFC3339) || doc.Updated != doc.Entries[0].Updated {
+		t.Errorf("exit updated = %q, feed %q, want the qualifying reading's %v", doc.Entries[0].Updated, doc.Updated, qualified.ComputedAt)
+	}
+	if doc.Entries[0].Title != "USTRY collapse exit qualified" || doc.Entries[1].Title != "USTRY collapse entered" {
+		t.Errorf("titles = %q, %q", doc.Entries[0].Title, doc.Entries[1].Title)
+	}
+}
+
+// A series that is CRITICAL from its first reading opens at the start: its entry
+// has no reading before it, so `earlier` is null, and an event still open has no
+// exit to announce.
+func TestFeedCollapseEntryOpenAtStartHasNoEarlier(t *testing.T) {
+	start := time.Now().UTC().Add(-2 * time.Hour).Truncate(time.Second)
+	series := ustrySeries(start, domain.BandCritical, domain.BandCritical, domain.BandHigh)
+	_, h := signalServer(t, &fakeReader{collapseSeries: []store.SignalSeries{series}})
+
+	got, _ := feedEvents(t, h, BasePath+"/feed.atom")
+	if len(got) != 1 || got[0].Kind != kindCollapseEntry {
+		t.Fatalf("events = %+v, want one entry and no exit", got)
+	}
+	if got[0].Earlier != nil || got[0].Later.LedgerSeq != series.Readings[0].LedgerSeq {
+		t.Errorf("entry = %+v to %+v, want null to %d", got[0].Earlier, got[0].Later, series.Readings[0].LedgerSeq)
+	}
+	if got[0].CollapseEvent == nil || !got[0].CollapseEvent.OpenAtStart || !got[0].CollapseEvent.Ongoing {
+		t.Errorf("collapseEvent = %+v, want openAtStart and ongoing", got[0].CollapseEvent)
+	}
+}
+
+// An event that became known before the window is not in the feed, and the kind
+// filter keeps a transition out of a collapse-only request.
+func TestFeedCollapseEventsHonourTheWindowAndTheKind(t *testing.T) {
+	old := ustrySeries(time.Now().UTC().Add(-10*24*time.Hour), domain.BandLow, domain.BandCritical)
+	_, h := signalServer(t, &fakeReader{
+		collapseSeries: []store.SignalSeries{old},
+		transitions:    []store.Transition{ustryTransition(time.Now().UTC().Add(-time.Hour))},
+	})
+	got, _ := feedEvents(t, h, BasePath+"/feed.atom")
+	if len(got) != 1 || got[0].Kind != kindTransition {
+		t.Fatalf("events = %+v, want the transition only: the entry is older than the window", got)
+	}
+	got, _ = feedEvents(t, h, BasePath+"/feed.atom?kind=collapse_entry")
+	if len(got) != 0 {
+		t.Errorf("events = %+v, want none", got)
+	}
+}
+
+// The whole-series read is shared: two feed requests inside one poll interval read
+// the store once.
+func TestCollapseSeriesIsReadOncePerPollInterval(t *testing.T) {
+	f := &fakeReader{collapseSeries: []store.SignalSeries{
+		ustrySeries(time.Now().UTC().Add(-time.Hour), domain.BandLow, domain.BandCritical)}}
+	_, h := signalServer(t, f)
+	feedEvents(t, h, BasePath+"/feed.atom")
+	got, _ := feedEvents(t, h, BasePath+"/feed.atom")
+	if f.collapseReads != 1 || len(got) != 1 {
+		t.Errorf("reads = %d, events = %d, want 1 and 1", f.collapseReads, len(got))
+	}
+}
