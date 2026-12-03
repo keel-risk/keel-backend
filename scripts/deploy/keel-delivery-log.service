@@ -7,11 +7,22 @@
 # delivery is most likely. This one keeps running across deploys; it reads the
 # public API like any other client.
 #
-# Install:
-#   sudo cp scripts/deploy/keel-delivery-log.service /etc/systemd/system/
-#   sudo sed -i 's/REPLACE_WITH_THE_DEPLOY_USER/<user>/' /etc/systemd/system/keel-delivery-log.service
-#   sudo mkdir -p /srv/app/keel/delivery-log && sudo chown <user> /srv/app/keel/delivery-log
+# Install, as Al did on 3 December 2026 at 10:33 UTC. The files are taken from
+# origin/main with `git show`, because the host's checkout is detached at the
+# deployed commit and is the deploy job's to move, not this install's:
+#   REPO=/srv/app/keel/keel-backend DIR=/srv/app/keel/delivery-log
+#   sudo git -C $REPO fetch origin main
+#   sudo mkdir -p $DIR/log
+#   sudo git -C $REPO show origin/main:scripts/delivery-log/stream_log.py | sudo tee $DIR/stream_log.py >/dev/null
+#   sudo git -C $REPO show origin/main:scripts/delivery-log/summarize.py  | sudo tee $DIR/summarize.py  >/dev/null
+#   sudo chown -R <user>:<user> $DIR
+#   sudo git -C $REPO show origin/main:scripts/deploy/keel-delivery-log.service \
+#     | sed 's/REPLACE_WITH_THE_DEPLOY_USER/<user>/' | sudo tee /etc/systemd/system/keel-delivery-log.service >/dev/null
 #   sudo systemctl daemon-reload && sudo systemctl enable --now keel-delivery-log
+#
+# To update the script later: the two `git show` lines again, then
+# `sudo systemctl restart keel-delivery-log`. The restart reconnects with
+# Last-Event-ID, and what it replays is marked resumed and not counted.
 [Unit]
 Description=Keel delivery log: every /v1/stream event with its delivery time
 After=network-online.target
@@ -19,9 +30,10 @@ Wants=network-online.target
 
 [Service]
 User=REPLACE_WITH_THE_DEPLOY_USER
-# Copied out of the checkout at each start, so the code a running logger uses is the
-# one it started with; a newer script takes effect at the next restart.
-ExecStartPre=/usr/bin/install -m 0644 /srv/app/keel/keel-backend/scripts/delivery-log/stream_log.py /srv/app/keel/delivery-log/stream_log.py
+# The script lives outside the checkout, so neither a deploy nor the checkout's
+# commit changes the code a running logger uses. It was first written with an
+# ExecStartPre copying it from the checkout, which would have failed on a host whose checkout
+# predated the script, and was removed before it was ever started that way.
 ExecStart=/usr/bin/python3 -I /srv/app/keel/delivery-log/stream_log.py /srv/app/keel/delivery-log/log
 Restart=always
 RestartSec=5
