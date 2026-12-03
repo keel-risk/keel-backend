@@ -316,7 +316,16 @@ services:
     # A PASS MAY NOW OUTLAST THE 24h INTERVAL. The loop in cmd/keel/holders.go
     # starts the next pass as soon as a late one finishes, and each asset is
     # re-read about once a day, inside scan's 48 hour -max-holder-age.
-    command: ["holders", "-interval", "24h", "-max-pages", "1200", "-budget", "1200"]
+    #
+    # -max-pages 1199, NOT 1200, since 4 December 2026. A pull spends one summary
+    # request plus one per page, so a capped pull at 1200 pages needs 1201
+    # requests, one more than the whole budget can ever free. USDC, which has far
+    # more holders than the cap, waited an hour for the window to clear on
+    # 3 December and then failed at page 1200 ("request budget for this window is
+    # spent"), and would on every pass. At 1199 its pull fits the budget and is
+    # stored TRUNCATED, which is what a set larger than the cap already means for
+    # every other asset; AQUA's 961 pages are unaffected.
+    command: ["holders", "-interval", "24h", "-max-pages", "1199", "-budget", "1200"]
     networks:
       - data
     restart: unless-stopped

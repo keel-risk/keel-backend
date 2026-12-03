@@ -1,0 +1,58 @@
+-- A covering index for the reads that walk a whole series: the transitions the
+-- feed and the stream publish (store.Transitions), and the band series /history
+-- computes collapse markers from (store.SeriesBands).
+--
+-- WHY. Both reads need four narrow columns of many rows: the ledger, its close
+-- time, the computed time and the band. A metrics row is about 1.8 KB, and the scan
+-- writes one per asset per round, so one asset's rows sit one to a heap page. On
+-- production on 3 December 2026 (608,236 horizon rows, about 1.1 GB):
+--
+--   store.Transitions, 7 day window   12.7 s, two sequential scans of the table,
+--                                     about 280,000 pages read (EXPLAIN ANALYZE)
+--   one asset's band series (USTRY)   1.2 s, 7,487 rows from 7,487 heap pages
+--
+-- The stream's hub runs the first every 15 s while any stream is open, and gives
+-- it 10 s (internal/api/signals.go), so a cold read failed its poll.
+--
+-- With this index the same reads are index-only. Measured on a local Postgres 18
+-- loaded to production's shape (85 assets, 612,000 rows, 1,195 MB of heap, rows
+-- interleaved across assets as the scan writes them), the rewritten Transitions
+-- read took 9 ms over 24 hours and 63 ms over 7 days, against 1,075 ms for the
+-- current one on the same data, reading 758 buffers instead of the whole table.
+-- The index is 47 MB.
+--
+-- INCLUDE AND NOT MORE KEY COLUMNS. The key is 0004's, so the btree order is the
+-- series order; the three INCLUDE columns ride in the leaf pages so the read never
+-- visits the heap. flags is left out on purpose: it is an array, needed only on the
+-- handful of rows that are a transition, and fetched for those alone.
+--
+-- 0004'S INDEX STAYS. This one has the same key and could serve every read 0004's
+-- serves, so dropping 0004's is the obvious follow-up and is deliberately not done
+-- here: a drop is a separate decision with its own rollback, and an extra 47 MB
+-- index costs less than finding out later that a plan depended on the smaller one.
+--
+-- THE LOCK. CREATE INDEX, not CONCURRENTLY, for the reason 0004 gives: migrate.sh
+-- applies each file in one transaction with its bookkeeping row. The build takes a
+-- SHARE lock on metrics: reads go on, writes wait. Locally the build took 2.0 s;
+-- production's reads ran about ten times slower than the local ones, so expect
+-- tens of seconds, during which the scanner's inserts wait rather than fail. Apply
+-- it just after a scan round has stored its rows, and the wait touches nothing.
+--
+-- AFTER APPLYING, VACUUM. An index-only scan skips the heap only for pages the
+-- visibility map marks all-visible, which autovacuum maintains on its own schedule.
+-- `VACUUM (ANALYZE) metrics;` once, right after, makes the first reads fast
+-- instead of eventually fast.
+
+CREATE INDEX IF NOT EXISTS idx_metrics_series_covering
+    ON metrics (asset_id, methodology_version, data_source, ledger_seq)
+    INCLUDE (ledger_closed_at, computed_at, band);
+
+-- ---------------------------------------------------------------- down
+--
+-- Applied by hand; scripts/migrate.sh is forward-only. The DROP was run on the
+-- local Postgres this index was measured on, 3 December 2026, inside a transaction
+-- that was rolled back, to time the rewritten read without the index (220 ms
+-- over 7 days, still five times faster than the current read).
+--
+--   DROP INDEX IF EXISTS idx_metrics_series_covering;
+--   DELETE FROM schema_migrations WHERE version = '0013_metrics_series_covering_index.sql';
