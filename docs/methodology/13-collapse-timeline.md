@@ -1,7 +1,7 @@
 # Keel: The Collapse Timeline
 
 **Methodology version:** 1.5.0-draft
-**Status:** DRAFT, awaiting Al's ratification by commit. Transcribes DEC-030 (ACCEPTED,
+**Status:** RATIFIED by Al, 3 December 2026, at `1.5.0-draft` (DEC-014 section 10.2). Transcribes DEC-030 (ACCEPTED,
 2026-12-02), including its section 4 as settled in section 4.1, and since 3 December 2026, in
 section 11, DEC-031 (ACCEPTED, 2026-12-03), cited as "DEC-031 point n" and "DEC-031 4.n". Written by Claude under
 DEC-026 section 2.3. A sentence that states a rule cites the point of DEC-030 that states it,
