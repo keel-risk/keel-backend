@@ -89,6 +89,14 @@ Three things to know before changing anything:
 - **The error enum has no code for two real states**: an ambiguous quote, and a
   monitored pair with no result yet. Both borrow a neighbouring code and are told
   apart by their message. Handoff item 18.
+- **Nor for a 500, and that one does not borrow.** Every storage failure answers
+  `INTERNAL` (`fail` in `api.go`, and two `apiError`s in `assetid.go` and
+  `signals.go`), which is not in the contract's `Error.code` enum, and the contract
+  defines no 500 response at all. Found 3 December 2026 by the Week 4 regression
+  tests; `errors_test.go` allows `INTERNAL` on a 500 and nowhere else, as a named
+  exception to delete when the contract gains the code. The fix is a contract
+  change under DEC-003, Al's to accept, not a handler quietly sending a code the
+  enum already holds.
 - **`X-Keel-Staleness-Seconds`** is implemented as the contract defines it,
   `computedAt` minus `ledgerClosedAt`, which is how far behind the ledger the data
   was when it was computed. That does not answer "how old is this now", which the
