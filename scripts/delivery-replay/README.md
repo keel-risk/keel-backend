@@ -68,4 +68,6 @@ Against the 116 transitions of the production feed's seven days (26 November to 
 built from `/v1/feed.atom`, which carries `computedAt`): 116 delivered within 900 s, median
 13.4 s, 95th percentile 21.4 s, maximum 34.4 s. The API part (delivery minus recorded storage delay) was 0.07 to
 14.89 s on every row, inside the 15 s poll, and never negative. A row stored 120 s after its
-close was delivered at 130.1 s.
+close was delivered at 130.1 s. A row stored 905 s after its close was delivered at 914 s and
+reported as late: `REPORT.md` read FAIL, listed it under "Over the target", and the program
+exited 1, so a late transition cannot pass unnoticed.
