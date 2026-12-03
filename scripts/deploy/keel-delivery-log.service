@@ -1,0 +1,31 @@
+# The delivery logger of SOW 2 Deliverable 3, as a systemd service on the host.
+# See scripts/delivery-log/README.md. PREPARED here, APPLIED by Al (CLAUDE.md,
+# scripts/deploy/ row).
+#
+# Outside docker compose ON PURPOSE: the deploy job recreates every container, and
+# a logger inside compose would stop at every deploy, which is exactly when a late
+# delivery is most likely. This one keeps running across deploys; it reads the
+# public API like any other client.
+#
+# Install:
+#   sudo cp scripts/deploy/keel-delivery-log.service /etc/systemd/system/
+#   sudo sed -i 's/REPLACE_WITH_THE_DEPLOY_USER/<user>/' /etc/systemd/system/keel-delivery-log.service
+#   sudo mkdir -p /srv/app/keel/delivery-log && sudo chown <user> /srv/app/keel/delivery-log
+#   sudo systemctl daemon-reload && sudo systemctl enable --now keel-delivery-log
+[Unit]
+Description=Keel delivery log: every /v1/stream event with its delivery time
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=REPLACE_WITH_THE_DEPLOY_USER
+# Copied out of the checkout at each start, so the code a running logger uses is the
+# one it started with; a newer script takes effect at the next restart.
+ExecStartPre=/usr/bin/install -m 0644 /srv/app/keel/keel-backend/scripts/delivery-log/stream_log.py /srv/app/keel/delivery-log/stream_log.py
+ExecStart=/usr/bin/python3 -I /srv/app/keel/delivery-log/stream_log.py /srv/app/keel/delivery-log/log
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target
