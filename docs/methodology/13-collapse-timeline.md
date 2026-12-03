@@ -1,7 +1,7 @@
 # Keel: The Collapse Timeline
 
 **Methodology version:** 1.5.0-draft
-**Status:** DRAFT, awaiting Al's ratification by commit. Transcribes DEC-030 (ACCEPTED,
+**Status:** RATIFIED by Al, 3 December 2026, at `1.5.0-draft` (DEC-014 section 10.2). Transcribes DEC-030 (ACCEPTED,
 2026-12-02), including its section 4 as settled in section 4.1, and since 3 December 2026, in
 section 11, DEC-031 (ACCEPTED, 2026-12-03), cited as "DEC-031 point n" and "DEC-031 4.n". Written by Claude under
 DEC-026 section 2.3. A sentence that states a rule cites the point of DEC-030 that states it,
@@ -123,7 +123,8 @@ any gap before a restarted run lie inside the event, so such a gap is recorded h
 
 Each event carries the longest interval between consecutive readings inside it, and whether
 that interval is longer than `G` (DEC-030 point 6). Whether the contract carries the seconds,
-the flag or both is settled with the contract change, not here (DEC-030 section 5).
+the flag or both is settled with the contract change, not here (DEC-030 section 5). The
+contract carries both, `longestGapSeconds` and `longGap` (DEC-003 section 17.6 point 2).
 
 ## 8. The ends of a series
 
@@ -152,7 +153,10 @@ The ends of a series are marked, never dated (DEC-030 point 7):
   section 5, so an exit is announced at least `T` after the first reading of the closing run.
   Both announcements carry the brackets of section 6, so the feed and the timeline give the
   same dates (DEC-030 4.5). Other band changes, including those of DEC-030 4.6, are published
-  as plain transitions.
+  as plain transitions. **So is every band change into or out of `CRITICAL`:** every
+  transition is published and none is suppressed (DEC-031 point 3, section 11.2), so the
+  reading that opens an event is announced twice, as a transition and as a collapse entry, and
+  a consumer that wants only collapses narrows the feed by kind.
 
 **Left to other records.** The shape of the `/history` response is a contract change under
 DEC-003 (DEC-030 section 5). The feed's format, cadence and asset list are not decided by
@@ -236,4 +240,4 @@ adds after `computedAt` (DEC-031 4.2).
 | Version | Change |
 |---|---|
 | 1.4.0-draft | Written, 2 December 2026, as the transcription of DEC-030 under DEC-026. New definition: the collapse event, its entry and exit rules, its bracketed markers, its gaps and its marked ends. **The set moved to 1.4.0-draft together** under DEC-014 section 10 (section 10.3). The engine version stays `1.0.8-draft`: no code computes events yet |
-| 1.5.0-draft | Section 11 added, 3 December 2026, as the transcription of DEC-031 under DEC-026. New definition: the band transition, what is published, and the delivery clock of SOW 2 Deliverable 3. **The set moved to 1.5.0-draft together** under DEC-014 section 10 (section 10.4). The engine version stays `1.0.8-draft`: no code computes transitions yet |
+| 1.5.0-draft | Section 11 added, 3 December 2026, as the transcription of DEC-031 under DEC-026. New definition: the band transition, what is published, and the delivery clock of SOW 2 Deliverable 3. **The set moved to 1.5.0-draft together** under DEC-014 section 10 (section 10.4). The engine version stays `1.0.8-draft`: no code computes transitions yet. **Aligned before ratification, 3 December 2026:** section 9 now says that a band change into or out of `CRITICAL` is also published as a transition, as section 11.2 and DEC-031 point 3 already said, and section 7 names the members the contract chose (DEC-003 section 17.6 point 2). Both sentences transcribe accepted records and change no definition, so the version does not move (DEC-014 section 10) |
