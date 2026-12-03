@@ -1,13 +1,14 @@
-# Fixture draft: the collapse timeline, the real USTRY series
+# Fixture: the collapse timeline, the real USTRY series
 
-**Status:** **DRAFT, UNVERIFIED.** Not a fixture and never read by code (P2-29). Al verifies
-every number by hand (DEC-026 section 2.2) and moves the file into the fixtures directory
-himself. Until both collapse fixtures are there, no marker code is written (DEC-030 section 5,
-and the ordering rule in `CLAUDE.md`).
+**Status:** **Verified by hand by Al on 3 December 2026** (DEC-026 section 2.2). Both events,
+both extents and both windows were recomputed from the readings table and the rules of `13`,
+without reading the worked steps first: 24 fields, **0 differences**. The record is
+`collapse-timeline-ustry-hand-verification.md`. With `collapse-timeline.md`, this is the second
+of the two series DEC-030 section 5 requires before marker code is written.
 **MethodologyVersion:** 1.4.0-draft (`docs/methodology/13-collapse-timeline.md`)
 **Source:** REAL. The stored readings of USTRY in the LOCAL store, read on 2 December 2026.
 This is the second fixture of DEC-030 point 10; the designed series is
-`testdata/fixtures-draft/collapse-timeline-draft.md`.
+`testdata/fixtures/collapse-timeline.md`.
 **Written by:** Claude, under DEC-026, on 3 December 2026 (Jakarta), from DEC-030 as accepted
 and amended (sections 4.1 and 4.7), DEC-003 sections 17.6 and 17.7, and `13` as drafted.
 

@@ -1,9 +1,19 @@
-# Fixture draft: the collapse timeline, designed series
+# Fixture: the collapse timeline, designed series
 
-**Status:** **DRAFT, UNVERIFIED.** Not a fixture and never read by code (P2-29). Al verifies
-every number by hand (DEC-026 section 2.2; Al chose this over DEC-029 on 3 December 2026) and
-moves the file to `testdata/fixtures/` himself. Until then no marker code is written (DEC-030
-section 5, and the ordering rule in `CLAUDE.md`).
+**Status:** **Verified by hand by Al on 3 December 2026** (DEC-026 section 2.2; Al chose this
+over DEC-029 on 3 December 2026). Every row of "Expected events" and "Expected windows" was
+recomputed from the input tables and the rules quoted below: 103 fields, **0 differences**.
+E2 to E9 and W1 to W4 were traced by Al; E1 was worked jointly with Claude as the teaching
+example. The record is `collapse-timeline-hand-verification.md`. Marker code may be written
+only once this file **and** the USTRY series (`collapse-timeline-ustry-draft.md`) are both in
+`testdata/fixtures/` (DEC-030 section 5, "before both exist", and the ordering rule in
+`CLAUDE.md`). Moving this file alone is not enough. The status line of the draft, verbatim: "DRAFT, UNVERIFIED. Not a fixture and
+never read by code (P2-29)."
+**Series D, verified by hand by Al on 3 December 2026, without an example.** Added after the
+verification above, at Al's instruction, because three rules were exercised only in E1, which
+Claude worked as the example. The input was written first; Al computed E10 from it alone, and
+Claude then wrote the expected values from the rule. Compared: 9 fields, **0 differences**.
+Al stated one assumption, that D1 to D12 are one whole series; that is this file's input.
 **MethodologyVersion:** 1.4.0-draft (`docs/methodology/13-collapse-timeline.md`)
 **Source:** SYNTHETIC. Every reading below is invented to exercise one rule. None is an
 on-chain reading. The ledgers are not real ledgers: they are `100000 + 12 × minutes` from
@@ -15,10 +25,11 @@ the windows, and the contract rules of DEC-003 section 17 as accepted on 2 Decem
 verifier list now records what is settled and where. Window W4 added the same day, after
 DEC-003 section 17.7. **Series A and B, and events E1 to E7, are unchanged**, so the example
 `HistoryCollapseTimeline` built from series A (DEC-003 17.2) does not move.
-**Size:** three series, 53 readings, where DEC-030 point 10 estimated one series of about 15.
+**Size:** three series of the first asset, 53 readings, and series D of a second asset (12 readings, added 3 December 2026), where DEC-030 point 10 estimated one series of about 15.
 DEC-030 section 1.1 records why.
 **The second fixture of DEC-030 point 10**, the real USTRY readings of 29 November to
-1 December 2026, is a separate file. It needs the local store running and is not drafted yet.
+1 December 2026, is a separate file: `collapse-timeline-ustry-draft.md`, drafted by Claude on
+3 December 2026 from the local store and not yet verified.
 
 **What this file is.** Three series of one synthetic asset, written so that every rule of `13`,
 and the window and gap rules of DEC-003 section 17, are exercised at least once, with the
@@ -148,6 +159,32 @@ series overlap. Interval is still minutes since the previous reading of series C
 | C8 | 109840 | 13:40 | LOW | 15 |
 | C9 | 110200 | 14:10 | CRITICAL | 30 |
 
+### Series D: a second synthetic asset, `data_source = horizon`, `methodology_version = vB`
+
+A different asset, so series D shares no series key with A, B or C, and no window below is
+tested against it. Added on 3 December 2026 to exercise, in a case Al computes without an
+example, the three rules that only E1 exercised: a non-CRITICAL band inside an event does not
+close it, a collapsed reading resets the run, and MEDIUM is clean. Ledgers follow the same
+synthetic rule, `100000 + 12 × minutes`. Two assets read at the same ledger is ordinary.
+
+| Reading | Ledger | Time | Band | Interval |
+|---|---:|---|---|---:|
+| D1 | 100000 | 00:00 | LOW | |
+| D2 | 100180 | 00:15 | CRITICAL | 15 |
+| D3 | 100360 | 00:30 | MEDIUM | 15 |
+| D4 | 100540 | 00:45 | HIGH | 15 |
+| D5 | 100720 | 01:00 | LOW | 15 |
+| D6 | 100900 | 01:15 | CRITICAL | 15 |
+| D7 | 101080 | 01:30 | MEDIUM | 15 |
+| D8 | 101260 | 01:45 | MEDIUM | 15 |
+| D9 | 101440 | 02:00 | HIGH | 15 |
+| D10 | 101620 | 02:15 | MEDIUM | 15 |
+| D11 | 101800 | 02:30 | LOW | 15 |
+| D12 | 101980 | 02:45 | LOW | 15 |
+
+Its expected event is E10 below. Al computed it from this table before the expected values
+were written.
+
 ---
 
 ## Expected events
@@ -163,9 +200,12 @@ series overlap. Interval is still minutes since the previous reading of series C
 | E7 | B | false | B12 110500 14:35 | B13 110680 14:50 | B13 110680 14:50 | B14 111040 15:20 | false | B17 16:50 | 1800 | false |
 | E8 | C | false | C2 108040 11:10 | C3 108940 12:25 | C3 108940 12:25 | C4 109120 12:40 | false | C8 13:40 | 900 | false |
 | E9 | C | false | C8 109840 13:40 | C9 110200 14:10 | absent | absent | true | absent | null | false |
+| E10 | D | false | D1 100000 00:00 | D2 100180 00:15 | D6 100900 01:15 | D7 101080 01:30 | false | D11 02:30 | 900 | false |
 
 Nine events: four in series A, three in series B, two in series C. No other reading opens an
 event.
+
+Series D, of the second asset, holds one event, E10. D12 opens nothing.
 
 ---
 
@@ -306,6 +346,28 @@ reports 4500 s and `longGap: true`. Under option b E8 would qualify at C7 (12:25
 event whose entry is the series' last reading. A function that starts the event at the entry's
 `afterLedger` reports 1800 s here.
 
+### E10: three clean bands inside an event, a reset, and MEDIUM counted
+
+- **D1** LOW, the first reading of series D. No event.
+- **D2** CRITICAL: E10 opens, not `openAtStart`. Entry `afterLedger` D1, `atLedger` D2.
+- **D3** MEDIUM, **D4** HIGH, **D5** LOW: all clean (`13` §2). Run `{D3, D4, D5}`, count 3,
+  span 30. The band has left CRITICAL for three readings and E10 is still open (`13` §5).
+- **D6** CRITICAL: the run ends at count 3 (`13` §5.4). E10 continues.
+- **D7** MEDIUM run `{D7}` count 1, **D8** MEDIUM count 2 span 15, **D9** HIGH count 3 span 30,
+  **D10** MEDIUM count 4 span 45: N is met, T is not.
+- **D11** LOW count 5, span 01:30 to 02:30 = 60 min. **E10 closes; it qualifies at D11.**
+- Exit marker: `afterLedger` D6, `atLedger` D7.
+- Inside E10 = D2 to D7: five intervals of 15 min. longestGap 900 s, not over G. D1→D2 is the
+  entry bracket, outside.
+- **D12** LOW, after the close: nothing opens.
+
+**What this case catches.** Each wrong reading of the three rules gives a different result
+here. A function that closes an event when the band leaves CRITICAL closes E10 at D3. One that
+does not reset the run at D6 counts D3, D4, D5, D7 and closes at D7 (span 00:30 to 01:30 = 60,
+count 4). One that treats MEDIUM as collapsed never reaches count 4 after D10 and reports E10
+as ongoing; one that treats HIGH as collapsed does the same after D9. Al computed this case
+without an example (header).
+
 ### Series C as a whole: the key of a series is both fields
 
 Series C shares series B's methodology version and overlaps it in time. Only its data source
@@ -384,8 +446,8 @@ are inclusive, which is the contract's to say.
 | Rule | Where |
 |---|---|
 | Entry on one collapsed reading | every event; E3, E4, E6, E7, E8 and E9 hold a single collapsed reading |
-| A non-CRITICAL band inside an event does not close it | E1 (A3 HIGH) |
-| A collapsed reading resets the run | E1 (A4) |
+| A non-CRITICAL band inside an event does not close it | E1 (A3 HIGH), E10 (D3 to D5) |
+| A collapsed reading resets the run | E1 (A4), E10 (D6) |
 | T measured across the clean readings only | E1, E3, E5, E8 (option b differs only in the qualifying reading, verifier item 2) |
 | N binding when T is already met | E6 (B10, B11), E7 (B16) |
 | The exit condition is tested on a series' last reading | E7 (B17) |
@@ -402,7 +464,7 @@ are inclusive, which is the contract's to say.
 | A methodology boundary ends a series | E4 and E5 |
 | A data source boundary ends a series | B and C, under one methodology version |
 | A series is keyed on asset, data source and methodology version together | C interleaved with B |
-| MEDIUM is clean | E1 (A7) |
+| MEDIUM is clean | E1 (A7), E10 (D3, D7, D8, D10) |
 | A window returns events by their possible extent, entry bracket included | W1 |
 | The extent ends at the exit's `atLedger`, not at the qualifying reading | W2 |
 | An `openAtStart` extent starts at the entry's `atLedger`; an ongoing one runs past it | W3 |
