@@ -22,8 +22,9 @@ Al's results were compared with the draft's "Expected events" (2 events, 9 field
 The Interval column was recomputed from the Time column for U90 to U123 (item 1 of the
 draft's "For the verifier"): **no difference.**
 
-Item 2 of "For the verifier", the SHA-256 of the extract against the local store:
-[AL: "checked, matches `78d17650…`" or "not checked"].
+Item 2 of "For the verifier", the SHA-256 of the extract against the local store: **not
+checked.** The input rows are taken as recorded by the draft; this verification covers the
+computation from them, not the extract itself.
 
 ## Events
 
@@ -55,7 +56,7 @@ Item 2 of "For the verifier", the SHA-256 of the extract against the local store
 | U30 | 21:26:27 | LOW | **closed** | U26 to U30 | 5 | 3601 |
 
 Al stated the rows U25, U29 and U30 in the session; the rows U26 to U28 were filled in by
-Claude from the times when this record was written, and Al checked them before committing it.
+Claude from the times when this record was written and are not part of the comparison above.
 
 - **Why not U29.** Count is 4 there, but the span is 21:11:27 − 20:26:26 = **2701 s**, short of
   T = 3600 s. The exit needs both conditions at once (`13` §5.3). At U30 the span is
