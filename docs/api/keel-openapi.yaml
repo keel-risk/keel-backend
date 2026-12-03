@@ -388,7 +388,7 @@ info:
   # mocks do not change. The notes above are dated records and keep their words,
   # "NOT SERVED YET" included. DEC-003 section 19 records it.
   #
-  # 1.16.0, 3 December 2026, PROPOSED. The code `INTERNAL` joins `Error.code`, and a
+  # 1.16.0, 3 December 2026, accepted by Al the same day. The code `INTERNAL` joins `Error.code`, and a
   # new response `InternalError` (500) is declared on every path that reads the store.
   # The server has sent `INTERNAL` on every storage failure since the handlers were
   # written, and the enum never held it, so a client validating against this file

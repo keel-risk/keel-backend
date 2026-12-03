@@ -1185,8 +1185,7 @@ or example value moved, so the mocks do not change.
 ## 20. What v1.16.0 proposes, 3 December 2026
 
 **Status:** PROPOSED by Claude on 3 December 2026, after Al agreed to the change in discussion
-the same day ("setuju"). Not yet accepted: the version note says PROPOSED until Al accepts the
-text below.
+the same day ("setuju"), and ACCEPTED by Al the same day (section 20.1).
 
 **What changed.** In `docs/api/keel-openapi.yaml`: `INTERNAL` joins the enum of `Error.code`,
 with a description saying it is always HTTP 500; a new response `InternalError` (500) with the
@@ -1215,3 +1214,11 @@ pair with no result yet do (handoff item 18, `internal/api/CLAUDE.md`), hides a 
 **For keel-mcp.** Its `KeelErrorCode` is generated from this file, so `npm run sync:contract`
 there picks `INTERNAL` up; until then it reports a 500 as `UNEXPECTED_RESPONSE`, which is
 honest and less specific.
+
+### 20.1 Accepted, 3 December 2026
+
+Al accepted 1.16.0 as written ("accept 1.16.0"). The contract's version note now says accepted.
+`INTERNAL` is in the enum, `InternalError` is declared on the seven paths, and
+`internal/api/errors_test.go` holds the code and HTTP 500 to each other with no exception left.
+No success example moved, so `docs/api/mocks/` does not change. keel-mcp picks the code up at
+its next `npm run sync:contract`.
