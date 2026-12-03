@@ -1222,3 +1222,9 @@ Al accepted 1.16.0 as written ("accept 1.16.0"). The contract's version note now
 `internal/api/errors_test.go` holds the code and HTTP 500 to each other with no exception left.
 No success example moved, so `docs/api/mocks/` does not change. keel-mcp picks the code up at
 its next `npm run sync:contract`.
+
+**Correction, 3 December 2026, after acceptance.** The paragraph "For keel-mcp" above is wrong in
+its second half. keel-mcp's `toApiError` passes the code of any Keel error body through as it is,
+so it already reported a 500 as `INTERNAL`, never as `UNEXPECTED_RESPONSE`; the contract change
+corrects its generated type, not its behaviour. Found while syncing keel-mcp to 1.16.0. The
+paragraph keeps its words because it is accepted text, and this note says what holds instead.
