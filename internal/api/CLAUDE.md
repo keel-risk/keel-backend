@@ -96,7 +96,9 @@ Three things to know before changing anything:
   tests; `errors_test.go` allows `INTERNAL` on a 500 and nowhere else, as a named
   exception to delete when the contract gains the code. The fix is a contract
   change under DEC-003, Al's to accept, not a handler quietly sending a code the
-  enum already holds.
+  enum already holds. **Contract 1.16.0 makes that change** (DEC-003 section 20):
+  `INTERNAL` joins the enum, `InternalError` (500) is declared on every path that
+  reads the store, and the exception in `errors_test.go` is gone.
 - **`X-Keel-Staleness-Seconds`** is implemented as the contract defines it,
   `computedAt` minus `ledgerClosedAt`, which is how far behind the ledger the data
   was when it was computed. That does not answer "how old is this now", which the

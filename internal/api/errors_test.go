@@ -53,11 +53,9 @@ func contractErrorCodes(t *testing.T) map[string]bool {
 	return nil
 }
 
-// knownGapInternal is the one code the API sends that the contract's enum does
-// not hold: every 500 says INTERNAL, and the contract defines no 500 response.
-// It is allowed here ONLY on a 500, so the gap cannot spread to another status,
-// and this exception is deleted when the contract gains the code.
-const knownGapInternal = "INTERNAL"
+// codeInternal is the code of every 500. The contract gained it in 1.16.0; until
+// then this test allowed it as a named exception, which is gone with the gap.
+const codeInternal = "INTERNAL"
 
 // checkErrorBody holds one response to the contract's Error schema: JSON, an
 // `error` object and nothing else at the top, a code from the enum, a message,
@@ -93,11 +91,12 @@ func checkErrorBody(t *testing.T, label string, rec *httptest.ResponseRecorder, 
 	if message == "" {
 		t.Errorf("%s: no message", label)
 	}
-	switch {
-	case codes[code]:
-	case code == knownGapInternal && rec.Code == http.StatusInternalServerError:
-	default:
+	if !codes[code] {
 		t.Errorf("%s: code %q (HTTP %d) is not in the contract's enum %v", label, code, rec.Code, sortedSet(codes))
+	}
+	// INTERNAL and HTTP 500 go together, both ways (contract 1.16.0).
+	if (code == codeInternal) != (rec.Code == http.StatusInternalServerError) {
+		t.Errorf("%s: code %s with HTTP %d; INTERNAL is the code of a 500 and of nothing else", label, code, rec.Code)
 	}
 	return code
 }
@@ -193,7 +192,9 @@ func TestEveryStorageFailureIsA500ThatLeaksNothing(t *testing.T) {
 			t.Errorf("%s: status = %d, want 500: %s", path, rec.Code, rec.Body.String())
 			continue
 		}
-		checkErrorBody(t, path, rec, codes)
+		if code := checkErrorBody(t, path, rec, codes); code != codeInternal {
+			t.Errorf("%s: code = %s, want %s", path, code, codeInternal)
+		}
 		if body := rec.Body.String(); strings.Contains(body, "relation") || strings.Contains(body, "10.0.0.5") {
 			t.Errorf("%s: the storage error reached the client: %s", path, body)
 		}

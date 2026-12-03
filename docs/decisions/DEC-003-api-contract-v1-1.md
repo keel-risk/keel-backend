@@ -1181,3 +1181,50 @@ example value moves, and a response that validated against 1.15.0 still validate
 
 Al accepted 1.15.1 as written. The contract's version note now says accepted. No schema, field
 or example value moved, so the mocks do not change.
+
+## 20. What v1.16.0 proposes, 3 December 2026
+
+**Status:** PROPOSED by Claude on 3 December 2026, after Al agreed to the change in discussion
+the same day ("setuju"), and ACCEPTED by Al the same day (section 20.1).
+
+**What changed.** In `docs/api/keel-openapi.yaml`: `INTERNAL` joins the enum of `Error.code`,
+with a description saying it is always HTTP 500; a new response `InternalError` (500) with the
+body the server sends; and `'500': InternalError` on the seven paths that read the store:
+`/health`, `/assets`, `/exposures`, `/feed.atom`, `/stream`, `/asset/{assetId}/depth` and
+`/asset/{assetId}/history`. `/methodology` reads nothing and gets none.
+
+**Why.** The server has answered every storage failure with `INTERNAL` since the handlers were
+written (`fail` in `internal/api/api.go`, and the two `apiError`s in `assetid.go` and
+`signals.go`). The enum never held it and the contract declared no 500, so a client that
+validates responses against this file rejected exactly the response that tells it the failure
+is Keel's. The Week 4 regression tests found it (`internal/api/errors_test.go`), which read the
+enum from this file; they allowed `INTERNAL` on a 500 only, as a named exception, until this
+change, and now hold the code and the status to each other both ways.
+
+**Why a minor.** An enum value is added. A response that validated against 1.15.1 still
+validates, but a client that switches exhaustively on `code` has one more case to handle, which
+is how 1.3.0 added `PRICE_SOURCE_CONFLICT` and `offers-implied` to their enums (section 9). `docs/api/mocks/` does not change: the
+generator writes the success examples, and no success example moved.
+
+**Rejected.** Sending an existing code on a 500. None means "Keel failed": `HISTORICAL_UNAVAILABLE`
+is the nearest and says the historical path is down, which a client would read as "use the live
+path", wrong for a store that is unreachable for both. Borrowing a code, as the ambiguous quote and the
+pair with no result yet do (handoff item 18, `internal/api/CLAUDE.md`), hides a server failure as a statement about the request.
+
+**For keel-mcp.** Its `KeelErrorCode` is generated from this file, so `npm run sync:contract`
+there picks `INTERNAL` up; until then it reports a 500 as `UNEXPECTED_RESPONSE`, which is
+honest and less specific.
+
+### 20.1 Accepted, 3 December 2026
+
+Al accepted 1.16.0 as written ("accept 1.16.0"). The contract's version note now says accepted.
+`INTERNAL` is in the enum, `InternalError` is declared on the seven paths, and
+`internal/api/errors_test.go` holds the code and HTTP 500 to each other with no exception left.
+No success example moved, so `docs/api/mocks/` does not change. keel-mcp picks the code up at
+its next `npm run sync:contract`.
+
+**Correction, 3 December 2026, after acceptance.** The paragraph "For keel-mcp" above is wrong in
+its second half. keel-mcp's `toApiError` passes the code of any Keel error body through as it is,
+so it already reported a 500 as `INTERNAL`, never as `UNEXPECTED_RESPONSE`; the contract change
+corrects its generated type, not its behaviour. Found while syncing keel-mcp to 1.16.0. The
+paragraph keeps its words because it is accepted text, and this note says what holds instead.
