@@ -1155,7 +1155,7 @@ change.
 
 ## 19. What v1.15.1 proposes, 3 December 2026
 
-**Status:** PROPOSED by Claude on 3 December 2026. Awaiting Al's acceptance.
+**Status:** PROPOSED by Claude on 3 December 2026, ACCEPTED by Al the same day (section 19.1).
 
 **What changed.** Text only, in three places of `docs/api/keel-openapi.yaml`: the version note,
 and the descriptions of the examples `HistoryCollapseTimeline` and `SignalTransition`. Both
@@ -1176,3 +1176,8 @@ example value moves, and a response that validated against 1.15.0 still validate
 
 **Rejected.** Editing the 1.14.0 note in place. It would read as though the handler existed when
 1.14.0 was accepted, which is the kind of quiet rewrite this record keeps out.
+
+### 19.1 Accepted, 3 December 2026
+
+Al accepted 1.15.1 as written. The contract's version note now says accepted. No schema, field
+or example value moved, so the mocks do not change.

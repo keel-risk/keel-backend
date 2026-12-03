@@ -379,7 +379,7 @@ info:
   # paths and schemas are added; nothing existing moves. NOT SERVED YET. DEC-003
   # section 18 records it, and its section 18.6 the owner's acceptance.
   #
-  # 1.15.1, 3 December 2026, PROPOSED. Text only. `/history` now sends `collapseEvents`
+  # 1.15.1, 3 December 2026, accepted by Al the same day. Text only. `/history` now sends `collapseEvents`
   # and `collapseRule`: the marker code exists, checked against both collapse fixtures
   # after Al verified them by hand and moved them into `testdata/fixtures/`. The
   # descriptions of `HistoryCollapseTimeline` and `SignalTransition` named the draft
