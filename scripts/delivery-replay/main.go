@@ -161,8 +161,8 @@ type item struct {
 	id       string
 }
 
-// replayReader is the store as the API sees it during the replay. Only the two reads
-// the feed and the stream make are implemented; the embedded nil Reader makes any
+// replayReader is the store as the API sees it during the replay. Only the read the
+// stream makes is implemented; the embedded nil Reader makes any
 // other call panic, which would mean the replay exercised a path it does not claim to.
 type replayReader struct {
 	api.Reader
@@ -184,12 +184,6 @@ func (r *replayReader) Transitions(_ context.Context, since time.Time, _ string)
 		return out[i].Later.LedgerClosedAt.Before(out[j].Later.LedgerClosedAt)
 	})
 	return out, nil
-}
-
-// CollapseSeries answers that nothing was ever CRITICAL: the 900 second target is
-// stated for transitions (contract, SignalEvent), and the replay measures those only.
-func (r *replayReader) CollapseSeries(context.Context, string) ([]store.SignalSeries, error) {
-	return nil, nil
 }
 
 // ---------------------------------------------------------------- the client
