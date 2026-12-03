@@ -27,7 +27,7 @@ adds what it records after this date.
 | Export | `raw/transitions-sprint.csv`, 256 rows, SHA-256 `77281b78d1515bd712d129681f67fa63b92bf5ebc4c2d678562df7f621dd577a` |
 | How it was made | by Al on the host, 3 December 2026 around 12:45 UTC: `scripts/delivery-replay/export.sql` (store.Transitions over the sprint, `BEGIN READ ONLY`) piped into `psql` in `keel-prod-postgres`. Unedited |
 | Checked against | `GET /v1/feed.atom` on production, 3 December 2026 about 11:10 UTC: all 116 transitions the feed held (26 November to 3 December) are in the export with the same ledgers, bands, close and computed times and flags, 0 differences. The export's 4 later rows postdate that fetch |
-| Replay | `scripts/delivery-replay` at commit `90615525` (branch `docs/delivery-replay-sprint`): `internal/api` as `keel serve` runs it, behind an in-memory store that holds each transition back for its recorded storage delay. Its README says what is real and what is replayed |
+| Replay | `scripts/delivery-replay`: `internal/api` as `keel serve` runs it, behind an in-memory store that holds each transition back for its recorded storage delay. Its README says what is real and what is replayed. The runs record `repositoryHead` `be82f869` (the 0 s run) and `90615525` (the 9 s and 15 s runs). `90615525` was a local commit, rebased before it was pushed onto `main` after PR #23 (the revert of the collapse kinds), and is `6a9a7226` on this branch; the rebase removed only the replay's `CollapseSeries` stub, which the stream no longer calls, so the code that ran is otherwise the code here |
 | Live | `/srv/app/keel/delivery-log/log/2026-12-03.jsonl` on the host, read by Al: five lines, each `"resumed":false` and `"withinTarget":true`; `connections.jsonl` holds one `connected` line at 10:33:57.255Z and nothing after, so the log was connected throughout (`summarize.py`: 8386 s of 8386 s) |
 
 ## The three replay runs, and why the middle one is the result
@@ -52,7 +52,7 @@ The target holds with about 860 s to spare. What is thin is the hub: its read ta
 measured cold and must finish within 10 s, or that poll emits nothing and the transition waits for
 the next one. The live log shows polls succeeding (five deliveries, one of them two polls late at
 40.9 s), most likely because the read repeated every 15 s is served from cache. The read, the
-timeout and the collapse read that was held back for the same reason (`revert/collapse-signals-until-indexed`)
+timeout and the collapse read that was held back for the same reason (PR #23 reverted PR #17)
 are one piece of work: a covering index and a rewritten query, measured on data of production's
 size before they reach the host.
 
