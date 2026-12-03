@@ -1,6 +1,6 @@
 # Runbook: reading the Blend v2 pools (`keel blend`)
 
-**Status:** DRAFT. Claude wrote it; Al reviews and applies the scheduling half.
+**Status:** REVIEWED by Al, 3 December 2026. Claude wrote it.
 **Date:** 24 November 2026, sections 7 and 9 updated 1 December 2026, sections 6 and 8 on 3 December 2026
 **For:** SOW 2, Deliverable 1, evidence item "the ingestion runbook".
 **Zone:** `scripts/` (GREEN). Same split as `scripts/deploy/`: Claude prepares, Al applies. Nothing
