@@ -1971,3 +1971,77 @@ pass has not stored yet or has failed: read its log before anything else.
 **What it does not prove.** That the dashboard shows exposure: that is keel-frontend pull
 request #15, and it reads the API this section deploys. And that a redeploy keeps working,
 until the second tag goes through the same path.
+
+## 13. What the host actually runs, and when a deploy may go, 3 December 2026
+
+Written after a morning in which both of these were assumed wrongly from this repository.
+
+### 13.1 nginx loads `sites-available/keels.app`, not this directory's file
+
+Section 3.8 installs `nginx-keel.conf` as `/etc/nginx/sites-available/keel`. **The box does not
+run that file.** `sites-enabled/keels.app` links to `/etc/nginx/sites-available/keels.app`, a
+server block Al wrote by hand on 11 September 2026, beside the box's other sites (`default`,
+`kailopay-api`, `naralabs.io`). So `nginx-keel.conf` is the reference this repository keeps,
+and a change to it reaches production only when the same lines are added to `keels.app` by
+hand. A reload after editing the checkout changes nothing, which is how the request limit read
+as applied on 3 December while every request still answered 200.
+
+The request limit of decision sheet F1 went into `keels.app` by hand on 3 December 2026: the
+`map` on `CF-Connecting-IP`, `limit_req_zone ... rate=60r/m`, `limit_req ... burst=30 nodelay`
+and the `@keel_rate_limited` location. Verified from outside the same day: 45 parallel requests
+to `/v1/health` gave 31 of 200 and 14 of 429 with the contract's `RATE_LIMITED` body and
+`Retry-After: 60`, and 200 again 20 seconds later.
+
+Two lines of `keels.app` differ from `nginx-keel.conf` and are Al's to align: it has
+`proxy_read_timeout 60s` where this file has 65 (one second past the API's own 60 second
+WriteTimeout, so the API's timeout fires first), and no `proxy_http_version 1.1`.
+
+To see what nginx actually loaded, rather than what a file says:
+
+```bash
+sudo nginx -T 2>/dev/null | grep -nE "limit_req|keel_client|keel_rate_limited|proxy_read_timeout"
+ls -l /etc/nginx/sites-enabled/
+```
+
+Back up `keels.app` outside `sites-enabled/` before an edit (`/root/`), because nginx includes
+every file in that directory and a stray copy there is loaded too.
+
+### 13.2 A deploy waits for the holder and trade passes, not for a fixed interval
+
+Every deploy recreates every container. What that interrupts:
+
+| Service | On restart | So |
+|---|---|---|
+| `keel-holders` | starts a pass at once, assets in order, then repeats every 24 hours from the START. A pass takes hours, mostly waiting on the request budget (section 3.6a) | a deploy during a pass leaves the later assets unrefreshed. Their holder figures age out after 48 hours, so it matters when deploys keep cutting passes short |
+| `keel-trades` | its daily pass is pinned to 00:05 UTC (section 3.6b), and a pair read earlier that day is skipped | a deploy during the pass after 00:05 cuts it short |
+| `keel-serve` | down for seconds | stream clients reconnect and resume with `Last-Event-ID` |
+
+So the rule is **neither pass is running**, checked on the host just before tagging:
+
+```bash
+docker logs --since 16h keel-prod-holders 2>&1 | grep "pass:" | tail -1
+docker logs --since 16h keel-prod-trades 2>&1 | grep "pass:" | tail -1
+```
+
+Both must show a `pass:` line later than the container's start (`docker ps` gives its age), and
+the time must be before 00:05 UTC. A blank result can also mean a wrong container name or no
+permission on the Docker socket, so read `docker logs ... | tail -5` unfiltered when it is blank.
+A rule of "24 hours since the last deploy", given in conversation on 2 December, was stricter
+than this and is replaced by it.
+
+### 13.3 A tag name is used once, and is pushed by name
+
+`v0.3.0-production` was created on 2 December beside `v0.2.0-production` on the same commit,
+its run cancelled and the tag deleted from the remote. A local copy survived, reached the
+remote again on 3 December 2026, and its deploy run (`47047045752`, 06:02 UTC) redeployed
+`06da1e8e` and restarted every container. Nothing changed in the code, but a holder pass was cut
+and started again. So `v0.3.0-production` now names `06da1e8e`, and the next deploy takes a new
+name. Push one tag by name, never with `--tags` or `--follow-tags`, and delete a local tag
+whose remote copy was deleted:
+
+```bash
+git fetch origin
+git tag v0.4.0-production origin/main
+git push origin v0.4.0-production
+git tag -d v0.3.0-production   # the local copy only
+```
