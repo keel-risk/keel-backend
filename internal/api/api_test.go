@@ -123,6 +123,21 @@ func (f *fakeReader) MetricsHistory(_ context.Context, assetID int, from, to uin
 	return out, nil
 }
 
+// SeriesBands is the whole series the collapse events are computed over: every
+// row of the asset under the source, whatever the window.
+func (f *fakeReader) SeriesBands(_ context.Context, assetID int, _ string, source domain.DataSource) ([]domain.SeriesReading, error) {
+	if f.err != nil {
+		return nil, f.err
+	}
+	var out []domain.SeriesReading
+	for _, m := range f.history[assetID] {
+		if m.Risk.DataSource == source {
+			out = append(out, domain.SeriesReading{LedgerSeq: m.Risk.LedgerSeq, LedgerClosedAt: m.Risk.LedgerClosedAt, Band: m.Risk.Band})
+		}
+	}
+	return out, nil
+}
+
 // MetricsHistoryLatest is the windowless read: the newest rows for one source,
 // ascending, whatever ledger they sit at. The fake honors the limit from the
 // NEWEST end, which is the property the real query's DESC ... LIMIT gives and the

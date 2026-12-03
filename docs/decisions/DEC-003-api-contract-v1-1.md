@@ -1152,3 +1152,32 @@ on collapse exits, so DEC-031 is not amended. The contract's version note and th
 descriptions now say accepted. No schema, field or example value moved, so the mocks do not
 change.
 - keel-mcp's `get_band_transitions` returns the feed's events as JSON, unchanged.
+
+## 19. What v1.15.1 proposes, 3 December 2026
+
+**Status:** PROPOSED by Claude on 3 December 2026, ACCEPTED by Al the same day (section 19.1).
+
+**What changed.** Text only, in three places of `docs/api/keel-openapi.yaml`: the version note,
+and the descriptions of the examples `HistoryCollapseTimeline` and `SignalTransition`. Both
+descriptions named `testdata/fixtures-draft/` paths that no longer hold their files, because Al
+verified both collapse fixtures by hand on 3 December 2026 and moved them into
+`testdata/fixtures/` (pull request #12), and the first still called its source unverified.
+
+**Why now.** `/history` sends `collapseEvents` and `collapseRule` from this change on. The
+marker code is `domain.CollapseEvents`; `internal/conformance` checks it against the tables of
+both fixtures, read from the files at test time, and `internal/api` checks that `/history`
+returns the four events of `HistoryCollapseTimeline` for its points, member for member. So the
+note "NOT SERVED YET" under 1.14.0 stopped being true. It is a dated record and keeps its words;
+the version note of 1.15.1 says what changed instead.
+
+**Why a patch.** The reasoning of section 15: no schema, field, enum or generated type moves, no
+example value moves, and a response that validated against 1.15.0 still validates.
+`docs/api/mocks/` does not change.
+
+**Rejected.** Editing the 1.14.0 note in place. It would read as though the handler existed when
+1.14.0 was accepted, which is the kind of quiet rewrite this record keeps out.
+
+### 19.1 Accepted, 3 December 2026
+
+Al accepted 1.15.1 as written. The contract's version note now says accepted. No schema, field
+or example value moved, so the mocks do not change.
