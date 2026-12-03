@@ -59,6 +59,7 @@ type Reader interface {
 	LastRun(ctx context.Context, kind store.RunKind) (store.Run, error)
 	LatestBlendPoolReadings(ctx context.Context, methodologyVersion string) ([]store.BlendPoolReading, error)
 	Transitions(ctx context.Context, since time.Time, methodologyVersion string) ([]store.Transition, error)
+	SeriesBands(ctx context.Context, assetID int, methodologyVersion string, source domain.DataSource) ([]domain.SeriesReading, error)
 }
 
 // Config is the whole of the server's configuration.
@@ -583,6 +584,25 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 			from, to = uint64(rows[0].Risk.LedgerSeq), uint64(rows[len(rows)-1].Risk.LedgerSeq)
 		}
 	}
+	// COLLAPSE EVENTS ARE COMPUTED ON THE WHOLE SERIES, never on the rows above:
+	// those are bucketed, and a window would make an event that began before it
+	// read as open at the start (13-collapse-timeline.md section 9). The events
+	// returned are the ones whose possible extent overlaps from to to, so their
+	// brackets may name ledgers outside the window and outside points.
+	series, err := s.cfg.Reader.SeriesBands(ctx, pair.ID, "", source)
+	if err != nil {
+		s.fail(w, "history collapse series", err)
+		return
+	}
+	events := []collapseEventJSON{}
+	if len(rows) > 0 || windowed {
+		for _, e := range domain.CollapseEvents(series, domain.DefaultCollapseRule) {
+			if e.Overlaps(uint32(from), uint32(to)) {
+				events = append(events, collapseEvent(e))
+			}
+		}
+	}
+
 	out := historyJSON{
 		Asset:              asset(pair.Base),
 		Quote:              asset(pair.Quote),
@@ -594,9 +614,11 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 		// It used to be read off the last row, so an empty range reported a
 		// default and a mixed range reported whichever source happened to sort
 		// last. Both are labels the series could not support.
-		DataSource: string(source),
-		Gaps:       gaps,
-		Points:     points,
+		DataSource:     string(source),
+		Gaps:           gaps,
+		Points:         points,
+		CollapseRule:   collapseRule(domain.DefaultCollapseRule),
+		CollapseEvents: events,
 	}
 	s.writeJSON(w, http.StatusOK, out)
 }

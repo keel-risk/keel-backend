@@ -416,15 +416,88 @@ type historyGapJSON struct {
 }
 
 type historyJSON struct {
-	Asset              assetJSON          `json:"asset"`
-	Quote              assetJSON          `json:"quote"`
-	From               uint32             `json:"from"`
-	To                 uint32             `json:"to"`
-	Resolution         string             `json:"resolution"`
-	MethodologyVersion string             `json:"methodologyVersion"`
-	DataSource         string             `json:"dataSource"`
-	Gaps               []historyGapJSON   `json:"gaps"`
-	Points             []historyPointJSON `json:"points"`
+	Asset              assetJSON           `json:"asset"`
+	Quote              assetJSON           `json:"quote"`
+	From               uint32              `json:"from"`
+	To                 uint32              `json:"to"`
+	Resolution         string              `json:"resolution"`
+	MethodologyVersion string              `json:"methodologyVersion"`
+	DataSource         string              `json:"dataSource"`
+	Gaps               []historyGapJSON    `json:"gaps"`
+	Points             []historyPointJSON  `json:"points"`
+	CollapseRule       collapseRuleJSON    `json:"collapseRule"`
+	CollapseEvents     []collapseEventJSON `json:"collapseEvents"`
+}
+
+// ---------------------------------------------------------------- collapse events
+
+// The wire form of domain.CollapseEvent, contract 1.14.0 (DEC-003 section 17).
+// Every member is always present; an absent bracket end, exit or gap is null,
+// never omitted, so a consumer tells "none" from "not sent".
+
+type collapseRuleJSON struct {
+	MinCleanReadings    int    `json:"minCleanReadings"`
+	MinCleanSpanSeconds int64  `json:"minCleanSpanSeconds"`
+	LongGapSeconds      int64  `json:"longGapSeconds"`
+	Definition          string `json:"definition"`
+}
+
+type collapseMarkerJSON struct {
+	AfterLedgerSeq      *uint32    `json:"afterLedgerSeq"`
+	AfterLedgerClosedAt *time.Time `json:"afterLedgerClosedAt"`
+	AtLedgerSeq         uint32     `json:"atLedgerSeq"`
+	AtLedgerClosedAt    time.Time  `json:"atLedgerClosedAt"`
+}
+
+type collapseEventJSON struct {
+	OpenAtStart                 bool                `json:"openAtStart"`
+	Ongoing                     bool                `json:"ongoing"`
+	Entry                       collapseMarkerJSON  `json:"entry"`
+	Exit                        *collapseMarkerJSON `json:"exit"`
+	ExitQualifiedLedgerSeq      *uint32             `json:"exitQualifiedLedgerSeq"`
+	ExitQualifiedLedgerClosedAt *time.Time          `json:"exitQualifiedLedgerClosedAt"`
+	LongestGapSeconds           *int64              `json:"longestGapSeconds"`
+	LongGap                     bool                `json:"longGap"`
+}
+
+func collapseRule(r domain.CollapseRule) collapseRuleJSON {
+	return collapseRuleJSON{
+		MinCleanReadings:    r.MinCleanReadings,
+		MinCleanSpanSeconds: int64(r.MinCleanSpan / time.Second),
+		LongGapSeconds:      int64(r.LongGap / time.Second),
+		Definition:          domain.CollapseDefinition,
+	}
+}
+
+func collapseMarker(m domain.CollapseMarker) collapseMarkerJSON {
+	out := collapseMarkerJSON{AtLedgerSeq: m.At.LedgerSeq, AtLedgerClosedAt: m.At.LedgerClosedAt.UTC()}
+	if m.After != nil {
+		seq, at := m.After.LedgerSeq, m.After.LedgerClosedAt.UTC()
+		out.AfterLedgerSeq, out.AfterLedgerClosedAt = &seq, &at
+	}
+	return out
+}
+
+func collapseEvent(e domain.CollapseEvent) collapseEventJSON {
+	out := collapseEventJSON{
+		OpenAtStart: e.OpenAtStart,
+		Ongoing:     e.Ongoing,
+		Entry:       collapseMarker(e.Entry),
+		LongGap:     e.LongGapInside,
+	}
+	if e.Exit != nil {
+		exit := collapseMarker(*e.Exit)
+		out.Exit = &exit
+	}
+	if e.ExitQualified != nil {
+		seq, at := e.ExitQualified.LedgerSeq, e.ExitQualified.LedgerClosedAt.UTC()
+		out.ExitQualifiedLedgerSeq, out.ExitQualifiedLedgerClosedAt = &seq, &at
+	}
+	if e.LongestGap != nil {
+		sec := int64(*e.LongestGap / time.Second)
+		out.LongestGapSeconds = &sec
+	}
+	return out
 }
 
 func historyPoint(m store.Metric) historyPointJSON {
