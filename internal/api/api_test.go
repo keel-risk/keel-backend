@@ -46,6 +46,64 @@ type fakeReader struct {
 	gotSource domain.DataSource
 
 	transitions []store.Transition
+
+	// collapseSeries are the horizon series HorizonSeriesAfter and SignalReadings
+	// answer from. seriesAfter records the marks of every HorizonSeriesAfter call,
+	// and signalErr fails SignalReadings alone.
+	collapseSeries []fakeSeries
+	seriesAfter    []map[int]uint32
+	signalReads    int
+	signalErr      error
+}
+
+// fakeSeries is one horizon series as the store holds it: every reading with the
+// computedAt and flags SignalReadings returns.
+type fakeSeries struct {
+	asset    store.Asset
+	readings []store.SignalReading
+}
+
+func (f *fakeReader) HorizonSeriesAfter(_ context.Context, _ string, after map[int]uint32) ([]store.SeriesTail, error) {
+	marks := map[int]uint32{}
+	for k, v := range after {
+		marks[k] = v
+	}
+	f.seriesAfter = append(f.seriesAfter, marks)
+	if f.err != nil {
+		return nil, f.err
+	}
+	var out []store.SeriesTail
+	for _, s := range f.collapseSeries {
+		mark, has := after[s.asset.ID]
+		tail := store.SeriesTail{Asset: s.asset}
+		for _, r := range s.readings {
+			if !has || r.LedgerSeq > mark {
+				tail.Readings = append(tail.Readings, domain.SeriesReading{LedgerSeq: r.LedgerSeq, LedgerClosedAt: r.LedgerClosedAt, Band: r.Band})
+			}
+		}
+		if len(tail.Readings) > 0 {
+			out = append(out, tail)
+		}
+	}
+	return out, nil
+}
+
+func (f *fakeReader) SignalReadings(_ context.Context, _ string, keys []store.SeriesKey) (map[store.SeriesKey]store.SignalReading, error) {
+	f.signalReads++
+	if f.signalErr != nil {
+		return nil, f.signalErr
+	}
+	out := map[store.SeriesKey]store.SignalReading{}
+	for _, k := range keys {
+		for _, s := range f.collapseSeries {
+			for _, r := range s.readings {
+				if s.asset.ID == k.AssetID && r.LedgerSeq == k.LedgerSeq {
+					out[k] = r
+				}
+			}
+		}
+	}
+	return out, f.err
 }
 
 func (f *fakeReader) Transitions(_ context.Context, since time.Time, _ string) ([]store.Transition, error) {

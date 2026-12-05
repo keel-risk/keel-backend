@@ -186,6 +186,18 @@ func (r *replayReader) Transitions(_ context.Context, since time.Time, _ string)
 	return out, nil
 }
 
+// HorizonSeriesAfter answers that no series holds a reading, so the replay
+// publishes transitions only: the collapse kinds are computed from the series in
+// the store, and the transitions this replay measures do not need them.
+func (r *replayReader) HorizonSeriesAfter(context.Context, string, map[int]uint32) ([]store.SeriesTail, error) {
+	return nil, nil
+}
+
+// SignalReadings is never reached, because no series holds a reading.
+func (r *replayReader) SignalReadings(context.Context, string, []store.SeriesKey) (map[store.SeriesKey]store.SignalReading, error) {
+	return map[store.SeriesKey]store.SignalReading{}, nil
+}
+
 // ---------------------------------------------------------------- the client
 
 type received struct {

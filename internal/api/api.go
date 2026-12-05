@@ -60,6 +60,8 @@ type Reader interface {
 	LatestBlendPoolReadings(ctx context.Context, methodologyVersion string) ([]store.BlendPoolReading, error)
 	Transitions(ctx context.Context, since time.Time, methodologyVersion string) ([]store.Transition, error)
 	SeriesBands(ctx context.Context, assetID int, methodologyVersion string, source domain.DataSource) ([]domain.SeriesReading, error)
+	HorizonSeriesAfter(ctx context.Context, methodologyVersion string, after map[int]uint32) ([]store.SeriesTail, error)
+	SignalReadings(ctx context.Context, methodologyVersion string, keys []store.SeriesKey) (map[store.SeriesKey]store.SignalReading, error)
 }
 
 // Config is the whole of the server's configuration.
@@ -110,6 +112,10 @@ type Server struct {
 	origins []string
 	// signals is the one store poller behind every open GET /stream.
 	signals *signalHub
+	// collapses holds every published series in memory and reads only what it
+	// has not seen, so the feed and the stream share one small read per
+	// signalPollInterval (collapse_signals.go).
+	collapses collapseTracker
 }
 
 // BasePath is the prefix every route carries. The contract's server URLs end in
