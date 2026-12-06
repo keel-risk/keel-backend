@@ -1,0 +1,39 @@
+{
+ "asset": "RCW:GCEDS7HGAF5OEPC6BRY42OOZF5IKLFNDGVQJ5AG767K6TNBWY26CFYXG",
+ "quote": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+ "windows": [
+  {
+   "from": 64302276,
+   "to": 65857475,
+   "points": 22,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": []
+  },
+  {
+   "from": 62747076,
+   "to": 64302275,
+   "points": 0,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": []
+  },
+  {
+   "from": 61191876,
+   "to": 62747075,
+   "points": 0,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": []
+  },
+  {
+   "from": 60000000,
+   "to": 61191875,
+   "points": 0,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": []
+  }
+ ],
+ "earliestPoint": 64385484
+}

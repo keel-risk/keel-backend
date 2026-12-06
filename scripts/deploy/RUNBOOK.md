@@ -486,6 +486,39 @@ ls migrations/
 
 If the newest file in `migrations/` is not in that table, migrate first.
 
+**THE CHECKOUT ON THE BOX IS THE DEPLOY JOB'S, AND A MIGRATION THAT ARRIVES WITH A RELEASE
+NEEDS ITS FILE THERE FIRST.** The job leaves `$KEEL_DIR` detached at the deployed commit, so the
+new file under `migrations/` is not on disk until the job runs, and the job never migrates.
+Bring the file in AS THE USER THAT OWNS THE CHECKOUT, which on this host is `keel-deployer`:
+
+```bash
+cd "$KEEL_DIR"
+SHA=<the full commit the release tag will point at>
+sudo -u keel-deployer git fetch --depth 1 origin "$SHA"
+sudo -u keel-deployer git checkout --detach "$SHA"
+sudo env COMPOSE_FILE=docker-compose.prod.yml bash scripts/migrate.sh   # just after a scan round
+```
+
+Then tag. The checkout touches files only; no container restarts and `.env` still names the old
+image, so the running binary does not change until the job runs.
+
+**`sudo git` HERE BROKE A DEPLOY, 5 December 2026.** The fetch was run as `root`, so the objects
+it wrote under `.git/objects` and `.git/refs/remotes/origin/main` were owned by `root:root`.
+The deploy job, which runs as `keel-deployer`, then failed at its own fetch with `insufficient
+permission for adding an object to repository database .git/objects` (run `47498155233`,
+attempt 1). Nothing was changed: the job stops before `.env` and before any container. The
+repair, before re-running only the failed job (`gh run rerun <id> --failed`):
+
+```bash
+sudo chown -R keel-deployer:keel-deployer "$KEEL_DIR"/.git
+sudo find "$KEEL_DIR" -not -user keel-deployer | head    # must print nothing
+```
+
+**AND `sudo` DROPS `COMPOSE_FILE`** unless it is passed through `env` as above. Without it
+`migrate.sh` reads the development `docker-compose.yml`, whose `postgres` is a different
+container. On this host that container is only `Created`, so the script stops with "not
+reachable" rather than migrating the wrong database, which is luck rather than design.
+
 **`scripts/migrate.sh` and nothing else.** Its own header states the rule: a
 migration applied from two places is a migration nobody can say ran. It holds
 the ordering, the exactly-once bookkeeping in `schema_migrations`, and the
@@ -707,6 +740,22 @@ one window (`horizon.Config.WaitOnBudget`). The 36 hour bound above became 48
 because a 17 hour pass reaches some pairs after noon, when a 36 hour bound would
 already have expired their previous reading. The paragraphs above describe the
 cadence as it was on 22 September and are kept as the history.
+
+**A PASS CAN SAY NOTHING FOR AN HOUR AND BE WORKING, found 5 December 2026.** The
+trade client waits for its budget silently: `WaitOnBudget` blocks each request
+until a slot frees and logs nothing, where the holder pass prints a `wait` line.
+A pair gets its one log line only when its walk ends. So a large pair reads as a
+hang: on 5 December the last line was `store VAQM` at 07:10:58 and the next was
+`store VELO` at 08:08:07, 621 pages later, 57 minutes of silence with nothing
+wrong. Two checks tell a wait from a hang without touching the container:
+
+```bash
+docker logs --since 40h keel-prod-trades 2>&1 | grep "pass:"   # how long a pass takes; about 12 h on 3 and 4 December
+docker stats --no-stream keel-prod-trades                       # twice, a minute apart; NET I/O grows while it walks
+```
+
+Silence longer than the largest remaining pair could explain, with NET I/O flat, is
+a hang, and `docker logs --tail 20 keel-prod-trades` is where to start.
 
 ### 3.7 First boot
 
@@ -2013,7 +2062,7 @@ Every deploy recreates every container. What that interrupts:
 | Service | On restart | So |
 |---|---|---|
 | `keel-holders` | starts a pass at once, assets in order, then repeats every 24 hours from the START. A pass takes hours, mostly waiting on the request budget (section 3.6a) | a deploy during a pass leaves the later assets unrefreshed. Their holder figures age out after 48 hours, so it matters when deploys keep cutting passes short |
-| `keel-trades` | its daily pass is pinned to 00:05 UTC (section 3.6b), and a pair read earlier that day is skipped | a deploy during the pass after 00:05 cuts it short |
+| `keel-trades` | runs a pass at once under the same day's anchor, and skips every pair already read that day with a `have ... read earlier today` line (`cmd/keel/trades.go`, `tradesPass`); later passes stay pinned to 00:05 UTC (section 3.6b) | a deploy during the pass costs the pair being walked, which is walked again from its first page, and nothing else. **CORRECTED 6 December 2026**: this cell read "cuts it short" until then, which was never what the code did. Proven on production on 5 December: the v0.4.0 deploy restarted the container mid-pass, and that day's pass ended `pass: 5 ok, 1 failed; anchor 2026-12-05; ... 79 already read today` |
 | `keel-serve` | down for seconds | stream clients reconnect and resume with `Last-Event-ID` |
 
 So the rule is **neither pass is running**, checked on the host just before tagging:
@@ -2028,6 +2077,22 @@ the time must be before 00:05 UTC. A blank result can also mean a wrong containe
 permission on the Docker socket, so read `docker logs ... | tail -5` unfiltered when it is blank.
 A rule of "24 hours since the last deploy", given in conversation on 2 December, was stricter
 than this and is replaced by it.
+
+**FOR TRADES, READ THE ANCHOR, NOT THE TIMESTAMP.** Yesterday's `pass:` line is still a `pass:`
+line, and on 5 December one was read as clearance for a pass that was still running. The line
+that clears a deploy names today's date:
+
+```bash
+docker logs --since 24h keel-prod-trades 2>&1 | grep "anchor $(date -u +%F)" | grep "pass:"
+```
+
+Blank means today's pass has not finished. About 12 hours after 00:05 UTC is normal.
+
+**WHAT THE RULE PROTECTS, NOW THE TRADES ROW IS CORRECTED.** Trades resumes, so a deploy during
+its pass costs at most one pair's walk. The holder pass is the one a deploy really loses: it
+restarts from the first asset and its progress is not kept. When a deploy cannot wait, which
+on 5 December it could not, waiting for trades and accepting the holder restart is the cheaper
+breach, and it is the operator's call.
 
 ### 13.3 A tag name is used once, and is pushed by name
 

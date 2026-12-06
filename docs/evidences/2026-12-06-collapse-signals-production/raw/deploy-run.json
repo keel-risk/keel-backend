@@ -1,0 +1,1 @@
+{"conclusion":"success","createdAt":"2026-12-05T18:19:01Z","jobs":[{"completedAt":"2026-12-05T18:26:19Z","conclusion":"success","name":"build, smoke test, publish"},{"completedAt":"2026-12-05T18:26:49Z","conclusion":"success","name":"deploy"}],"run":47552965488,"sha":"974891110aaaec2b5e7e571adbb9d6b661cad99c","tag":"v0.5.0-production","updatedAt":"2026-12-05T18:26:50Z"}

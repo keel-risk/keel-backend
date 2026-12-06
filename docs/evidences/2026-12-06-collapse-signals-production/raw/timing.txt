@@ -1,0 +1,7 @@
+feed ttfb 0.220800s
+feed collapse-only ttfb 0.204930s
+history USTRY ttfb 2.084226s
+stream curl exit 28 (28 = cut by -m 6, expected)
+history AQUA ttfb 1.926833s
+history BTC ttfb 1.277519s
+history USDM ttfb 1.380211s
