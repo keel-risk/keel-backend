@@ -1,0 +1,8 @@
+{
+  "status": "healthy",
+  "latestLedger": 65864547,
+  "latestLedgerCloseTime": "1796609886",
+  "oldestLedger": 65743588,
+  "oldestLedgerCloseTime": "1796004040",
+  "ledgerRetentionWindow": 120960
+}
