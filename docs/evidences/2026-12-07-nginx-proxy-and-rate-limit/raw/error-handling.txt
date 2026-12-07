@@ -1,0 +1,11 @@
+2026-12-07T19:21:04Z
+/v1/health	{  "status": "ok",  "latestScanAt": "2026-12-07T19:13:46.257559Z",  "latestScanLedgerSeq": 65876473,  "assetsMonitored": 85,  "methodologyVersion": "1.0.8-draft",  "historicalAvailable": true,  "buildRevision": "974891110aaaec2b5e7e571adbb9d6b661cad99c"}	200
+/v1/asset/not-an-asset	{  "error": {    "code": "ASSET_NOT_MONITORED",    "message": "No such endpoint. See GET /v1/health."  }}	404
+/v1/asset/ABC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN	{  "error": {    "code": "ASSET_NOT_MONITORED",    "message": "No such endpoint. See GET /v1/health."  }}	404
+/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history?from=65864547&to=65000000	{  "error": {    "code": "INVALID_RANGE",    "message": "to must not be below from."  }}	400
+/v1/feed.atom?kind=bogus	{  "error": {    "code": "INVALID_RANGE",    "message": "kind must be transition, collapse_entry or collapse_exit, comma separated."  }}	400
+/v1/no-such-path	{  "error": {    "code": "ASSET_NOT_MONITORED",    "message": "No such endpoint. See GET /v1/health."  }}	404
+2026-12-07T19:21:17Z
+/v1/asset/not-an-asset/depth	{  "error": {    "code": "INVALID_ASSET_ID",    "message": "Invalid assetId format. Use CODE:ISSUER for an issued asset or XLM for the native asset."  }}	400
+/v1/asset/ABC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN/depth	{  "error": {    "code": "ASSET_NOT_MONITORED",    "message": "This asset is not part of the demonstration set. See GET /v1/assets for the list of monitored assets."  }}	404
+/v1/asset/USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/depth?ledger=1	{  "error": {    "code": "LEDGER_NOT_AVAILABLE",    "message": "That ledger has not been replayed yet.",    "detail": {      "ledger": 1    }  }}	404
