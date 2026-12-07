@@ -1,0 +1,24 @@
+# Al, on the host, 7 December 2026 about 19:10 UTC, after `nginx -t && systemctl reload nginx`.
+# Lines of `sudo nginx -T 2>/dev/null | grep -n "# configuration file\|server_name\|listen\|proxy_pass\|proxy_read_timeout"`
+# that belong to api.keels.app, unedited. The other server blocks on this host serve other
+# domains (one sets proxy_read_timeout 60s on its own location, line 297) and are left out.
+# `sudo nginx -t 2>&1 | grep -i "conflicting\|warn"` printed nothing.
+304:# configuration file /etc/nginx/sites-enabled/keels.app:
+313:    listen 443 ssl;
+314:    server_name api.keels.app;
+317:        proxy_pass http://127.0.0.1:3000;
+328:        proxy_read_timeout 65s;   # CHANGED from 60s: past the API's own 60 s WriteTimeout
+
+# From `sudo nginx -T 2>/dev/null | grep -n "proxy_read_timeout\|proxy_http_version"`, same session:
+319:        proxy_http_version 1.1;   # ADDED: HTTP/1.1 to the API, which the SSE stream needs
+328:        proxy_read_timeout 65s;   # CHANGED from 60s: past the API's own 60 s WriteTimeout
+
+# Stream through Cloudflare and nginx after the reload, Al's machine:
+# curl -sN --max-time 75 https://api.keels.app/v1/stream; echo "exit=$?"
+: connected
+
+: heartbeat
+
+: heartbeat
+
+exit=28
