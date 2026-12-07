@@ -2,7 +2,7 @@
 
 **Date:** 7 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Claude ran the recording and wrote this file; Al reviews.
+**Status:** REVIEWED by Al, 8 December 2026. Claude ran the recording and wrote this file.
 **For:** SOW 2, Deliverable 3: the recorded agent session. Its companion,
 `2026-12-07-agent-session-production/`, called the same tools from a fixed script, which shows
 the figures pass through unchanged but not that an agent used them. Al chose on 7 December to

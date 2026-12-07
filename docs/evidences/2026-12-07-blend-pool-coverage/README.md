@@ -2,7 +2,7 @@
 
 **Date:** 7 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Claude collected and wrote it; Al reviews. Section 4 is Al's to run.
+**Status:** REVIEWED by Al, 8 December 2026. Claude collected and wrote it. Section 4, the Hubble query, is Al's to run and is not run yet.
 **For:** SOW 2, Deliverable 1 success target "all active Blend v2 pools at sprint start covered,
 with the pool count recorded in Week 1", read as every factory pool (statement 01 section 4).
 The audit scores it 0.75 because a pool deployed between the census and the first RPC window
