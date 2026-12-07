@@ -1,0 +1,172 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: 7 collapse event(s) overlapping ledgers 65505159 to 65864311 (the newest stored readings), source horizon.\nRule: an event closes after at least 4 non-CRITICAL readings spanning at least 3600 s; an interval over 3600 s is a long gap (docs/methodology/13-collapse-timeline.md). These constants are chosen, not calibrated.\n1. entered after ledger 65622518 (2026-11-23T01:50:36Z) and by ledger 65622698 (2026-11-23T02:05:36Z). Left after ledger 65622698 (2026-11-23T02:05:36Z) and by ledger 65622878 (2026-11-23T02:20:36Z); known to have ended at ledger 65623598 (2026-11-23T03:20:36Z). Longest interval inside: 900 s.\n2. entered after ledger 65757686 (2026-11-30T21:35:35Z) and by ledger 65757866 (2026-11-30T21:50:35Z). Left after ledger 65770465 (2026-12-01T15:20:35Z) and by ledger 65770645 (2026-12-01T15:35:35Z); known to have ended at ledger 65771365 (2026-12-01T16:35:35Z). Longest interval inside: 965 s.\n3. entered after ledger 65791042 (2026-12-02T19:55:26Z) and by ledger 65791222 (2026-12-02T20:10:26Z). Left after ledger 65791222 (2026-12-02T20:10:26Z) and by ledger 65791402 (2026-12-02T20:25:26Z); known to have ended at ledger 65792122 (2026-12-02T21:25:27Z). Longest interval inside: 900 s.\n4. entered after ledger 65806746 (2026-12-03T17:44:14Z) and by ledger 65806926 (2026-12-03T17:59:14Z). Left after ledger 65806926 (2026-12-03T17:59:14Z) and by ledger 65807106 (2026-12-03T18:14:14Z); known to have ended at ledger 65807826 (2026-12-03T19:14:14Z). Longest interval inside: 900 s.\n5. entered after ledger 65827624 (2026-12-04T22:44:15Z) and by ledger 65827803 (2026-12-04T22:59:11Z). Left after ledger 65827984 (2026-12-04T23:14:16Z) and by ledger 65828163 (2026-12-04T23:29:11Z); known to have ended at ledger 65828884 (2026-12-05T00:29:17Z). Longest interval inside: 905 s.\n6. entered after ledger 65837834 (2026-12-05T12:55:12Z) and by ledger 65838014 (2026-12-05T13:10:12Z). Left after ledger 65838014 (2026-12-05T13:10:12Z) and by ledger 65838194 (2026-12-05T13:25:12Z); known to have ended at ledger 65838914 (2026-12-05T14:25:13Z). Longest interval inside: 900 s.\n7. entered after ledger 65860082 (2026-12-06T19:58:23Z) and by ledger 65860260 (2026-12-06T20:13:23Z). Left after ledger 65860260 (2026-12-06T20:13:23Z) and by ledger 65860427 (2026-12-06T20:28:24Z); known to have ended at ledger 65861123 (2026-12-06T21:28:24Z). Longest interval inside: 901 s.\nProvenance: source horizon, methodology 1.0.8-draft, age not reported. Verify at http://127.0.0.1:54491/v1."
+    }
+  ],
+  "structuredContent": {
+    "assetId": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+    "from": 65505159,
+    "to": 65864311,
+    "dataSource": "horizon",
+    "methodologyVersion": "1.0.8-draft",
+    "collapseRule": {
+      "minCleanReadings": 4,
+      "minCleanSpanSeconds": 3600,
+      "longGapSeconds": 3600,
+      "definition": "docs/methodology/13-collapse-timeline.md"
+    },
+    "collapseEvents": [
+      {
+        "openAtStart": false,
+        "ongoing": false,
+        "entry": {
+          "afterLedgerSeq": 65622518,
+          "afterLedgerClosedAt": "2026-11-23T01:50:36Z",
+          "atLedgerSeq": 65622698,
+          "atLedgerClosedAt": "2026-11-23T02:05:36Z"
+        },
+        "exit": {
+          "afterLedgerSeq": 65622698,
+          "afterLedgerClosedAt": "2026-11-23T02:05:36Z",
+          "atLedgerSeq": 65622878,
+          "atLedgerClosedAt": "2026-11-23T02:20:36Z"
+        },
+        "exitQualifiedLedgerSeq": 65623598,
+        "exitQualifiedLedgerClosedAt": "2026-11-23T03:20:36Z",
+        "longestGapSeconds": 900,
+        "longGap": false
+      },
+      {
+        "openAtStart": false,
+        "ongoing": false,
+        "entry": {
+          "afterLedgerSeq": 65757686,
+          "afterLedgerClosedAt": "2026-11-30T21:35:35Z",
+          "atLedgerSeq": 65757866,
+          "atLedgerClosedAt": "2026-11-30T21:50:35Z"
+        },
+        "exit": {
+          "afterLedgerSeq": 65770465,
+          "afterLedgerClosedAt": "2026-12-01T15:20:35Z",
+          "atLedgerSeq": 65770645,
+          "atLedgerClosedAt": "2026-12-01T15:35:35Z"
+        },
+        "exitQualifiedLedgerSeq": 65771365,
+        "exitQualifiedLedgerClosedAt": "2026-12-01T16:35:35Z",
+        "longestGapSeconds": 965,
+        "longGap": false
+      },
+      {
+        "openAtStart": false,
+        "ongoing": false,
+        "entry": {
+          "afterLedgerSeq": 65791042,
+          "afterLedgerClosedAt": "2026-12-02T19:55:26Z",
+          "atLedgerSeq": 65791222,
+          "atLedgerClosedAt": "2026-12-02T20:10:26Z"
+        },
+        "exit": {
+          "afterLedgerSeq": 65791222,
+          "afterLedgerClosedAt": "2026-12-02T20:10:26Z",
+          "atLedgerSeq": 65791402,
+          "atLedgerClosedAt": "2026-12-02T20:25:26Z"
+        },
+        "exitQualifiedLedgerSeq": 65792122,
+        "exitQualifiedLedgerClosedAt": "2026-12-02T21:25:27Z",
+        "longestGapSeconds": 900,
+        "longGap": false
+      },
+      {
+        "openAtStart": false,
+        "ongoing": false,
+        "entry": {
+          "afterLedgerSeq": 65806746,
+          "afterLedgerClosedAt": "2026-12-03T17:44:14Z",
+          "atLedgerSeq": 65806926,
+          "atLedgerClosedAt": "2026-12-03T17:59:14Z"
+        },
+        "exit": {
+          "afterLedgerSeq": 65806926,
+          "afterLedgerClosedAt": "2026-12-03T17:59:14Z",
+          "atLedgerSeq": 65807106,
+          "atLedgerClosedAt": "2026-12-03T18:14:14Z"
+        },
+        "exitQualifiedLedgerSeq": 65807826,
+        "exitQualifiedLedgerClosedAt": "2026-12-03T19:14:14Z",
+        "longestGapSeconds": 900,
+        "longGap": false
+      },
+      {
+        "openAtStart": false,
+        "ongoing": false,
+        "entry": {
+          "afterLedgerSeq": 65827624,
+          "afterLedgerClosedAt": "2026-12-04T22:44:15Z",
+          "atLedgerSeq": 65827803,
+          "atLedgerClosedAt": "2026-12-04T22:59:11Z"
+        },
+        "exit": {
+          "afterLedgerSeq": 65827984,
+          "afterLedgerClosedAt": "2026-12-04T23:14:16Z",
+          "atLedgerSeq": 65828163,
+          "atLedgerClosedAt": "2026-12-04T23:29:11Z"
+        },
+        "exitQualifiedLedgerSeq": 65828884,
+        "exitQualifiedLedgerClosedAt": "2026-12-05T00:29:17Z",
+        "longestGapSeconds": 905,
+        "longGap": false
+      },
+      {
+        "openAtStart": false,
+        "ongoing": false,
+        "entry": {
+          "afterLedgerSeq": 65837834,
+          "afterLedgerClosedAt": "2026-12-05T12:55:12Z",
+          "atLedgerSeq": 65838014,
+          "atLedgerClosedAt": "2026-12-05T13:10:12Z"
+        },
+        "exit": {
+          "afterLedgerSeq": 65838014,
+          "afterLedgerClosedAt": "2026-12-05T13:10:12Z",
+          "atLedgerSeq": 65838194,
+          "atLedgerClosedAt": "2026-12-05T13:25:12Z"
+        },
+        "exitQualifiedLedgerSeq": 65838914,
+        "exitQualifiedLedgerClosedAt": "2026-12-05T14:25:13Z",
+        "longestGapSeconds": 900,
+        "longGap": false
+      },
+      {
+        "openAtStart": false,
+        "ongoing": false,
+        "entry": {
+          "afterLedgerSeq": 65860082,
+          "afterLedgerClosedAt": "2026-12-06T19:58:23Z",
+          "atLedgerSeq": 65860260,
+          "atLedgerClosedAt": "2026-12-06T20:13:23Z"
+        },
+        "exit": {
+          "afterLedgerSeq": 65860260,
+          "afterLedgerClosedAt": "2026-12-06T20:13:23Z",
+          "atLedgerSeq": 65860427,
+          "atLedgerClosedAt": "2026-12-06T20:28:24Z"
+        },
+        "exitQualifiedLedgerSeq": 65861123,
+        "exitQualifiedLedgerClosedAt": "2026-12-06T21:28:24Z",
+        "longestGapSeconds": 901,
+        "longGap": false
+      }
+    ],
+    "provenance": {
+      "ledgerSeq": null,
+      "ledgerClosedAt": null,
+      "computedAt": null,
+      "methodologyVersion": "1.0.8-draft",
+      "dataSource": "horizon",
+      "stalenessSeconds": null,
+      "apiUrl": "http://127.0.0.1:54491/v1"
+    }
+  }
+}
