@@ -2,7 +2,7 @@
 
 **Date:** 6 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Claude collected and wrote it; Al reviews.
+**Status:** REVIEWED by Al, 8 December 2026. Claude collected and wrote it.
 **For:** SOW 2, Deliverable 3, Week 3: band transitions and collapse events published per asset
 on an Atom feed and a Server-Sent Events stream, both live on the public API. This file covers
 the two collapse kinds, which shipped on 5 December after their first version was reverted for

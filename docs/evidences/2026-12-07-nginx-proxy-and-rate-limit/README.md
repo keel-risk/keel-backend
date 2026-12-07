@@ -2,8 +2,8 @@
 
 **Date:** 7 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Al changed the host and read its configuration; Claude made the requests and
-wrote this file; Al reviews.
+**Status:** REVIEWED by Al, 8 December 2026. Al changed the host and read its configuration; Claude made the
+requests and wrote this file.
 **For:** SOW 2, Deliverable 3, Week 4: rate limits and error handling on the public API that the
 feed, the stream and the keel-mcp tools read.
 

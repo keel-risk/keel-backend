@@ -2,7 +2,7 @@
 
 **Date:** 6 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Claude collected and wrote it; Al reviews.
+**Status:** REVIEWED by Al, 8 December 2026. Claude collected and wrote it.
 **For:** SOW 2, Deliverable 2: "markers computed for every monitored asset over its full
 recorded history". The markers are on `GET /v1/asset/{id}/history` since contract 1.15.1 and on
 production since tag `v0.4.0-production` (5 December). This file reads them for all 85 assets.

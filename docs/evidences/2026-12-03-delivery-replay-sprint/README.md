@@ -2,7 +2,7 @@
 
 **Date:** 3 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Claude produced the runs and this file; Al reviews.
+**Status:** REVIEWED by Al, 8 December 2026. Claude produced the runs and this file.
 **For:** SOW 2, Deliverable 3: "every band transition observed during the sprint delivered within
 the 900-second staleness target, or, if none occurs, delivery demonstrated with transitions
 replayed from recorded history". The target is DEC-031 point 4: `emittedAt − ledgerClosedAt` of

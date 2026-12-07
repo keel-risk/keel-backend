@@ -2,7 +2,7 @@
 
 **Date:** 7 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** DRAFT. Al ran the recording; Claude wrote this file; Al reviews.
+**Status:** REVIEWED by Al, 8 December 2026. Al ran the recording; Claude wrote this file.
 **For:** SOW 2, Deliverable 3: the recorded agent session, in which the figures the new
 keel-mcp tools return are the figures the public API sent. One tool per deliverable is called:
 `get_exposures` (D1), `get_collapse_events` (D2) and `get_band_transitions` (D3).
