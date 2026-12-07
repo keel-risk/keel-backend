@@ -1,0 +1,1017 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "26 event(s) on the public feed for USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC, newest first. Feed updated 2026-12-06T21:28:31Z.\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse exit qualified at ledger 65860427 (2026-12-06T20:28:24Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: CRITICAL to HIGH, between CRITICAL at ledger 65860260 (2026-12-06T20:13:23Z) and ledger 65860427 (2026-12-06T20:28:24Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: HIGH to CRITICAL, between HIGH at ledger 65860082 (2026-12-06T19:58:23Z) and ledger 65860260 (2026-12-06T20:13:23Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse entered at ledger 65860260 (2026-12-06T20:13:23Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse exit qualified at ledger 65838194 (2026-12-05T13:25:12Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: CRITICAL to HIGH, between CRITICAL at ledger 65838014 (2026-12-05T13:10:12Z) and ledger 65838194 (2026-12-05T13:25:12Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: HIGH to CRITICAL, between HIGH at ledger 65837834 (2026-12-05T12:55:12Z) and ledger 65838014 (2026-12-05T13:10:12Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse entered at ledger 65838014 (2026-12-05T13:10:12Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse exit qualified at ledger 65828163 (2026-12-04T23:29:11Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: CRITICAL to HIGH, between CRITICAL at ledger 65827984 (2026-12-04T23:14:16Z) and ledger 65828163 (2026-12-04T23:29:11Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: HIGH to CRITICAL, between HIGH at ledger 65827624 (2026-12-04T22:44:15Z) and ledger 65827803 (2026-12-04T22:59:11Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse entered at ledger 65827803 (2026-12-04T22:59:11Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse exit qualified at ledger 65807106 (2026-12-03T18:14:14Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: CRITICAL to HIGH, between CRITICAL at ledger 65806926 (2026-12-03T17:59:14Z) and ledger 65807106 (2026-12-03T18:14:14Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: HIGH to CRITICAL, between HIGH at ledger 65806746 (2026-12-03T17:44:14Z) and ledger 65806926 (2026-12-03T17:59:14Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse entered at ledger 65806926 (2026-12-03T17:59:14Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse exit qualified at ledger 65791402 (2026-12-02T20:25:26Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: CRITICAL to HIGH, between CRITICAL at ledger 65791222 (2026-12-02T20:10:26Z) and ledger 65791402 (2026-12-02T20:25:26Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: HIGH to CRITICAL, between HIGH at ledger 65791042 (2026-12-02T19:55:26Z) and ledger 65791222 (2026-12-02T20:10:26Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse entered at ledger 65791222 (2026-12-02T20:10:26Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse exit qualified at ledger 65770645 (2026-12-01T15:35:35Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: CRITICAL to HIGH, between CRITICAL at ledger 65770465 (2026-12-01T15:20:35Z) and ledger 65770645 (2026-12-01T15:35:35Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: HIGH to CRITICAL, between HIGH at ledger 65769565 (2026-12-01T14:05:35Z) and ledger 65769745 (2026-12-01T14:20:35Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: CRITICAL to HIGH, between CRITICAL at ledger 65769385 (2026-12-01T13:50:35Z) and ledger 65769565 (2026-12-01T14:05:35Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: HIGH to CRITICAL, between HIGH at ledger 65757686 (2026-11-30T21:35:35Z) and ledger 65757866 (2026-11-30T21:50:35Z).\nUSTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC: collapse entered at ledger 65757866 (2026-11-30T21:50:35Z).\nProvenance: methodology 1.0.8-draft, age not reported. Verify at http://127.0.0.1:54491/v1."
+    }
+  ],
+  "structuredContent": {
+    "updated": "2026-12-06T21:28:31Z",
+    "events": [
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65860427/collapse_exit",
+        "kind": "collapse_exit",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65860260,
+          "ledgerClosedAt": "2026-12-06T20:13:23Z",
+          "computedAt": "2026-12-06T20:13:31.484467Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65860427,
+          "ledgerClosedAt": "2026-12-06T20:28:24Z",
+          "computedAt": "2026-12-06T20:28:31.290479Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65860082,
+            "afterLedgerClosedAt": "2026-12-06T19:58:23Z",
+            "atLedgerSeq": 65860260,
+            "atLedgerClosedAt": "2026-12-06T20:13:23Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65860260,
+            "afterLedgerClosedAt": "2026-12-06T20:13:23Z",
+            "atLedgerSeq": 65860427,
+            "atLedgerClosedAt": "2026-12-06T20:28:24Z"
+          },
+          "exitQualifiedLedgerSeq": 65861123,
+          "exitQualifiedLedgerClosedAt": "2026-12-06T21:28:24Z",
+          "longestGapSeconds": 901,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65860427/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65860260,
+          "ledgerClosedAt": "2026-12-06T20:13:23Z",
+          "computedAt": "2026-12-06T20:13:31.484467Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65860427,
+          "ledgerClosedAt": "2026-12-06T20:28:24Z",
+          "computedAt": "2026-12-06T20:28:31.290479Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65860260/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65860082,
+          "ledgerClosedAt": "2026-12-06T19:58:23Z",
+          "computedAt": "2026-12-06T19:58:30.730472Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65860260,
+          "ledgerClosedAt": "2026-12-06T20:13:23Z",
+          "computedAt": "2026-12-06T20:13:31.484467Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65860260/collapse_entry",
+        "kind": "collapse_entry",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65860082,
+          "ledgerClosedAt": "2026-12-06T19:58:23Z",
+          "computedAt": "2026-12-06T19:58:30.730472Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65860260,
+          "ledgerClosedAt": "2026-12-06T20:13:23Z",
+          "computedAt": "2026-12-06T20:13:31.484467Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65860082,
+            "afterLedgerClosedAt": "2026-12-06T19:58:23Z",
+            "atLedgerSeq": 65860260,
+            "atLedgerClosedAt": "2026-12-06T20:13:23Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65860260,
+            "afterLedgerClosedAt": "2026-12-06T20:13:23Z",
+            "atLedgerSeq": 65860427,
+            "atLedgerClosedAt": "2026-12-06T20:28:24Z"
+          },
+          "exitQualifiedLedgerSeq": 65861123,
+          "exitQualifiedLedgerClosedAt": "2026-12-06T21:28:24Z",
+          "longestGapSeconds": 901,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65838194/collapse_exit",
+        "kind": "collapse_exit",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65838014,
+          "ledgerClosedAt": "2026-12-05T13:10:12Z",
+          "computedAt": "2026-12-05T13:10:17.964979Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65838194,
+          "ledgerClosedAt": "2026-12-05T13:25:12Z",
+          "computedAt": "2026-12-05T13:25:17.516069Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65837834,
+            "afterLedgerClosedAt": "2026-12-05T12:55:12Z",
+            "atLedgerSeq": 65838014,
+            "atLedgerClosedAt": "2026-12-05T13:10:12Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65838014,
+            "afterLedgerClosedAt": "2026-12-05T13:10:12Z",
+            "atLedgerSeq": 65838194,
+            "atLedgerClosedAt": "2026-12-05T13:25:12Z"
+          },
+          "exitQualifiedLedgerSeq": 65838914,
+          "exitQualifiedLedgerClosedAt": "2026-12-05T14:25:13Z",
+          "longestGapSeconds": 900,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65838194/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65838014,
+          "ledgerClosedAt": "2026-12-05T13:10:12Z",
+          "computedAt": "2026-12-05T13:10:17.964979Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65838194,
+          "ledgerClosedAt": "2026-12-05T13:25:12Z",
+          "computedAt": "2026-12-05T13:25:17.516069Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65838014/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65837834,
+          "ledgerClosedAt": "2026-12-05T12:55:12Z",
+          "computedAt": "2026-12-05T12:55:17.195558Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65838014,
+          "ledgerClosedAt": "2026-12-05T13:10:12Z",
+          "computedAt": "2026-12-05T13:10:17.964979Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65838014/collapse_entry",
+        "kind": "collapse_entry",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65837834,
+          "ledgerClosedAt": "2026-12-05T12:55:12Z",
+          "computedAt": "2026-12-05T12:55:17.195558Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65838014,
+          "ledgerClosedAt": "2026-12-05T13:10:12Z",
+          "computedAt": "2026-12-05T13:10:17.964979Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65837834,
+            "afterLedgerClosedAt": "2026-12-05T12:55:12Z",
+            "atLedgerSeq": 65838014,
+            "atLedgerClosedAt": "2026-12-05T13:10:12Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65838014,
+            "afterLedgerClosedAt": "2026-12-05T13:10:12Z",
+            "atLedgerSeq": 65838194,
+            "atLedgerClosedAt": "2026-12-05T13:25:12Z"
+          },
+          "exitQualifiedLedgerSeq": 65838914,
+          "exitQualifiedLedgerClosedAt": "2026-12-05T14:25:13Z",
+          "longestGapSeconds": 900,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65828163/collapse_exit",
+        "kind": "collapse_exit",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65827984,
+          "ledgerClosedAt": "2026-12-04T23:14:16Z",
+          "computedAt": "2026-12-04T23:14:23.566412Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65828163,
+          "ledgerClosedAt": "2026-12-04T23:29:11Z",
+          "computedAt": "2026-12-04T23:29:21.601461Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65827624,
+            "afterLedgerClosedAt": "2026-12-04T22:44:15Z",
+            "atLedgerSeq": 65827803,
+            "atLedgerClosedAt": "2026-12-04T22:59:11Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65827984,
+            "afterLedgerClosedAt": "2026-12-04T23:14:16Z",
+            "atLedgerSeq": 65828163,
+            "atLedgerClosedAt": "2026-12-04T23:29:11Z"
+          },
+          "exitQualifiedLedgerSeq": 65828884,
+          "exitQualifiedLedgerClosedAt": "2026-12-05T00:29:17Z",
+          "longestGapSeconds": 905,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65828163/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65827984,
+          "ledgerClosedAt": "2026-12-04T23:14:16Z",
+          "computedAt": "2026-12-04T23:14:23.566412Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65828163,
+          "ledgerClosedAt": "2026-12-04T23:29:11Z",
+          "computedAt": "2026-12-04T23:29:21.601461Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65827803/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65827624,
+          "ledgerClosedAt": "2026-12-04T22:44:15Z",
+          "computedAt": "2026-12-04T22:44:22.390362Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65827803,
+          "ledgerClosedAt": "2026-12-04T22:59:11Z",
+          "computedAt": "2026-12-04T22:59:20.325808Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65827803/collapse_entry",
+        "kind": "collapse_entry",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65827624,
+          "ledgerClosedAt": "2026-12-04T22:44:15Z",
+          "computedAt": "2026-12-04T22:44:22.390362Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65827803,
+          "ledgerClosedAt": "2026-12-04T22:59:11Z",
+          "computedAt": "2026-12-04T22:59:20.325808Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65827624,
+            "afterLedgerClosedAt": "2026-12-04T22:44:15Z",
+            "atLedgerSeq": 65827803,
+            "atLedgerClosedAt": "2026-12-04T22:59:11Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65827984,
+            "afterLedgerClosedAt": "2026-12-04T23:14:16Z",
+            "atLedgerSeq": 65828163,
+            "atLedgerClosedAt": "2026-12-04T23:29:11Z"
+          },
+          "exitQualifiedLedgerSeq": 65828884,
+          "exitQualifiedLedgerClosedAt": "2026-12-05T00:29:17Z",
+          "longestGapSeconds": 905,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65807106/collapse_exit",
+        "kind": "collapse_exit",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65806926,
+          "ledgerClosedAt": "2026-12-03T17:59:14Z",
+          "computedAt": "2026-12-03T17:59:20.924104Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65807106,
+          "ledgerClosedAt": "2026-12-03T18:14:14Z",
+          "computedAt": "2026-12-03T18:14:21.091166Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65806746,
+            "afterLedgerClosedAt": "2026-12-03T17:44:14Z",
+            "atLedgerSeq": 65806926,
+            "atLedgerClosedAt": "2026-12-03T17:59:14Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65806926,
+            "afterLedgerClosedAt": "2026-12-03T17:59:14Z",
+            "atLedgerSeq": 65807106,
+            "atLedgerClosedAt": "2026-12-03T18:14:14Z"
+          },
+          "exitQualifiedLedgerSeq": 65807826,
+          "exitQualifiedLedgerClosedAt": "2026-12-03T19:14:14Z",
+          "longestGapSeconds": 900,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65807106/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65806926,
+          "ledgerClosedAt": "2026-12-03T17:59:14Z",
+          "computedAt": "2026-12-03T17:59:20.924104Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65807106,
+          "ledgerClosedAt": "2026-12-03T18:14:14Z",
+          "computedAt": "2026-12-03T18:14:21.091166Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65806926/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65806746,
+          "ledgerClosedAt": "2026-12-03T17:44:14Z",
+          "computedAt": "2026-12-03T17:44:21.389239Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65806926,
+          "ledgerClosedAt": "2026-12-03T17:59:14Z",
+          "computedAt": "2026-12-03T17:59:20.924104Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65806926/collapse_entry",
+        "kind": "collapse_entry",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65806746,
+          "ledgerClosedAt": "2026-12-03T17:44:14Z",
+          "computedAt": "2026-12-03T17:44:21.389239Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65806926,
+          "ledgerClosedAt": "2026-12-03T17:59:14Z",
+          "computedAt": "2026-12-03T17:59:20.924104Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65806746,
+            "afterLedgerClosedAt": "2026-12-03T17:44:14Z",
+            "atLedgerSeq": 65806926,
+            "atLedgerClosedAt": "2026-12-03T17:59:14Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65806926,
+            "afterLedgerClosedAt": "2026-12-03T17:59:14Z",
+            "atLedgerSeq": 65807106,
+            "atLedgerClosedAt": "2026-12-03T18:14:14Z"
+          },
+          "exitQualifiedLedgerSeq": 65807826,
+          "exitQualifiedLedgerClosedAt": "2026-12-03T19:14:14Z",
+          "longestGapSeconds": 900,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791402/collapse_exit",
+        "kind": "collapse_exit",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65791222,
+          "ledgerClosedAt": "2026-12-02T20:10:26Z",
+          "computedAt": "2026-12-02T20:10:33.087714Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65791402,
+          "ledgerClosedAt": "2026-12-02T20:25:26Z",
+          "computedAt": "2026-12-02T20:25:32.539094Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65791042,
+            "afterLedgerClosedAt": "2026-12-02T19:55:26Z",
+            "atLedgerSeq": 65791222,
+            "atLedgerClosedAt": "2026-12-02T20:10:26Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65791222,
+            "afterLedgerClosedAt": "2026-12-02T20:10:26Z",
+            "atLedgerSeq": 65791402,
+            "atLedgerClosedAt": "2026-12-02T20:25:26Z"
+          },
+          "exitQualifiedLedgerSeq": 65792122,
+          "exitQualifiedLedgerClosedAt": "2026-12-02T21:25:27Z",
+          "longestGapSeconds": 900,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791402/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65791222,
+          "ledgerClosedAt": "2026-12-02T20:10:26Z",
+          "computedAt": "2026-12-02T20:10:33.087714Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65791402,
+          "ledgerClosedAt": "2026-12-02T20:25:26Z",
+          "computedAt": "2026-12-02T20:25:32.539094Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791222/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65791042,
+          "ledgerClosedAt": "2026-12-02T19:55:26Z",
+          "computedAt": "2026-12-02T19:55:32.372026Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65791222,
+          "ledgerClosedAt": "2026-12-02T20:10:26Z",
+          "computedAt": "2026-12-02T20:10:33.087714Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65791222/collapse_entry",
+        "kind": "collapse_entry",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65791042,
+          "ledgerClosedAt": "2026-12-02T19:55:26Z",
+          "computedAt": "2026-12-02T19:55:32.372026Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65791222,
+          "ledgerClosedAt": "2026-12-02T20:10:26Z",
+          "computedAt": "2026-12-02T20:10:33.087714Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65791042,
+            "afterLedgerClosedAt": "2026-12-02T19:55:26Z",
+            "atLedgerSeq": 65791222,
+            "atLedgerClosedAt": "2026-12-02T20:10:26Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65791222,
+            "afterLedgerClosedAt": "2026-12-02T20:10:26Z",
+            "atLedgerSeq": 65791402,
+            "atLedgerClosedAt": "2026-12-02T20:25:26Z"
+          },
+          "exitQualifiedLedgerSeq": 65792122,
+          "exitQualifiedLedgerClosedAt": "2026-12-02T21:25:27Z",
+          "longestGapSeconds": 900,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65770645/collapse_exit",
+        "kind": "collapse_exit",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65770465,
+          "ledgerClosedAt": "2026-12-01T15:20:35Z",
+          "computedAt": "2026-12-01T15:20:43.722049Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65770645,
+          "ledgerClosedAt": "2026-12-01T15:35:35Z",
+          "computedAt": "2026-12-01T15:35:42.05561Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65757686,
+            "afterLedgerClosedAt": "2026-11-30T21:35:35Z",
+            "atLedgerSeq": 65757866,
+            "atLedgerClosedAt": "2026-11-30T21:50:35Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65770465,
+            "afterLedgerClosedAt": "2026-12-01T15:20:35Z",
+            "atLedgerSeq": 65770645,
+            "atLedgerClosedAt": "2026-12-01T15:35:35Z"
+          },
+          "exitQualifiedLedgerSeq": 65771365,
+          "exitQualifiedLedgerClosedAt": "2026-12-01T16:35:35Z",
+          "longestGapSeconds": 965,
+          "longGap": false
+        }
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65770645/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65770465,
+          "ledgerClosedAt": "2026-12-01T15:20:35Z",
+          "computedAt": "2026-12-01T15:20:43.722049Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65770645,
+          "ledgerClosedAt": "2026-12-01T15:35:35Z",
+          "computedAt": "2026-12-01T15:35:42.05561Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65769745/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65769565,
+          "ledgerClosedAt": "2026-12-01T14:05:35Z",
+          "computedAt": "2026-12-01T14:05:40.963666Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65769745,
+          "ledgerClosedAt": "2026-12-01T14:20:35Z",
+          "computedAt": "2026-12-01T14:20:41.97655Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65769565/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65769385,
+          "ledgerClosedAt": "2026-12-01T13:50:35Z",
+          "computedAt": "2026-12-01T13:50:42.059285Z",
+          "band": "CRITICAL"
+        },
+        "later": {
+          "ledgerSeq": 65769565,
+          "ledgerClosedAt": "2026-12-01T14:05:35Z",
+          "computedAt": "2026-12-01T14:05:40.963666Z",
+          "band": "HIGH"
+        },
+        "flags": [
+          "HOLDER_CONCENTRATION_EXTREME",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65757866/transition",
+        "kind": "transition",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65757686,
+          "ledgerClosedAt": "2026-11-30T21:35:35Z",
+          "computedAt": "2026-11-30T21:35:42.094813Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65757866,
+          "ledgerClosedAt": "2026-11-30T21:50:35Z",
+          "computedAt": "2026-11-30T21:50:42.132022Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": null
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65757866/collapse_entry",
+        "kind": "collapse_entry",
+        "asset": {
+          "code": "USTRY",
+          "type": "credit_alphanum12",
+          "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+        },
+        "dataSource": "horizon",
+        "methodologyVersion": "1.0.8-draft",
+        "earlier": {
+          "ledgerSeq": 65757686,
+          "ledgerClosedAt": "2026-11-30T21:35:35Z",
+          "computedAt": "2026-11-30T21:35:42.094813Z",
+          "band": "HIGH"
+        },
+        "later": {
+          "ledgerSeq": 65757866,
+          "ledgerClosedAt": "2026-11-30T21:50:35Z",
+          "computedAt": "2026-11-30T21:50:42.132022Z",
+          "band": "CRITICAL"
+        },
+        "flags": [
+          "MANIPULATION_CHEAP",
+          "MANIPULATION_RATIO_LOW",
+          "HOLDER_CONCENTRATION_EXTREME",
+          "THIN_DEPTH_5PCT",
+          "HOLDER_CONCENTRATION_HIGH"
+        ],
+        "collapseEvent": {
+          "openAtStart": false,
+          "ongoing": false,
+          "entry": {
+            "afterLedgerSeq": 65757686,
+            "afterLedgerClosedAt": "2026-11-30T21:35:35Z",
+            "atLedgerSeq": 65757866,
+            "atLedgerClosedAt": "2026-11-30T21:50:35Z"
+          },
+          "exit": {
+            "afterLedgerSeq": 65770465,
+            "afterLedgerClosedAt": "2026-12-01T15:20:35Z",
+            "atLedgerSeq": 65770645,
+            "atLedgerClosedAt": "2026-12-01T15:35:35Z"
+          },
+          "exitQualifiedLedgerSeq": 65771365,
+          "exitQualifiedLedgerClosedAt": "2026-12-01T16:35:35Z",
+          "longestGapSeconds": 965,
+          "longGap": false
+        }
+      }
+    ],
+    "provenance": {
+      "ledgerSeq": null,
+      "ledgerClosedAt": null,
+      "computedAt": null,
+      "methodologyVersion": "1.0.8-draft",
+      "dataSource": null,
+      "stalenessSeconds": null,
+      "apiUrl": "http://127.0.0.1:54491/v1"
+    }
+  }
+}

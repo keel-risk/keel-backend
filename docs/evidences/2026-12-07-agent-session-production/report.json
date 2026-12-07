@@ -1,0 +1,137 @@
+{
+  "recordedAt": "2026-12-07T02:12:59.071Z",
+  "api": "https://api.keels.app/v1",
+  "server": {
+    "command": "npx -y @keel-official/mcp@0.3.0",
+    "name": "keel",
+    "version": "0.3.0",
+    "repositoryHead": null
+  },
+  "asset": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+  "window": null,
+  "result": "PASS",
+  "calls": [
+    {
+      "n": 1,
+      "tool": "get_exposures",
+      "args": {},
+      "isError": false,
+      "apiExchanges": [
+        1
+      ],
+      "checks": [
+        {
+          "member": "exposures (the whole body)",
+          "match": true,
+          "toolSha256": "681486d7ed9a67640d93dec13f50dea654898caf923068b2c7920e2a47337551",
+          "apiSha256": "681486d7ed9a67640d93dec13f50dea654898caf923068b2c7920e2a47337551"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tool": "get_collapse_events",
+      "args": {
+        "assetId": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+      },
+      "isError": false,
+      "apiExchanges": [
+        2
+      ],
+      "checks": [
+        {
+          "member": "collapseEvents",
+          "match": true,
+          "toolSha256": "ca25a927d8f665e9f8eb9def7ef335ee1adfe865f0e04aebed85847fee7ef2a3",
+          "apiSha256": "ca25a927d8f665e9f8eb9def7ef335ee1adfe865f0e04aebed85847fee7ef2a3"
+        },
+        {
+          "member": "collapseRule",
+          "match": true,
+          "toolSha256": "b8e9cbb20bf26bbd973c2fe1031fd5d360ad98844b0fe338929b2754a1b19079",
+          "apiSha256": "b8e9cbb20bf26bbd973c2fe1031fd5d360ad98844b0fe338929b2754a1b19079"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tool": "get_band_transitions",
+      "args": {
+        "asset": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+      },
+      "isError": false,
+      "apiExchanges": [
+        3
+      ],
+      "checks": [
+        {
+          "member": "events (26 tool, 26 feed)",
+          "match": true,
+          "toolSha256": "ac5ec45d349d21c4306900cbc88cc48370c1e9f7ab01a88f449e8ea63fd996a0",
+          "apiSha256": "ac5ec45d349d21c4306900cbc88cc48370c1e9f7ab01a88f449e8ea63fd996a0",
+          "note": "one line per entry, the feed side XML-unescaped"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tool": "get_band_transitions",
+      "args": {},
+      "isError": false,
+      "apiExchanges": [
+        4
+      ],
+      "checks": [
+        {
+          "member": "events (200 tool, 200 feed)",
+          "match": true,
+          "toolSha256": "ca3728dfcbbdb12e7c7f55210993d183c75a6f293d667f8617ecb67474b4f562",
+          "apiSha256": "ca3728dfcbbdb12e7c7f55210993d183c75a6f293d667f8617ecb67474b4f562",
+          "note": "one line per entry, the feed side XML-unescaped"
+        }
+      ]
+    }
+  ],
+  "api_exchanges": [
+    {
+      "n": 1,
+      "at": "2026-12-07T02:12:58.214Z",
+      "path": "/exposures",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "methodologyVersion": "1.0.8-draft",
+      "bytes": 26141,
+      "sha256": "957642b6ea7aed03466c58455e820668145478edb1cbc95df6cdbef3f220a487"
+    },
+    {
+      "n": 2,
+      "at": "2026-12-07T02:12:58.569Z",
+      "path": "/asset/USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history?resolution=day&limit=2000",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "methodologyVersion": "1.0.8-draft",
+      "bytes": 1157486,
+      "sha256": "a73d1443806074230ce8ed28d1ea6480cdda2f3edcf55931a01903b9c22d73d5"
+    },
+    {
+      "n": 3,
+      "at": "2026-12-07T02:12:58.786Z",
+      "path": "/feed.atom?asset=USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "status": 200,
+      "contentType": "application/atom+xml; charset=utf-8",
+      "methodologyVersion": "1.0.8-draft",
+      "bytes": 46640,
+      "sha256": "083e85b51861b203617d2d5d54c8cb00d3f02cd403622fa55e492871685c765f"
+    },
+    {
+      "n": 4,
+      "at": "2026-12-07T02:12:59.004Z",
+      "path": "/feed.atom",
+      "status": 200,
+      "contentType": "application/atom+xml; charset=utf-8",
+      "methodologyVersion": "1.0.8-draft",
+      "bytes": 319485,
+      "sha256": "5d2d8ec3f66504340af7ea17e18ddd3f61ec44f6b64ef1e77fd20d6786a4c630"
+    }
+  ]
+}

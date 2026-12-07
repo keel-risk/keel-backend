@@ -1,0 +1,42 @@
+[
+  {
+    "n": 1,
+    "at": "2026-12-07T02:12:58.214Z",
+    "path": "/exposures",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "methodologyVersion": "1.0.8-draft",
+    "bytes": 26141,
+    "sha256": "957642b6ea7aed03466c58455e820668145478edb1cbc95df6cdbef3f220a487"
+  },
+  {
+    "n": 2,
+    "at": "2026-12-07T02:12:58.569Z",
+    "path": "/asset/USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history?resolution=day&limit=2000",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "methodologyVersion": "1.0.8-draft",
+    "bytes": 1157486,
+    "sha256": "a73d1443806074230ce8ed28d1ea6480cdda2f3edcf55931a01903b9c22d73d5"
+  },
+  {
+    "n": 3,
+    "at": "2026-12-07T02:12:58.786Z",
+    "path": "/feed.atom?asset=USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+    "status": 200,
+    "contentType": "application/atom+xml; charset=utf-8",
+    "methodologyVersion": "1.0.8-draft",
+    "bytes": 46640,
+    "sha256": "083e85b51861b203617d2d5d54c8cb00d3f02cd403622fa55e492871685c765f"
+  },
+  {
+    "n": 4,
+    "at": "2026-12-07T02:12:59.004Z",
+    "path": "/feed.atom",
+    "status": 200,
+    "contentType": "application/atom+xml; charset=utf-8",
+    "methodologyVersion": "1.0.8-draft",
+    "bytes": 319485,
+    "sha256": "5d2d8ec3f66504340af7ea17e18ddd3f61ec44f6b64ef1e77fd20d6786a4c630"
+  }
+]
