@@ -1,0 +1,95 @@
+# SOW 2, closing: every requirement and the evidence that answers it
+
+**Status:** DRAFT. Claude drafted it on 7 December 2026; Al reviews and signs. It is finished on
+or after 18 December 2026, when the open rows below are closed or stated as not met.
+**Rubric:** the 14, 5 and 7 requirements of `sow-2-d1-week1-04-audit-and-overall-breakdown.md`
+sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edited.
+**Repositories:** keel-backend unless a row says otherwise. An evidence directory is under
+`docs/evidences/`.
+
+## 1. Where it stands on 7 December 2026
+
+| Deliverable | Score | Open |
+|---|---:|---|
+| D1 Lending Exposure Map | 13.25 of 14, **95%** | the dashboard view is not live (12); the pool count is not proven for 4 to 22 November (8) |
+| D2 Depth Collapse Timeline | 4.5 of 5, **90%** | the timeline in the asset view is not live (5) |
+| D3 Risk Signal Distribution | 7 of 7, **100%** | none, once pull request #31 is merged; the live delivery log runs to 18 December |
+| Mean | **95%** | |
+
+## 2. Deliverable 1
+
+| # | Requirement | Score | Evidence |
+|---|---|---:|---|
+| 1 | Read every Blend pool through Soroban RPC | 1 | `2026-11-30-blend-pool-recount-sprint-start/` (12 pools, 0 failed); `2026-12-02-blend-exposure-production/`; every pool read as every factory pool under `sow-2-statement-01-blend-v2-pool-count.md` |
+| 2 | Reserves and supplied amount per reserve | 1 | the same two; total supplied labelled an upper bound (DEC-025) |
+| 3 | The configured oracle contract | 1 | `2026-11-24-blend-oracle-landscape/` |
+| 4 | The oracle source class | 1 | `2026-11-24-blend-oracle-classification/` (approved by Al, 30 November) and `-recheck/` |
+| 5 | Raw reads stored with ledger provenance | 1 | `2026-12-02-blend-exposure-production/`; the `keel-blend` service every six hours since 2 December (`scripts/blend-ingestion/RUNBOOK.md` section 6.1) |
+| 6 | Every row carries `LedgerSeq` and `MethodologyVersion`, decimal strings | 1 | the same, and the contract's `Exposure` schema |
+| 7 | The comparison rule documented in `docs/methodology` | 1 | `docs/methodology/12-exposure-comparison.md`, ratified 29 November; DEC-025, DEC-027, DEC-028 |
+| 8 | Pool count recorded, all pools at sprint start covered | **0.75** | `2026-11-04-blend-v2-pool-census/`, `2026-11-30-blend-pool-recount-sprint-start/`, `2026-12-07-blend-pool-coverage/`. **Open:** deployments from 4 to about 22 November are not proven either way. Closed by Al's Hubble query in the last of these |
+| 9 | At least 10 reserves cross-checked against getters and the web app at the same ledger | 1 | `2026-11-29-blend-same-ledger-crosscheck/`, `2026-11-29-blend-webapp-same-ledger/` |
+| 10 | New read-only API endpoints | 1 | `GET /v1/exposures`, `2026-12-02-blend-exposure-production/` |
+| 11 | The endpoint documented in OpenAPI with examples | 1 | `docs/api/keel-openapi.yaml`, contract 1.16.0, with regenerated mocks |
+| 12 | Dashboard view of exposure next to depth and `C_max` | **0.5** | built in keel-dashboard, branch `feat/exposure-and-collapse-views`. **Open:** not merged, not live on keels.app |
+| 13 | Evidence: the ingestion runbook | 1 | `scripts/blend-ingestion/RUNBOOK.md` |
+| 14 | Evidence: every pool's reserves next to Keel's depth at a stated ledger | 1 | `2026-12-02-blend-exposure-production/` (it supersedes `2026-11-24-blend-pools-beside-keel-depth/`) |
+
+## 3. Deliverable 2
+
+| # | Requirement | Score | Evidence |
+|---|---|---:|---|
+| 1 | The collapse definition | 1 | DEC-030; `docs/methodology/13-collapse-timeline.md`, ratified 3 December |
+| 2 | Markers on `/history` | 1 | `2026-12-06-collapse-markers-production/`: 85 assets, 361 events, the feed agrees with every one |
+| 3 | A hand-worked fixture and a conformance test | 1 | `testdata/fixtures/collapse-timeline.md` and `collapse-timeline-ustry.md`, read by `internal/conformance/collapse_test.go` |
+| 4 | The DEC-003 contract change and regenerated mocks | 1 | `docs/api/keel-openapi.yaml` (`collapseEvents` and `collapseRule` since 1.14.0) and `docs/api/mocks/` |
+| 5 | The timeline in the asset view | **0.5** | built in keel-dashboard, the same branch as D1 item 12. **Open:** not live |
+
+## 4. Deliverable 3
+
+| # | Requirement | Score | Evidence |
+|---|---|---:|---|
+| 1 | RSS/Atom feed | 1 | `2026-12-06-collapse-signals-production/`: `transition`, `collapse_entry` and `collapse_exit` on `/v1/feed.atom`, 49 of 49 collapse events equal to `/history` |
+| 2 | SSE stream | 1 | the same, and `2026-12-07-nginx-proxy-and-rate-limit/` (held through the proxy with heartbeats) |
+| 3 | The 900 second delivery target | 1 | `2026-12-03-delivery-replay-sprint/`: 251 of 251 replayed, rerun on the merged code; live log on the host, 3 to 8 December: 112 of 112 transitions within 900 s, connected 99.98%. **To add on 18 December:** the log's final summary |
+| 4 | At least 3 new keel-mcp tools | 1 | keel-mcp `get_exposures`, `get_collapse_events`, `get_band_transitions` |
+| 5 | A scoped npm release | 1 | `@keel-official/mcp@0.3.0`, 3 December 2026 |
+| 6 | The recorded agent session | 1 | `2026-12-07-agent-session-model/` (a model chose the calls; pull request #31, open) and `2026-12-07-agent-session-production/` (the scripted byte check) |
+| 7 | Rate limits and error handling | 1 | `2026-12-07-nginx-proxy-and-rate-limit/`; `internal/api/errors_test.go` |
+
+**Collapse exits and the 900 seconds.** The live log shows `collapse_exit` delivered 3,600 to
+4,500 s after the exit's reading. That is the rule, not a delay: an exit is announced at the
+reading that qualifies it under DEC-030, about T = 1 hour after the first clean reading, and the
+900 s target of DEC-031 point 4 is stated for transitions. Pull request #32's
+`TestHubEmitsACollapseExitOnceAtTheReadingItQualifies` pins that behaviour.
+
+## 5. Week 4 outputs
+
+| Output | State | Evidence |
+|---|---|---|
+| Error handling and rate limits | done | `2026-12-07-nginx-proxy-and-rate-limit/` |
+| Regression tests | done, pending merge | pull request #32: a map of the tests behind every SOW 2 surface, and two tests added (a live collapse exit, the stream's asset filter) |
+| Demo recording | **Al to state** | if the SOW means the agent session, `2026-12-07-agent-session-model/`; if it means a video, as in SOW 1, it is not made |
+| Evidence | this file | finished on 18 December |
+
+## 6. What is not met, and stays not met
+
+- **Week 1, "first interviews scheduled".** None was scheduled by 27 November (decision sheet
+  E4). It cannot be met after the week.
+
+## 7. Before signing
+
+- [ ] Al's Hubble query, `2026-12-07-blend-pool-coverage/` section 4: D1 item 8 to 1, or a
+      pool to add.
+- [ ] The dashboard merged and live: D1 item 12 and D2 item 5 to 1.
+- [ ] Pull requests #31 and #32 merged.
+- [ ] The delivery log's summary on 18 December added to D3 item 3.
+- [ ] The demo recording row of section 5 stated.
+- [ ] The evidence READMEs that still read DRAFT after their merge: Al states them reviewed, as
+      earlier evidence does ("REVIEWED by Al, date").
+
+## Sign-off
+
+| | Name | Date |
+|---|---|---|
+| Builder | | |
