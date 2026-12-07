@@ -167,13 +167,26 @@ type item struct {
 type replayReader struct {
 	api.Reader
 	items []*item
+	// latency is how long each Transitions read takes. Production's took 10 to 13 s on
+	// 3 December 2026 (GET /v1/feed.atom, which runs the same query), and the hub emits
+	// what a poll found only when its read returns, so an instant in-memory read would
+	// understate delivery by that much. The rows a read returns are the ones stored when
+	// it began, as in a database snapshot.
+	latency time.Duration
 }
 
 // Transitions answers as store.Transitions does: every stored transition whose later
 // reading closed at or after since, oldest first. A transition is stored once its
 // storage time has passed, and not before.
-func (r *replayReader) Transitions(_ context.Context, since time.Time, _ string) ([]store.Transition, error) {
+func (r *replayReader) Transitions(ctx context.Context, since time.Time, _ string) ([]store.Transition, error) {
 	now := time.Now()
+	if r.latency > 0 {
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(r.latency):
+		}
+	}
 	var out []store.Transition
 	for _, it := range r.items {
 		if !it.storedAt.After(now) && !it.shifted.Later.LedgerClosedAt.Before(since) {
@@ -256,6 +269,7 @@ func run() error {
 	maxWait := flag.Duration("max-wait", 20*time.Minute, "how long after the last transition is stored to wait for it")
 	from := flag.String("from", "", "RFC 3339; replay only transitions whose recorded later reading closed at or after this")
 	until := flag.String("until", "", "RFC 3339; and before this, such as the moment the live delivery log connected")
+	latency := flag.Duration("store-latency", 0, "how long each store read takes; set it to production's (see README)")
 	flag.Parse()
 	if *in == "" || *out == "" {
 		flag.Usage()
@@ -304,7 +318,7 @@ func run() error {
 	// The whole schedule is built before the stream opens, so the hub never reads it while
 	// it is written. The first close is 20 s out: the hub's first poll, at the stream's
 	// opening, seeds what already exists, which is nothing, as a fresh `keel serve` would.
-	reader := &replayReader{}
+	reader := &replayReader{latency: *latency}
 	start := time.Now().UTC()
 	t0 := start.Add(20 * time.Second).Truncate(time.Second)
 	var lastStored time.Time
@@ -375,13 +389,13 @@ func run() error {
 	cancel()
 	finished := time.Now().UTC()
 
-	return report(*out, *in, reader.items, got, otherPair, *spacing, *maxWait, start, finished)
+	return report(*out, *in, reader.items, got, otherPair, *spacing, *maxWait, *latency, start, finished)
 }
 
 // ---------------------------------------------------------------- report
 
 func report(dir, in string, items []*item, got map[string]received, otherPair int,
-	spacing, maxWait time.Duration, start, finished time.Time) error {
+	spacing, maxWait, latencyUsed time.Duration, start, finished time.Time) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
@@ -451,6 +465,7 @@ func report(dir, in string, items []*item, got map[string]received, otherPair in
 		"overTarget":            over,
 		"spacing":               spacing.String(),
 		"maxWait":               maxWait.String(),
+		"storeLatency":          latencyUsed.String(),
 		"startedAt":             start.Format(time.RFC3339),
 		"finishedAt":            finished.Format(time.RFC3339),
 		"repositoryHead":        strings.TrimSpace(string(commit)),
@@ -478,13 +493,14 @@ API server of commit %s, %s to %s.
 | Delivered within 900 s | %d |
 | Delivered late | %d |
 | Not emitted within the wait (%s) | %d |
+| Store read latency simulated | %s |
 | Median / 95th percentile / maximum delivery | %v / %v / %v s |
 
 Delivery is emittedAt minus the later reading's ledgerClosedAt, both shifted by one
 offset per transition. Its scanner part is each transition's recorded
 computedAt minus ledgerClosedAt; its API part is measured. replay.csv has every row.
 `, result, sum["recordedFrom"], sum["recordedTo"], sum["repositoryHead"], sum["startedAt"], sum["finishedAt"],
-		len(items), otherPair, within, late, maxWait, missing, sum["medianDeliverySeconds"], sum["p95DeliverySeconds"], sum["maxDeliverySeconds"])
+		len(items), otherPair, within, late, maxWait, missing, latencyUsed, sum["medianDeliverySeconds"], sum["p95DeliverySeconds"], sum["maxDeliverySeconds"])
 	if len(over) > 0 {
 		md += "\n## Over the target\n\n"
 		for _, o := range over {

@@ -48,6 +48,12 @@ go run ./scripts/delivery-replay \
   -until 2026-12-03T10:33:57Z
 ```
 
+Add `-store-latency 9s` to read the store at production's speed: the transitions read took 12.7 s
+on production on 3 December 2026, and the in-memory store answers at once, which flatters the
+API part. Keep it under 10 s, the hub's read timeout (`internal/api/signals.go`), or every poll
+fails and nothing is emitted; at 15 s that is what happened, on all 251 transitions of
+`docs/evidences/2026-12-03-delivery-replay-sprint/store-latency-15s/`.
+
 It writes `replay.csv` (one row per transition: recorded close and storage delay, replayed
 emission, delivery, within 900 s), `summary.json` and `REPORT.md`, and exits 1 if any
 transition was late or not emitted. Runtime is about `spacing × transitions` plus the largest
@@ -66,8 +72,9 @@ storage delay.
 
 Against the 116 transitions of the production feed's seven days (26 November to 3 December,
 built from `/v1/feed.atom`, which carries `computedAt`): 116 delivered within 900 s, median
-13.4 s, 95th percentile 21.4 s, maximum 34.4 s. The API part (delivery minus recorded storage delay) was 0.07 to
-14.89 s on every row, inside the 15 s poll, and never negative. A row stored 120 s after its
+13.4 s, 95th percentile 21.4 s, maximum 34.4 s. With an instant store, the API part (delivery minus recorded storage
+delay) was 0.07 to 14.89 s on every row, inside the 15 s poll, and never negative; production's
+own was 18 to 34 s, because its read is slow, which is what `-store-latency` is for. A row stored 120 s after its
 close was delivered at 130.1 s. A row stored 905 s after its close was delivered at 914 s and
 reported as late: `REPORT.md` read FAIL, listed it under "Over the target", and the program
 exited 1, so a late transition cannot pass unnoticed.

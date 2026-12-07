@@ -1,0 +1,19 @@
+{
+  "deliveredLate": 0,
+  "deliveredWithin900s": 251,
+  "finishedAt": "2026-12-03T13:01:13Z",
+  "input": "docs/evidences/2026-12-03-delivery-replay-sprint/raw/transitions-sprint.csv",
+  "maxDeliverySeconds": "34.530",
+  "maxWait": "20m0s",
+  "medianDeliverySeconds": "13.529",
+  "notEmittedWithinWait": 0,
+  "otherPairSetAside": 0,
+  "overTarget": null,
+  "p95DeliverySeconds": "20.530",
+  "recordedFrom": "2026-11-21T02:49:54Z",
+  "recordedTo": "2026-12-03T07:44:24Z",
+  "repositoryHead": "be82f8693a909b4c37be473b08b6a37f2c41343d",
+  "spacing": "2s",
+  "startedAt": "2026-12-03T12:52:27Z",
+  "transitions": 251
+}
