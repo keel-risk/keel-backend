@@ -1,0 +1,6 @@
+{
+ "minCleanReadings": 4,
+ "minCleanSpanSeconds": 3600,
+ "longGapSeconds": 3600,
+ "definition": "docs/methodology/13-collapse-timeline.md"
+}

@@ -1,0 +1,340 @@
+{
+ "asset": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+ "quote": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+ "windows": [
+  {
+   "from": 64302276,
+   "to": 65857475,
+   "points": 21,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": [
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 64398491,
+      "afterLedgerClosedAt": "2026-09-12T19:57:44Z",
+      "atLedgerSeq": 64398653,
+      "atLedgerClosedAt": "2026-09-12T20:12:46Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 64398653,
+      "afterLedgerClosedAt": "2026-09-12T20:12:46Z",
+      "atLedgerSeq": 64398814,
+      "atLedgerClosedAt": "2026-09-12T20:27:45Z"
+     },
+     "exitQualifiedLedgerSeq": 64399622,
+     "exitQualifiedLedgerClosedAt": "2026-09-12T21:42:46Z",
+     "longestGapSeconds": 899,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 64429461,
+      "afterLedgerClosedAt": "2026-09-14T19:57:43Z",
+      "atLedgerSeq": 64429622,
+      "atLedgerClosedAt": "2026-09-14T20:12:45Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 64429622,
+      "afterLedgerClosedAt": "2026-09-14T20:12:45Z",
+      "atLedgerSeq": 64429784,
+      "atLedgerClosedAt": "2026-09-14T20:27:46Z"
+     },
+     "exitQualifiedLedgerSeq": 64430430,
+     "exitQualifiedLedgerClosedAt": "2026-09-14T21:27:49Z",
+     "longestGapSeconds": 901,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 64444895,
+      "afterLedgerClosedAt": "2026-09-15T19:57:45Z",
+      "atLedgerSeq": 64445055,
+      "atLedgerClosedAt": "2026-09-15T20:12:41Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 64445055,
+      "afterLedgerClosedAt": "2026-09-15T20:12:41Z",
+      "atLedgerSeq": 64445216,
+      "atLedgerClosedAt": "2026-09-15T20:27:46Z"
+     },
+     "exitQualifiedLedgerSeq": 64446020,
+     "exitQualifiedLedgerClosedAt": "2026-09-15T21:42:41Z",
+     "longestGapSeconds": 905,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 64564254,
+      "afterLedgerClosedAt": "2026-09-22T19:57:28Z",
+      "atLedgerSeq": 64564434,
+      "atLedgerClosedAt": "2026-09-22T20:12:28Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 64564434,
+      "afterLedgerClosedAt": "2026-09-22T20:12:28Z",
+      "atLedgerSeq": 64564615,
+      "atLedgerClosedAt": "2026-09-22T20:27:33Z"
+     },
+     "exitQualifiedLedgerSeq": 64565335,
+     "exitQualifiedLedgerClosedAt": "2026-09-22T21:27:33Z",
+     "longestGapSeconds": 905,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 64581535,
+      "afterLedgerClosedAt": "2026-09-23T19:57:33Z",
+      "atLedgerSeq": 64581715,
+      "atLedgerClosedAt": "2026-09-23T20:12:33Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 64581715,
+      "afterLedgerClosedAt": "2026-09-23T20:12:33Z",
+      "atLedgerSeq": 64581894,
+      "atLedgerClosedAt": "2026-09-23T20:27:28Z"
+     },
+     "exitQualifiedLedgerSeq": 64582615,
+     "exitQualifiedLedgerClosedAt": "2026-09-23T21:27:33Z",
+     "longestGapSeconds": 895,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 64611025,
+      "afterLedgerClosedAt": "2026-09-25T12:55:04Z",
+      "atLedgerSeq": 64611207,
+      "atLedgerClosedAt": "2026-09-25T13:10:14Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 64611207,
+      "afterLedgerClosedAt": "2026-09-25T13:10:14Z",
+      "atLedgerSeq": 64611386,
+      "atLedgerClosedAt": "2026-09-25T13:25:09Z"
+     },
+     "exitQualifiedLedgerSeq": 64612106,
+     "exitQualifiedLedgerClosedAt": "2026-09-25T14:25:09Z",
+     "longestGapSeconds": 895,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 64859598,
+      "afterLedgerClosedAt": "2026-10-09T22:09:32Z",
+      "atLedgerSeq": 64859777,
+      "atLedgerClosedAt": "2026-10-09T22:24:27Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 64859777,
+      "afterLedgerClosedAt": "2026-10-09T22:24:27Z",
+      "atLedgerSeq": 64859958,
+      "atLedgerClosedAt": "2026-10-09T22:39:32Z"
+     },
+     "exitQualifiedLedgerSeq": 64860857,
+     "exitQualifiedLedgerClosedAt": "2026-10-09T23:54:27Z",
+     "longestGapSeconds": 905,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65089277,
+      "afterLedgerClosedAt": "2026-10-23T05:09:28Z",
+      "atLedgerSeq": 65089457,
+      "atLedgerClosedAt": "2026-10-23T05:24:28Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65089457,
+      "afterLedgerClosedAt": "2026-10-23T05:24:28Z",
+      "atLedgerSeq": 65089637,
+      "atLedgerClosedAt": "2026-10-23T05:39:28Z"
+     },
+     "exitQualifiedLedgerSeq": 65090357,
+     "exitQualifiedLedgerClosedAt": "2026-10-23T06:39:28Z",
+     "longestGapSeconds": 900,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65217976,
+      "afterLedgerClosedAt": "2026-10-30T15:54:24Z",
+      "atLedgerSeq": 65218157,
+      "atLedgerClosedAt": "2026-10-30T16:09:29Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65218157,
+      "afterLedgerClosedAt": "2026-10-30T16:09:29Z",
+      "atLedgerSeq": 65218337,
+      "atLedgerClosedAt": "2026-10-30T16:24:29Z"
+     },
+     "exitQualifiedLedgerSeq": 65219057,
+     "exitQualifiedLedgerClosedAt": "2026-10-30T17:24:29Z",
+     "longestGapSeconds": 900,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65622518,
+      "afterLedgerClosedAt": "2026-11-23T01:50:36Z",
+      "atLedgerSeq": 65622698,
+      "atLedgerClosedAt": "2026-11-23T02:05:36Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65622698,
+      "afterLedgerClosedAt": "2026-11-23T02:05:36Z",
+      "atLedgerSeq": 65622878,
+      "atLedgerClosedAt": "2026-11-23T02:20:36Z"
+     },
+     "exitQualifiedLedgerSeq": 65623598,
+     "exitQualifiedLedgerClosedAt": "2026-11-23T03:20:36Z",
+     "longestGapSeconds": 900,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65757686,
+      "afterLedgerClosedAt": "2026-11-30T21:35:35Z",
+      "atLedgerSeq": 65757866,
+      "atLedgerClosedAt": "2026-11-30T21:50:35Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65770465,
+      "afterLedgerClosedAt": "2026-12-01T15:20:35Z",
+      "atLedgerSeq": 65770645,
+      "atLedgerClosedAt": "2026-12-01T15:35:35Z"
+     },
+     "exitQualifiedLedgerSeq": 65771365,
+     "exitQualifiedLedgerClosedAt": "2026-12-01T16:35:35Z",
+     "longestGapSeconds": 965,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65791042,
+      "afterLedgerClosedAt": "2026-12-02T19:55:26Z",
+      "atLedgerSeq": 65791222,
+      "atLedgerClosedAt": "2026-12-02T20:10:26Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65791222,
+      "afterLedgerClosedAt": "2026-12-02T20:10:26Z",
+      "atLedgerSeq": 65791402,
+      "atLedgerClosedAt": "2026-12-02T20:25:26Z"
+     },
+     "exitQualifiedLedgerSeq": 65792122,
+     "exitQualifiedLedgerClosedAt": "2026-12-02T21:25:27Z",
+     "longestGapSeconds": 900,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65806746,
+      "afterLedgerClosedAt": "2026-12-03T17:44:14Z",
+      "atLedgerSeq": 65806926,
+      "atLedgerClosedAt": "2026-12-03T17:59:14Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65806926,
+      "afterLedgerClosedAt": "2026-12-03T17:59:14Z",
+      "atLedgerSeq": 65807106,
+      "atLedgerClosedAt": "2026-12-03T18:14:14Z"
+     },
+     "exitQualifiedLedgerSeq": 65807826,
+     "exitQualifiedLedgerClosedAt": "2026-12-03T19:14:14Z",
+     "longestGapSeconds": 900,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65827624,
+      "afterLedgerClosedAt": "2026-12-04T22:44:15Z",
+      "atLedgerSeq": 65827803,
+      "atLedgerClosedAt": "2026-12-04T22:59:11Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65827984,
+      "afterLedgerClosedAt": "2026-12-04T23:14:16Z",
+      "atLedgerSeq": 65828163,
+      "atLedgerClosedAt": "2026-12-04T23:29:11Z"
+     },
+     "exitQualifiedLedgerSeq": 65828884,
+     "exitQualifiedLedgerClosedAt": "2026-12-05T00:29:17Z",
+     "longestGapSeconds": 905,
+     "longGap": false
+    },
+    {
+     "openAtStart": false,
+     "ongoing": false,
+     "entry": {
+      "afterLedgerSeq": 65837834,
+      "afterLedgerClosedAt": "2026-12-05T12:55:12Z",
+      "atLedgerSeq": 65838014,
+      "atLedgerClosedAt": "2026-12-05T13:10:12Z"
+     },
+     "exit": {
+      "afterLedgerSeq": 65838014,
+      "afterLedgerClosedAt": "2026-12-05T13:10:12Z",
+      "atLedgerSeq": 65838194,
+      "atLedgerClosedAt": "2026-12-05T13:25:12Z"
+     },
+     "exitQualifiedLedgerSeq": 65838914,
+     "exitQualifiedLedgerClosedAt": "2026-12-05T14:25:13Z",
+     "longestGapSeconds": 900,
+     "longGap": false
+    }
+   ]
+  },
+  {
+   "from": 62747076,
+   "to": 64302275,
+   "points": 0,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": []
+  },
+  {
+   "from": 61191876,
+   "to": 62747075,
+   "points": 0,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": []
+  },
+  {
+   "from": 60000000,
+   "to": 61191875,
+   "points": 0,
+   "dataSource": "horizon",
+   "methodologyVersion": "1.0.8-draft",
+   "collapseEvents": []
+  }
+ ],
+ "earliestPoint": 64401077
+}

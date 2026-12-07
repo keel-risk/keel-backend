@@ -1,0 +1,20 @@
+{
+ "readAt": "2026-12-06T16:17:15Z",
+ "api": "https://api.keels.app/v1",
+ "buildRevision": "974891110aaaec2b5e7e571adbb9d6b661cad99c",
+ "methodologyVersion": "1.0.8-draft",
+ "latestScanLedgerSeq": 65857475,
+ "floorLedger": 60000000,
+ "windowsPerAsset": 4,
+ "assets": 85,
+ "assetsWithEvents": 57,
+ "events": 361,
+ "ongoing": 49,
+ "openAtStart": 46,
+ "longGap": 47,
+ "feedTransitionsIntoCritical": 51,
+ "feedMatchedAsEntry": 25,
+ "feedInsideAnOpenEvent": 26,
+ "feedUnmatched": [],
+ "requests": 343
+}
