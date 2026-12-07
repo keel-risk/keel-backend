@@ -583,3 +583,96 @@ func TestHubDeliversAWholeRoundWithoutDroppingTheStream(t *testing.T) {
 		t.Errorf("stream got %d entries, want %d", len(sub.ch), assets)
 	}
 }
+
+// The exit of a collapse reaches a stream at the poll after the reading at which it
+// qualifies (DEC-030: N clean readings spanning T) and not before, and only once. Its
+// `later` is the first clean reading, so on production its delivery measured from that
+// reading's close is about T: the delivery log's collapse_exit lines of 3 to 8 December
+// 2026 sit at 3,600 to 4,500 s for this reason, and the 900 s target is for transitions.
+func TestHubEmitsACollapseExitOnceAtTheReadingItQualifies(t *testing.T) {
+	start := time.Now().UTC().Add(-6 * time.Hour).Truncate(time.Second)
+	f := &fakeReader{collapseSeries: []fakeSeries{ustrySeries(start, domain.BandLow, domain.BandCritical)}}
+	s, _ := signalServer(t, f)
+	hub := s.signals
+	sub := &subscriber{ip: "a", filter: signalFilter{kinds: map[string]bool{kindCollapseExit: true}}, ch: make(chan signalEventJSON, 8)}
+	hub.subs[sub] = struct{}{}
+
+	seen := map[string]time.Time{}
+	hub.poll(seen, false)
+
+	qualifiedAt := -1
+	for i := 0; i < 8; i++ {
+		f.collapseSeries[0] = f.collapseSeries[0].with(start, domain.BandLow)
+		expire(s)
+		hub.poll(seen, true)
+
+		readings := f.collapseSeries[0].readings
+		series := make([]domain.SeriesReading, len(readings))
+		for j, r := range readings {
+			series[j] = domain.SeriesReading{LedgerSeq: r.LedgerSeq, LedgerClosedAt: r.LedgerClosedAt, Band: r.Band}
+		}
+		events := domain.CollapseEvents(series, domain.DefaultCollapseRule)
+		qualified := len(events) == 1 && events[0].ExitQualified != nil
+		if qualified && qualifiedAt < 0 {
+			qualifiedAt = i
+		}
+
+		switch {
+		case !qualified && len(sub.ch) != 0:
+			t.Fatalf("after %d clean reading(s) an exit was emitted before it qualified", i+1)
+		case qualified && i == qualifiedAt && len(sub.ch) != 1:
+			t.Fatalf("after %d clean reading(s) the exit qualified and %d exits were emitted, want 1", i+1, len(sub.ch))
+		case qualified && i == qualifiedAt:
+			e := <-sub.ch
+			first := readings[2]
+			if e.Later.LedgerSeq != first.LedgerSeq || e.EmittedAt == nil || !strings.HasSuffix(e.ID, "/collapse_exit") {
+				t.Errorf("exit = %s, later %d, emittedAt %v, want later at the first clean reading %d", e.ID, e.Later.LedgerSeq, e.EmittedAt, first.LedgerSeq)
+			}
+		case qualified && len(sub.ch) != 0:
+			t.Fatalf("after %d clean reading(s) the exit was emitted again", i+1)
+		}
+	}
+	if qualifiedAt < domain.DefaultCollapseRule.MinCleanReadings-1 {
+		t.Errorf("the exit qualified after %d clean reading(s), fewer than N = %d", qualifiedAt+1, domain.DefaultCollapseRule.MinCleanReadings)
+	}
+	if qualifiedAt < 0 {
+		t.Fatal("eight clean readings two hours long never qualified an exit")
+	}
+}
+
+// A stream filtered to one asset receives that asset's events and no other's, for the
+// collapse kinds as for transitions (contract /stream, asset).
+func TestHubFiltersTheStreamByAsset(t *testing.T) {
+	start := time.Now().UTC().Add(-3 * time.Hour).Truncate(time.Second)
+	ustry := ustrySeries(start, domain.BandLow)
+	aqua := ustrySeries(start, domain.BandLow)
+	aqua.asset.ID = 8
+	aqua.asset.Base.Code = "AQUA"
+	f := &fakeReader{collapseSeries: []fakeSeries{ustry, aqua}}
+	s, _ := signalServer(t, f)
+	hub := s.signals
+
+	only := &subscriber{ip: "a", filter: signalFilter{base: &domain.Asset{Code: "USTRY", Issuer: testUSTRY.Issuer},
+		kinds: map[string]bool{kindCollapseEntry: true}}, ch: make(chan signalEventJSON, 4)}
+	every := &subscriber{ip: "b", filter: signalFilter{kinds: map[string]bool{kindCollapseEntry: true}}, ch: make(chan signalEventJSON, 4)}
+	hub.subs[only] = struct{}{}
+	hub.subs[every] = struct{}{}
+
+	seen := map[string]time.Time{}
+	hub.poll(seen, false)
+	for i := range f.collapseSeries {
+		f.collapseSeries[i] = f.collapseSeries[i].with(start, domain.BandCritical)
+	}
+	expire(s)
+	hub.poll(seen, true)
+
+	if len(every.ch) != 2 {
+		t.Fatalf("unfiltered stream got %d entries, want 2", len(every.ch))
+	}
+	if len(only.ch) != 1 {
+		t.Fatalf("USTRY stream got %d entries, want 1", len(only.ch))
+	}
+	if e := <-only.ch; e.Asset.Code != "USTRY" {
+		t.Errorf("USTRY stream received %s's entry", e.Asset.Code)
+	}
+}
