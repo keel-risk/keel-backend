@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "keel": {
+      "command": "~/.nvm/versions/node/v24.14.1/bin/node",
+      "args": [
+        "~/Development/Stellar-Funding/keel/keel-mcp/scripts/mcp-tap.mjs",
+        "~/Development/Stellar-Funding/keel/keel-backend/docs/evidences/2026-12-07-agent-session-model/mcp-messages.jsonl",
+        "--",
+        "npx",
+        "-y",
+        "@keel-official/mcp@0.3.0"
+      ],
+      "env": {
+        "KEEL_API_URL": "http://127.0.0.1:62990/v1",
+        "KEEL_TIMEOUT_MS": "60000",
+        "PATH": "<inherited>"
+      }
+    }
+  }
+}

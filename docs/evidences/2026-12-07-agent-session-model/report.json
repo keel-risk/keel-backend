@@ -1,0 +1,225 @@
+{
+  "recordedFrom": "2026-12-07T20:05:26.495Z",
+  "recordedTo": "2026-12-07T20:06:01.308Z",
+  "api": "https://api.keels.app/v1",
+  "host": {
+    "command": "claude -p <prompt.txt> --mcp-config /var/folders/5k/xz7jtj_d25g439n_n9w4js_c0000gn/T/keel-agent-session-KwbL9x/mcp-config.json --strict-mcp-config --tools  --allowedTools mcp__keel --output-format stream-json --verbose --no-session-persistence --setting-sources project --disable-slash-commands --max-budget-usd 2 --model opus",
+    "exitCode": 0,
+    "claudeCodeVersion": "2.1.311",
+    "model": "claude-opus-5-5",
+    "tools": [
+      "mcp__keel__audit_blend_pool",
+      "mcp__keel__check_collateral_size",
+      "mcp__keel__compare_assets",
+      "mcp__keel__estimate_trade_depth",
+      "mcp__keel__find_asset",
+      "mcp__keel__get_asset_risk",
+      "mcp__keel__get_band_transitions",
+      "mcp__keel__get_collapse_events",
+      "mcp__keel__get_exposures",
+      "mcp__keel__get_methodology",
+      "mcp__keel__get_risk_history",
+      "mcp__keel__keel_status",
+      "mcp__keel__list_assets"
+    ],
+    "mcpServers": [
+      {
+        "name": "keel",
+        "status": "connected",
+        "source": "dynamic"
+      }
+    ],
+    "turns": 4,
+    "costUsd": 0.3235922,
+    "isError": false
+  },
+  "server": {
+    "command": "npx -y @keel-official/mcp@0.3.0",
+    "recorderHead": "83a5cf43f31bfa37015361392da71248591d6a40"
+  },
+  "result": "PASS",
+  "toolUsesInTranscript": [
+    "mcp__keel__get_exposures",
+    "mcp__keel__get_collapse_events",
+    "mcp__keel__get_band_transitions"
+  ],
+  "calls": [
+    {
+      "n": 1,
+      "tool": "get_exposures",
+      "args": {},
+      "requestedAt": "2026-12-07T20:05:29.731Z",
+      "answeredAt": "2026-12-07T20:05:38.390Z",
+      "isError": false,
+      "compared": true,
+      "apiExchange": 3,
+      "checks": [
+        {
+          "member": "exposures (the whole body)",
+          "match": true,
+          "toolSha256": "a305e8d117f64beec7d1c89875a5719f1b3a05c18179d9a02c0fba0366e1633e",
+          "apiSha256": "a305e8d117f64beec7d1c89875a5719f1b3a05c18179d9a02c0fba0366e1633e"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tool": "get_collapse_events",
+      "args": {
+        "assetId": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+      },
+      "requestedAt": "2026-12-07T20:05:30.468Z",
+      "answeredAt": "2026-12-07T20:05:30.891Z",
+      "isError": false,
+      "compared": true,
+      "apiExchange": 1,
+      "checks": [
+        {
+          "member": "collapseEvents",
+          "match": true,
+          "toolSha256": "ca25a927d8f665e9f8eb9def7ef335ee1adfe865f0e04aebed85847fee7ef2a3",
+          "apiSha256": "ca25a927d8f665e9f8eb9def7ef335ee1adfe865f0e04aebed85847fee7ef2a3"
+        },
+        {
+          "member": "collapseRule",
+          "match": true,
+          "toolSha256": "b8e9cbb20bf26bbd973c2fe1031fd5d360ad98844b0fe338929b2754a1b19079",
+          "apiSha256": "b8e9cbb20bf26bbd973c2fe1031fd5d360ad98844b0fe338929b2754a1b19079"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tool": "get_band_transitions",
+      "args": {
+        "asset": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+      },
+      "requestedAt": "2026-12-07T20:05:31.020Z",
+      "answeredAt": "2026-12-07T20:05:31.231Z",
+      "isError": false,
+      "compared": true,
+      "apiExchange": 2,
+      "checks": [
+        {
+          "member": "events (26 tool, 26 feed)",
+          "match": true,
+          "toolSha256": "ac5ec45d349d21c4306900cbc88cc48370c1e9f7ab01a88f449e8ea63fd996a0",
+          "apiSha256": "ac5ec45d349d21c4306900cbc88cc48370c1e9f7ab01a88f449e8ea63fd996a0",
+          "note": "one line per entry, the feed side XML-unescaped"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "ledgersNamed": [
+      "65877001",
+      "65877000",
+      "65876992",
+      "65876990",
+      "65875942",
+      "65875947",
+      "65518119",
+      "65622518",
+      "65622698",
+      "65622878",
+      "65623598",
+      "65757686",
+      "65757866",
+      "65770465",
+      "65770645",
+      "65771365",
+      "65791042",
+      "65791222",
+      "65791402",
+      "65792122",
+      "65806746",
+      "65806926",
+      "65807106",
+      "65807826",
+      "65827624",
+      "65827803",
+      "65827984",
+      "65828163",
+      "65828884",
+      "65837834",
+      "65838014",
+      "65838194",
+      "65838914",
+      "65860082",
+      "65860260",
+      "65860427",
+      "65861123"
+    ],
+    "ledgersFoundInApiBodies": [
+      "65877001",
+      "65877000",
+      "65876992",
+      "65876990",
+      "65875942",
+      "65875947",
+      "65518119",
+      "65622518",
+      "65622698",
+      "65622878",
+      "65623598",
+      "65757686",
+      "65757866",
+      "65770465",
+      "65770645",
+      "65771365",
+      "65791042",
+      "65791222",
+      "65791402",
+      "65792122",
+      "65806746",
+      "65806926",
+      "65807106",
+      "65807826",
+      "65827624",
+      "65827803",
+      "65827984",
+      "65828163",
+      "65828884",
+      "65837834",
+      "65838014",
+      "65838194",
+      "65838914",
+      "65860082",
+      "65860260",
+      "65860427",
+      "65861123"
+    ]
+  },
+  "api_exchanges": [
+    {
+      "n": 1,
+      "at": "2026-12-07T20:05:30.879Z",
+      "path": "/asset/USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history?resolution=day&limit=2000",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "methodologyVersion": "1.0.8-draft",
+      "bytes": 1157541,
+      "sha256": "f5fc18005ef4e8403b984e4f18ab8fbfa2f95249da5ff5061141f96c65387aff"
+    },
+    {
+      "n": 2,
+      "at": "2026-12-07T20:05:31.225Z",
+      "path": "/feed.atom?asset=USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+      "status": 200,
+      "contentType": "application/atom+xml; charset=utf-8",
+      "methodologyVersion": "1.0.8-draft",
+      "bytes": 46640,
+      "sha256": "083e85b51861b203617d2d5d54c8cb00d3f02cd403622fa55e492871685c765f"
+    },
+    {
+      "n": 3,
+      "at": "2026-12-07T20:05:38.387Z",
+      "path": "/exposures",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "methodologyVersion": "1.0.8-draft",
+      "bytes": 26102,
+      "sha256": "c0394c5b96a4570f9fa6872229fb1f900fd1765b332803ef84078413fa82e890"
+    }
+  ]
+}
