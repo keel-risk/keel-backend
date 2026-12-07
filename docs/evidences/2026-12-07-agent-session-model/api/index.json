@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "at": "2026-12-07T20:05:30.879Z",
+    "path": "/asset/USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/history?resolution=day&limit=2000",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "methodologyVersion": "1.0.8-draft",
+    "bytes": 1157541,
+    "sha256": "f5fc18005ef4e8403b984e4f18ab8fbfa2f95249da5ff5061141f96c65387aff"
+  },
+  {
+    "n": 2,
+    "at": "2026-12-07T20:05:31.225Z",
+    "path": "/feed.atom?asset=USTRY%3AGCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+    "status": 200,
+    "contentType": "application/atom+xml; charset=utf-8",
+    "methodologyVersion": "1.0.8-draft",
+    "bytes": 46640,
+    "sha256": "083e85b51861b203617d2d5d54c8cb00d3f02cd403622fa55e492871685c765f"
+  },
+  {
+    "n": 3,
+    "at": "2026-12-07T20:05:38.387Z",
+    "path": "/exposures",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "methodologyVersion": "1.0.8-draft",
+    "bytes": 26102,
+    "sha256": "c0394c5b96a4570f9fa6872229fb1f900fd1765b332803ef84078413fa82e890"
+  }
+]

@@ -1,0 +1,7 @@
+You are helping a credit risk analyst who is reviewing Stellar assets as lending collateral. Use the Keel tools to answer, and quote the ledger sequence and methodology version with every figure.
+
+1. Which Blend v2 reserves does Keel currently judge to EXCEED its max safe collateral, and which are WITHIN? Give each asset with its ratio.
+2. Has USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC been in a collapsed state? List its collapse events with entry and exit ledgers, and say whether any is still ongoing.
+3. Which band transitions has Keel's public feed published for that asset? Summarise the latest five.
+
+Answer concisely.
