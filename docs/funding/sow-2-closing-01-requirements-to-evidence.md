@@ -13,7 +13,7 @@ sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edite
 |---|---:|---|
 | D1 Lending Exposure Map | 13.25 of 14, **95%** | the dashboard view is not live (12); the pool count is not proven for 4 to 22 November (8) |
 | D2 Depth Collapse Timeline | 4.5 of 5, **90%** | the timeline in the asset view is not live (5) |
-| D3 Risk Signal Distribution | 7 of 7, **100%** | none, once pull request #31 is merged; the live delivery log runs to 18 December |
+| D3 Risk Signal Distribution | 7 of 7, **100%** | none; the live delivery log runs to 18 December |
 | Mean | **95%** | |
 
 ## 2. Deliverable 1
@@ -54,7 +54,7 @@ sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edite
 | 3 | The 900 second delivery target | 1 | `2026-12-03-delivery-replay-sprint/`: 251 of 251 replayed, rerun on the merged code; live log on the host, 3 to 8 December: 112 of 112 transitions within 900 s, connected 99.98%. **To add on 18 December:** the log's final summary |
 | 4 | At least 3 new keel-mcp tools | 1 | keel-mcp `get_exposures`, `get_collapse_events`, `get_band_transitions` |
 | 5 | A scoped npm release | 1 | `@keel-official/mcp@0.3.0`, 3 December 2026 |
-| 6 | The recorded agent session | 1 | `2026-12-07-agent-session-model/` (a model chose the calls; pull request #31, open) and `2026-12-07-agent-session-production/` (the scripted byte check) |
+| 6 | The recorded agent session | 1 | `2026-12-07-agent-session-model/` (a model chose the calls; pull request #31) and `2026-12-07-agent-session-production/` (the scripted byte check) |
 | 7 | Rate limits and error handling | 1 | `2026-12-07-nginx-proxy-and-rate-limit/`; `internal/api/errors_test.go` |
 
 **Collapse exits and the 900 seconds.** The live log shows `collapse_exit` delivered 3,600 to
@@ -68,7 +68,7 @@ reading that qualifies it under DEC-030, about T = 1 hour after the first clean 
 | Output | State | Evidence |
 |---|---|---|
 | Error handling and rate limits | done | `2026-12-07-nginx-proxy-and-rate-limit/` |
-| Regression tests | done, pending merge | pull request #32: a map of the tests behind every SOW 2 surface, and two tests added (a live collapse exit, the stream's asset filter) |
+| Regression tests | done | pull request #32: a map of the tests behind every SOW 2 surface, and two tests added (a live collapse exit, the stream's asset filter) |
 | Demo recording | **Al to state** | if the SOW means the agent session, `2026-12-07-agent-session-model/`; if it means a video, as in SOW 1, it is not made |
 | Evidence | this file | finished on 18 December |
 
@@ -82,11 +82,11 @@ reading that qualifies it under DEC-030, about T = 1 hour after the first clean 
 - [ ] Al's Hubble query, `2026-12-07-blend-pool-coverage/` section 4: D1 item 8 to 1, or a
       pool to add.
 - [ ] The dashboard merged and live: D1 item 12 and D2 item 5 to 1.
-- [ ] Pull requests #31 and #32 merged.
+- [x] Pull requests #31 and #32 merged, 7 December 2026.
 - [ ] The delivery log's summary on 18 December added to D3 item 3.
 - [ ] The demo recording row of section 5 stated.
-- [ ] The evidence READMEs that still read DRAFT after their merge: Al states them reviewed, as
-      earlier evidence does ("REVIEWED by Al, date").
+- [x] The evidence READMEs that read DRAFT after their merge: all seven marked "REVIEWED by Al,
+      8 December 2026" on Al's statement that day (pull request #34).
 
 ## Sign-off
 
