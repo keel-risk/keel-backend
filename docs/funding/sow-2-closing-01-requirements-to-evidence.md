@@ -86,7 +86,7 @@ December checks the log against the store's transitions for that.
 |---|---|---|
 | Error handling and rate limits | done | `2026-12-07-nginx-proxy-and-rate-limit/` |
 | Regression tests | done | pull request #32: a map of the tests behind every SOW 2 surface, and two tests added (a live collapse exit, the stream's asset filter) |
-| Demo recording | **Al to state** | if the SOW means the agent session, `2026-12-07-agent-session-model/`; if it means a video, as in SOW 1, it is not made |
+| Demo recording | **not made** | the SOW's Week 4 output is "Full workflow demonstrated from pool selection to exposure, timeline, feed delivery and keel-mcp answer; all artifacts publicly available", and its objective names the same steps. The agent session (`2026-12-07-agent-session-model/`) is the last step only. Pool selection, exposure beside depth and the timeline are dashboard views, so the recording waits on the dashboard going live |
 | Evidence | this file | finished on 18 December |
 
 ## 6. What is not met, and stays not met
@@ -101,7 +101,8 @@ December checks the log against the store's transitions for that.
 - [ ] The dashboard merged and live: D1 item 12 and D2 item 5 to 1.
 - [x] Pull requests #31 and #32 merged, 7 December 2026.
 - [ ] The delivery log's summary on 18 December added to D3 item 3.
-- [ ] The demo recording row of section 5 stated.
+- [x] The demo recording row of section 5 stated, 9 December 2026, from the SOW's Week 4 text.
+- [ ] The full workflow recorded once the dashboard is live.
 - [x] The evidence READMEs that read DRAFT after their merge: all seven marked "REVIEWED by Al,
       8 December 2026" on Al's statement that day (pull request #34).
 
