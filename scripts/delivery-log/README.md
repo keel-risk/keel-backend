@@ -47,3 +47,48 @@ Live evidence starts there.
 Tested against production on 3 December 2026: a 70 second connection held on the heartbeat,
 and a reconnect with a `Last-Event-ID` replayed two missed XLM transitions, both marked
 `resumed`.
+
+## The final reading, after the sprint (Al, then Claude)
+
+DEC-031 point 3 bounds the sprint at 2026-12-18T23:59:59Z. Read after **2026-12-19T00:30:00Z**
+(07:30 in Jakarta), so the last transitions of 18 December have been stored and emitted. The
+steps are those of the interim reading of 8 December
+(`docs/evidences/2026-12-08-delivery-log-crosscheck/`).
+
+**1. On the host (Al).** Read only; nothing is stopped or written outside the home directory.
+
+```bash
+sudo python3 -I /srv/app/keel/delivery-log/summarize.py /srv/app/keel/delivery-log/log \
+  --json ~/delivery-summary-final.json
+
+# The store's transitions of the sprint. As keel-deployer, never `sudo git`: a root-owned
+# object in .git fails the next deploy (scripts/deploy/RUNBOOK.md section 3.5).
+R=/srv/app/keel/keel-backend
+sudo -u keel-deployer git -C $R fetch -q origin main
+sudo -u keel-deployer git -C $R show origin/main:scripts/delivery-replay/export.sql \
+  | docker exec -i keel-prod-postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -q -v ON_ERROR_STOP=1' \
+  > ~/transitions-sprint-final.csv
+wc -l ~/transitions-sprint-final.csv
+
+sudo tar -czf ~/delivery-log-final.tgz -C /srv/app/keel/delivery-log log
+sudo chown "$USER" ~/delivery-summary-final.json ~/transitions-sprint-final.csv ~/delivery-log-final.tgz
+```
+
+Copy the three files off the host (`scp`) and keep them unedited.
+
+**2. The check (Claude, or anyone with Python 3).** From the repository root, into
+`docs/evidences/2026-12-19-delivery-log-sprint-final/`:
+
+```bash
+E=docs/evidences/2026-12-19-delivery-log-sprint-final
+mkdir -p $E/raw && cp <the three files> $E/raw/
+mkdir -p /tmp/dlog && tar -xzf $E/raw/delivery-log-final.tgz -C /tmp/dlog
+python3 -I scripts/delivery-log/crosscheck.py /tmp/dlog/log $E/raw/transitions-sprint-final.csv \
+  --until 2026-12-18T23:59:59Z --json $E/crosscheck.json > $E/crosscheck.txt
+```
+
+`--until` is the sprint's end, so a transition closed after it is out of the window even though
+the log and the export hold it. The sprint's transitions that closed before the log started,
+2026-12-03T10:33:57Z, are the replay's 251; the final evidence checks that the export's rows before
+that moment are still those 251, as the interim one did, so that every transition of the sprint
+is shown delivered either by the replay or live.
