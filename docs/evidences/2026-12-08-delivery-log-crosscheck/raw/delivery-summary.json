@@ -1,0 +1,65 @@
+{
+  "loggedFrom": "2026-12-03T10:33:57.255000+00:00",
+  "loggedTo": "2026-12-08T17:07:38.409090+00:00",
+  "connectedSeconds": 455533,
+  "spanSeconds": 455621,
+  "transition": {
+    "events": 140,
+    "withinTarget": 140,
+    "overTarget": [],
+    "medianSeconds": 14.660499999999999,
+    "maxSeconds": 40.88
+  },
+  "collapse": {
+    "events": 21,
+    "withinTarget": 10,
+    "overTarget": [
+      {
+        "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65841420/collapse_exit",
+        "deliverySeconds": 3806.648
+      },
+      {
+        "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65849377/collapse_exit",
+        "deliverySeconds": 3615.649
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65860427/collapse_exit",
+        "deliverySeconds": 3624.664
+      },
+      {
+        "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65861468/collapse_exit",
+        "deliverySeconds": 3612.661
+      },
+      {
+        "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65863061/collapse_exit",
+        "deliverySeconds": 4472.673
+      },
+      {
+        "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65869518/collapse_exit",
+        "deliverySeconds": 3625.67
+      },
+      {
+        "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65870421/collapse_exit",
+        "deliverySeconds": 4510.658
+      },
+      {
+        "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65873544/collapse_exit",
+        "deliverySeconds": 3614.658
+      },
+      {
+        "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65877338/collapse_exit",
+        "deliverySeconds": 3610.662
+      },
+      {
+        "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65880707/collapse_exit",
+        "deliverySeconds": 3629.673
+      },
+      {
+        "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65881875/collapse_exit",
+        "deliverySeconds": 3622.658
+      }
+    ],
+    "medianSeconds": 3610.662,
+    "maxSeconds": 4510.658
+  }
+}

@@ -1,0 +1,1192 @@
+{
+  "window": {
+    "from": "2026-12-03T10:33:57.255000+00:00",
+    "until": "2026-12-08T16:27:49.197000+00:00"
+  },
+  "gaps": [
+    {
+      "from": "2026-12-03T13:09:27.408000+00:00",
+      "to": "2026-12-03T13:09:40.861000+00:00",
+      "seconds": 13.453
+    },
+    {
+      "from": "2026-12-03T13:31:11.011000+00:00",
+      "to": "2026-12-03T13:31:25.024000+00:00",
+      "seconds": 14.013
+    },
+    {
+      "from": "2026-12-03T17:03:28.615000+00:00",
+      "to": "2026-12-03T17:03:40.986000+00:00",
+      "seconds": 12.371
+    },
+    {
+      "from": "2026-12-04T10:37:27.771000+00:00",
+      "to": "2026-12-04T10:37:40.837000+00:00",
+      "seconds": 13.066
+    },
+    {
+      "from": "2026-12-04T11:51:46.256000+00:00",
+      "to": "2026-12-04T11:51:57.748000+00:00",
+      "seconds": 11.492
+    },
+    {
+      "from": "2026-12-04T17:00:48.239000+00:00",
+      "to": "2026-12-04T17:00:58.287000+00:00",
+      "seconds": 10.048
+    },
+    {
+      "from": "2026-12-05T09:38:27.317000+00:00",
+      "to": "2026-12-05T09:38:30.599000+00:00",
+      "seconds": 3.282
+    },
+    {
+      "from": "2026-12-05T18:26:41.866000+00:00",
+      "to": "2026-12-05T18:26:48.626000+00:00",
+      "seconds": 6.76
+    },
+    {
+      "from": "2026-12-07T18:22:18.715000+00:00",
+      "to": "2026-12-07T18:22:19.918000+00:00",
+      "seconds": 1.203
+    },
+    {
+      "from": "2026-12-07T23:12:31.001000+00:00",
+      "to": "2026-12-07T23:12:32.199000+00:00",
+      "seconds": 1.198
+    },
+    {
+      "from": "2026-12-08T07:57:32.982000+00:00",
+      "to": "2026-12-08T07:57:34.250000+00:00",
+      "seconds": 1.268
+    }
+  ],
+  "storeTransitions": 140,
+  "live": 140,
+  "resumed": 0,
+  "pending": 0,
+  "missing": 0,
+  "liveWithin900s": 140,
+  "liveTransitionsNotInStore": [],
+  "rows": [
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65802066/transition",
+      "laterClosed": "2026-12-03T11:14:10.000000Z",
+      "laterComputed": "2026-12-03T11:14:18.406574Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 27.003
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65802246/transition",
+      "laterClosed": "2026-12-03T11:29:11.000000Z",
+      "laterComputed": "2026-12-03T11:29:16.862232Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.654
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65802955/transition",
+      "laterClosed": "2026-12-03T12:28:16.000000Z",
+      "laterComputed": "2026-12-03T12:28:19.368779Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 21.38
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65802966/transition",
+      "laterClosed": "2026-12-03T12:29:11.000000Z",
+      "laterComputed": "2026-12-03T12:29:18.779625Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.404
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65803146/transition",
+      "laterClosed": "2026-12-03T12:44:11.000000Z",
+      "laterComputed": "2026-12-03T12:44:17.443157Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 40.88
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65803494/transition",
+      "laterClosed": "2026-12-03T13:13:12.000000Z",
+      "laterComputed": "2026-12-03T13:13:19.559160Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 25.473
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65804046/transition",
+      "laterClosed": "2026-12-03T13:59:12.000000Z",
+      "laterComputed": "2026-12-03T13:59:18.954593Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 24.911
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65804214/transition",
+      "laterClosed": "2026-12-03T14:13:12.000000Z",
+      "laterComputed": "2026-12-03T14:13:19.368840Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 24.93
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65804226/transition",
+      "laterClosed": "2026-12-03T14:14:12.000000Z",
+      "laterComputed": "2026-12-03T14:14:17.792920Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 25.287
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65804394/transition",
+      "laterClosed": "2026-12-03T14:28:12.000000Z",
+      "laterComputed": "2026-12-03T14:28:19.537590Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 24.915
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65805126/transition",
+      "laterClosed": "2026-12-03T15:29:13.000000Z",
+      "laterComputed": "2026-12-03T15:29:17.987359Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.913
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65805306/transition",
+      "laterClosed": "2026-12-03T15:44:13.000000Z",
+      "laterComputed": "2026-12-03T15:44:18.796065Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.902
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65805308/transition",
+      "laterClosed": "2026-12-03T15:44:23.000000Z",
+      "laterComputed": "2026-12-03T15:44:29.690633Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 13.902
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65805668/transition",
+      "laterClosed": "2026-12-03T16:14:23.000000Z",
+      "laterComputed": "2026-12-03T16:14:28.056314Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 13.928
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65806926/transition",
+      "laterClosed": "2026-12-03T17:59:14.000000Z",
+      "laterComputed": "2026-12-03T17:59:20.924104Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.59
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65807106/transition",
+      "laterClosed": "2026-12-03T18:14:14.000000Z",
+      "laterComputed": "2026-12-03T18:14:21.091166Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.288
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65807814/transition",
+      "laterClosed": "2026-12-03T19:13:14.000000Z",
+      "laterComputed": "2026-12-03T19:13:19.061731Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.282
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65807994/transition",
+      "laterClosed": "2026-12-03T19:28:14.000000Z",
+      "laterComputed": "2026-12-03T19:28:19.183431Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.135
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65811605/transition",
+      "laterClosed": "2026-12-04T00:29:11.000000Z",
+      "laterComputed": "2026-12-04T00:29:17.232735Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.15
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65811785/transition",
+      "laterClosed": "2026-12-04T00:44:11.000000Z",
+      "laterComputed": "2026-12-04T00:44:16.509132Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.116
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65812864/transition",
+      "laterClosed": "2026-12-04T02:14:07.000000Z",
+      "laterComputed": "2026-12-04T02:14:16.858461Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 30.122
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65813045/transition",
+      "laterClosed": "2026-12-04T02:29:12.000000Z",
+      "laterComputed": "2026-12-04T02:29:16.492809Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 25.114
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65826183/transition",
+      "laterClosed": "2026-12-04T20:44:09.000000Z",
+      "laterComputed": "2026-12-04T20:44:17.461847Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 28.014
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65826363/transition",
+      "laterClosed": "2026-12-04T20:59:09.000000Z",
+      "laterComputed": "2026-12-04T20:59:17.641232Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 27.97
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65826723/transition",
+      "laterClosed": "2026-12-04T21:29:10.000000Z",
+      "laterComputed": "2026-12-04T21:29:17.362207Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.984
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65827263/transition",
+      "laterClosed": "2026-12-04T22:14:10.000000Z",
+      "laterComputed": "2026-12-04T22:14:17.364606Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.971
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65827791/transition",
+      "laterClosed": "2026-12-04T22:58:11.000000Z",
+      "laterComputed": "2026-12-04T22:58:18.851992Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 25.972
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65827793/transition",
+      "laterClosed": "2026-12-04T22:58:21.000000Z",
+      "laterComputed": "2026-12-04T22:58:30.637212Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 30.968
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65827802/transition",
+      "laterClosed": "2026-12-04T22:59:06.000000Z",
+      "laterComputed": "2026-12-04T22:59:16.539043Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 30.979
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65827803/transition",
+      "laterClosed": "2026-12-04T22:59:11.000000Z",
+      "laterComputed": "2026-12-04T22:59:20.325808Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 25.979
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65827974/transition",
+      "laterClosed": "2026-12-04T23:13:26.000000Z",
+      "laterComputed": "2026-12-04T23:13:32.019460Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.077
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65827983/transition",
+      "laterClosed": "2026-12-04T23:14:11.000000Z",
+      "laterComputed": "2026-12-04T23:14:19.775797Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.112
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65828163/transition",
+      "laterClosed": "2026-12-04T23:29:11.000000Z",
+      "laterComputed": "2026-12-04T23:29:17.722221Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.117
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65828163/transition",
+      "laterClosed": "2026-12-04T23:29:11.000000Z",
+      "laterComputed": "2026-12-04T23:29:21.601461Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.117
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65828343/transition",
+      "laterClosed": "2026-12-04T23:44:11.000000Z",
+      "laterComputed": "2026-12-04T23:44:17.509024Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 26.024
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65828523/transition",
+      "laterClosed": "2026-12-04T23:59:12.000000Z",
+      "laterComputed": "2026-12-04T23:59:17.229916Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 25.039
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65828717/transition",
+      "laterClosed": "2026-12-05T00:15:22.000000Z",
+      "laterComputed": "2026-12-05T00:15:32.727949Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 30.039
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65830325/transition",
+      "laterClosed": "2026-12-05T02:29:23.000000Z",
+      "laterComputed": "2026-12-05T02:29:28.659340Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.059
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65830502/transition",
+      "laterClosed": "2026-12-05T02:44:08.000000Z",
+      "laterComputed": "2026-12-05T02:44:17.421972Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 29.064
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65830504/transition",
+      "laterClosed": "2026-12-05T02:44:18.000000Z",
+      "laterComputed": "2026-12-05T02:44:27.716471Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 19.064
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65831402/transition",
+      "laterClosed": "2026-12-05T03:59:08.000000Z",
+      "laterComputed": "2026-12-05T03:59:18.239499Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 29.039
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65836204/transition",
+      "laterClosed": "2026-12-05T10:39:21.000000Z",
+      "laterComputed": "2026-12-05T10:39:27.344789Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 9.504
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65836384/transition",
+      "laterClosed": "2026-12-05T10:54:21.000000Z",
+      "laterComputed": "2026-12-05T10:54:27.311161Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 9.496
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65838014/transition",
+      "laterClosed": "2026-12-05T13:10:12.000000Z",
+      "laterComputed": "2026-12-05T13:10:17.964979Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 18.514
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65838181/transition",
+      "laterClosed": "2026-12-05T13:24:07.000000Z",
+      "laterComputed": "2026-12-05T13:24:15.711576Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.507
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65838193/transition",
+      "laterClosed": "2026-12-05T13:25:07.000000Z",
+      "laterComputed": "2026-12-05T13:25:14.028564Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 8.506
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65838194/transition",
+      "laterClosed": "2026-12-05T13:25:12.000000Z",
+      "laterComputed": "2026-12-05T13:25:17.516069Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 18.506
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65838361/transition",
+      "laterClosed": "2026-12-05T13:39:07.000000Z",
+      "laterComputed": "2026-12-05T13:39:16.007826Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.505
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65838373/transition",
+      "laterClosed": "2026-12-05T13:40:07.000000Z",
+      "laterComputed": "2026-12-05T13:40:14.521352Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 8.498
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65838553/transition",
+      "laterClosed": "2026-12-05T13:55:08.000000Z",
+      "laterComputed": "2026-12-05T13:55:14.377542Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 7.498
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65838901/transition",
+      "laterClosed": "2026-12-05T14:24:08.000000Z",
+      "laterComputed": "2026-12-05T14:24:15.690272Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 22.494
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65838912/transition",
+      "laterClosed": "2026-12-05T14:25:03.000000Z",
+      "laterComputed": "2026-12-05T14:25:14.483618Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.497
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65839081/transition",
+      "laterClosed": "2026-12-05T14:39:08.000000Z",
+      "laterComputed": "2026-12-05T14:39:15.662435Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 22.504
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65839633/transition",
+      "laterClosed": "2026-12-05T15:25:09.000000Z",
+      "laterComputed": "2026-12-05T15:25:13.544955Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 6.538
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65839983/transition",
+      "laterClosed": "2026-12-05T15:54:19.000000Z",
+      "laterComputed": "2026-12-05T15:54:26.942508Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 11.496
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65840341/transition",
+      "laterClosed": "2026-12-05T16:24:10.000000Z",
+      "laterComputed": "2026-12-05T16:24:15.646954Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 20.504
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65840532/transition",
+      "laterClosed": "2026-12-05T16:40:05.000000Z",
+      "laterComputed": "2026-12-05T16:40:12.882228Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.504
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65840701/transition",
+      "laterClosed": "2026-12-05T16:54:10.000000Z",
+      "laterComputed": "2026-12-05T16:54:15.452053Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 5.537
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65840712/transition",
+      "laterClosed": "2026-12-05T16:55:05.000000Z",
+      "laterComputed": "2026-12-05T16:55:12.306523Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.503
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65840892/transition",
+      "laterClosed": "2026-12-05T17:10:07.000000Z",
+      "laterComputed": "2026-12-05T17:10:14.161807Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 8.5
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65841060/transition",
+      "laterClosed": "2026-12-05T17:24:07.000000Z",
+      "laterComputed": "2026-12-05T17:24:16.419930Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.51
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65841420/transition",
+      "laterClosed": "2026-12-05T17:54:07.000000Z",
+      "laterComputed": "2026-12-05T17:54:15.776270Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.499
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65843801/transition",
+      "laterClosed": "2026-12-05T21:12:34.000000Z",
+      "laterComputed": "2026-12-05T21:12:41.849567Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.668
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65845239/transition",
+      "laterClosed": "2026-12-05T23:12:25.000000Z",
+      "laterComputed": "2026-12-05T23:12:30.165621Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 8.651
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65845421/transition",
+      "laterClosed": "2026-12-05T23:27:35.000000Z",
+      "laterComputed": "2026-12-05T23:27:41.507708Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 13.662
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65845781/transition",
+      "laterClosed": "2026-12-05T23:57:36.000000Z",
+      "laterComputed": "2026-12-05T23:57:41.038130Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.684
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65845792/transition",
+      "laterClosed": "2026-12-05T23:58:31.000000Z",
+      "laterComputed": "2026-12-05T23:58:36.446334Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 17.659
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65845995/transition",
+      "laterClosed": "2026-12-06T00:15:26.000000Z",
+      "laterComputed": "2026-12-06T00:15:36.731507Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 22.638
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65846332/transition",
+      "laterClosed": "2026-12-06T00:43:31.000000Z",
+      "laterComputed": "2026-12-06T00:43:37.641269Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 17.663
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65846692/transition",
+      "laterClosed": "2026-12-06T01:13:31.000000Z",
+      "laterComputed": "2026-12-06T01:13:36.726943Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 17.664
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65846861/transition",
+      "laterClosed": "2026-12-06T01:27:36.000000Z",
+      "laterComputed": "2026-12-06T01:27:40.985365Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.688
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65847229/transition",
+      "laterClosed": "2026-12-06T01:58:16.000000Z",
+      "laterComputed": "2026-12-06T01:58:26.368594Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 17.663
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65847590/transition",
+      "laterClosed": "2026-12-06T02:28:22.000000Z",
+      "laterComputed": "2026-12-06T02:28:27.985681Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 11.699
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65849377/transition",
+      "laterClosed": "2026-12-06T04:57:18.000000Z",
+      "laterComputed": "2026-12-06T04:57:29.755794Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 15.674
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65854598/transition",
+      "laterClosed": "2026-12-06T12:12:25.000000Z",
+      "laterComputed": "2026-12-06T12:12:29.680481Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 8.642
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65855140/transition",
+      "laterClosed": "2026-12-06T12:57:35.000000Z",
+      "laterComputed": "2026-12-06T12:57:41.494357Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 13.668
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65856040/transition",
+      "laterClosed": "2026-12-06T14:12:36.000000Z",
+      "laterComputed": "2026-12-06T14:12:41.117244Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.645
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65856220/transition",
+      "laterClosed": "2026-12-06T14:27:36.000000Z",
+      "laterComputed": "2026-12-06T14:27:41.669940Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.641
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65857840/transition",
+      "laterClosed": "2026-12-06T16:42:37.000000Z",
+      "laterComputed": "2026-12-06T16:42:41.072070Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 11.639
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65859397/transition",
+      "laterClosed": "2026-12-06T18:58:21.000000Z",
+      "laterComputed": "2026-12-06T18:58:28.062913Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.657
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65860260/transition",
+      "laterClosed": "2026-12-06T20:13:23.000000Z",
+      "laterComputed": "2026-12-06T20:13:31.484467Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.662
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65860427/transition",
+      "laterClosed": "2026-12-06T20:28:24.000000Z",
+      "laterComputed": "2026-12-06T20:28:31.290479Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 9.643
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65860939/transition",
+      "laterClosed": "2026-12-06T21:12:36.000000Z",
+      "laterComputed": "2026-12-06T21:12:42.505228Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.671
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65861112/transition",
+      "laterClosed": "2026-12-06T21:27:25.000000Z",
+      "laterComputed": "2026-12-06T21:27:41.507440Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.669
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65861468/transition",
+      "laterClosed": "2026-12-06T21:57:36.000000Z",
+      "laterComputed": "2026-12-06T21:57:42.333395Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.646
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65861477/transition",
+      "laterClosed": "2026-12-06T21:58:23.000000Z",
+      "laterComputed": "2026-12-06T21:58:28.190142Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.641
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65861640/transition",
+      "laterClosed": "2026-12-06T22:12:35.000000Z",
+      "laterComputed": "2026-12-06T22:12:41.052668Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 13.638
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65862337/transition",
+      "laterClosed": "2026-12-06T23:13:19.000000Z",
+      "laterComputed": "2026-12-06T23:13:26.674791Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.643
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65863061/transition",
+      "laterClosed": "2026-12-07T00:14:16.000000Z",
+      "laterComputed": "2026-12-07T00:14:25.231680Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 17.642
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65866641/transition",
+      "laterClosed": "2026-12-07T05:12:37.000000Z",
+      "laterComputed": "2026-12-07T05:12:41.732165Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 11.655
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65867541/transition",
+      "laterClosed": "2026-12-07T06:27:38.000000Z",
+      "laterComputed": "2026-12-07T06:27:41.588405Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.579
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65868981/transition",
+      "laterClosed": "2026-12-07T08:27:38.000000Z",
+      "laterComputed": "2026-12-07T08:27:42.586979Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.644
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65869518/transition",
+      "laterClosed": "2026-12-07T09:12:23.000000Z",
+      "laterComputed": "2026-12-07T09:12:29.723840Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.649
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65869521/transition",
+      "laterClosed": "2026-12-07T09:12:38.000000Z",
+      "laterComputed": "2026-12-07T09:12:41.842676Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.656
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65869701/transition",
+      "laterClosed": "2026-12-07T09:27:38.000000Z",
+      "laterComputed": "2026-12-07T09:27:44.244160Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.64
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65870061/transition",
+      "laterClosed": "2026-12-07T09:57:38.000000Z",
+      "laterComputed": "2026-12-07T09:57:42.981395Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.64
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65870241/transition",
+      "laterClosed": "2026-12-07T10:12:38.000000Z",
+      "laterComputed": "2026-12-07T10:12:41.758395Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.67
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V/horizon/1.0.8-draft/65870421/transition",
+      "laterClosed": "2026-12-07T10:27:38.000000Z",
+      "laterComputed": "2026-12-07T10:27:43.045771Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.67
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65871137/transition",
+      "laterClosed": "2026-12-07T11:27:22.000000Z",
+      "laterComputed": "2026-12-07T11:27:30.755048Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 11.677
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65871487/transition",
+      "laterClosed": "2026-12-07T11:57:43.000000Z",
+      "laterComputed": "2026-12-07T11:57:48.109727Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 5.641
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65871658/transition",
+      "laterClosed": "2026-12-07T12:12:36.000000Z",
+      "laterComputed": "2026-12-07T12:12:42.641843Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.654
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65872000/transition",
+      "laterClosed": "2026-12-07T12:42:17.000000Z",
+      "laterComputed": "2026-12-07T12:42:30.078348Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 16.646
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65872681/transition",
+      "laterClosed": "2026-12-07T13:42:25.000000Z",
+      "laterComputed": "2026-12-07T13:42:29.710230Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 8.661
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65872851/transition",
+      "laterClosed": "2026-12-07T13:57:10.000000Z",
+      "laterComputed": "2026-12-07T13:57:29.632831Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 23.646
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65873038/transition",
+      "laterClosed": "2026-12-07T14:13:27.000000Z",
+      "laterComputed": "2026-12-07T14:13:38.982709Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 21.663
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65873210/transition",
+      "laterClosed": "2026-12-07T14:28:33.000000Z",
+      "laterComputed": "2026-12-07T14:28:39.936819Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 15.641
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65873373/transition",
+      "laterClosed": "2026-12-07T14:42:19.000000Z",
+      "laterComputed": "2026-12-07T14:42:29.821928Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.653
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65873544/transition",
+      "laterClosed": "2026-12-07T14:57:19.000000Z",
+      "laterComputed": "2026-12-07T14:57:29.684804Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.645
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65874232/transition",
+      "laterClosed": "2026-12-07T15:58:22.000000Z",
+      "laterComputed": "2026-12-07T15:58:29.395549Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 11.661
+    },
+    {
+      "id": "tag:api.keels.app,2026:USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM/horizon/1.0.8-draft/65874583/transition",
+      "laterClosed": "2026-12-07T16:28:19.000000Z",
+      "laterComputed": "2026-12-07T16:28:27.833803Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.651
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65874915/transition",
+      "laterClosed": "2026-12-07T16:57:36.000000Z",
+      "laterComputed": "2026-12-07T16:57:42.180204Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.657
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65875087/transition",
+      "laterClosed": "2026-12-07T17:12:35.000000Z",
+      "laterComputed": "2026-12-07T17:12:43.457702Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 13.649
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65875965/transition",
+      "laterClosed": "2026-12-07T18:28:34.000000Z",
+      "laterComputed": "2026-12-07T18:28:39.398591Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.64
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65876138/transition",
+      "laterClosed": "2026-12-07T18:43:28.000000Z",
+      "laterComputed": "2026-12-07T18:43:39.941120Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 20.642
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65876315/transition",
+      "laterClosed": "2026-12-07T18:58:33.000000Z",
+      "laterComputed": "2026-12-07T18:58:39.006777Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 15.697
+    },
+    {
+      "id": "tag:api.keels.app,2026:XLM/horizon/1.0.8-draft/65876488/transition",
+      "laterClosed": "2026-12-07T19:13:32.000000Z",
+      "laterComputed": "2026-12-07T19:13:40.000967Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 16.642
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65877174/transition",
+      "laterClosed": "2026-12-07T20:13:16.000000Z",
+      "laterComputed": "2026-12-07T20:13:31.313181Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 17.68
+    },
+    {
+      "id": "tag:api.keels.app,2026:USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC/horizon/1.0.8-draft/65877338/transition",
+      "laterClosed": "2026-12-07T20:28:23.000000Z",
+      "laterComputed": "2026-12-07T20:28:31.776792Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 10.675
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65880048/transition",
+      "laterClosed": "2026-12-08T00:42:34.000000Z",
+      "laterComputed": "2026-12-08T00:42:41.295318Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.653
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65880381/transition",
+      "laterClosed": "2026-12-08T01:12:35.000000Z",
+      "laterComputed": "2026-12-08T01:12:41.034412Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 13.641
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65880544/transition",
+      "laterClosed": "2026-12-08T01:27:27.000000Z",
+      "laterComputed": "2026-12-08T01:27:29.612978Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 6.649
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65880544/transition",
+      "laterClosed": "2026-12-08T01:27:27.000000Z",
+      "laterComputed": "2026-12-08T01:27:41.055322Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 21.649
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65880707/transition",
+      "laterClosed": "2026-12-08T01:42:19.000000Z",
+      "laterComputed": "2026-12-08T01:42:29.558524Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.64
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65880710/transition",
+      "laterClosed": "2026-12-08T01:42:36.000000Z",
+      "laterComputed": "2026-12-08T01:42:41.023976Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.664
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65881701/transition",
+      "laterClosed": "2026-12-08T03:12:24.000000Z",
+      "laterComputed": "2026-12-08T03:12:29.509964Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 9.648
+    },
+    {
+      "id": "tag:api.keels.app,2026:AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA/horizon/1.0.8-draft/65881875/transition",
+      "laterClosed": "2026-12-08T03:27:26.000000Z",
+      "laterComputed": "2026-12-08T03:27:29.808557Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 7.647
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65882401/transition",
+      "laterClosed": "2026-12-08T04:12:36.000000Z",
+      "laterComputed": "2026-12-08T04:12:41.284293Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 12.657
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65885263/transition",
+      "laterClosed": "2026-12-08T08:12:38.000000Z",
+      "laterComputed": "2026-12-08T08:12:40.932042Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 11.181
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65885442/transition",
+      "laterClosed": "2026-12-08T08:27:33.000000Z",
+      "laterComputed": "2026-12-08T08:27:40.887490Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 16.178
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65886522/transition",
+      "laterClosed": "2026-12-08T09:57:34.000000Z",
+      "laterComputed": "2026-12-08T09:57:41.426892Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 15.184
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65887602/transition",
+      "laterClosed": "2026-12-08T11:27:34.000000Z",
+      "laterComputed": "2026-12-08T11:27:41.135363Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 15.183
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65887782/transition",
+      "laterClosed": "2026-12-08T11:42:34.000000Z",
+      "laterComputed": "2026-12-08T11:42:41.029826Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 15.187
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65888142/transition",
+      "laterClosed": "2026-12-08T12:12:34.000000Z",
+      "laterComputed": "2026-12-08T12:12:40.917780Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 15.198
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65888862/transition",
+      "laterClosed": "2026-12-08T13:12:35.000000Z",
+      "laterComputed": "2026-12-08T13:12:41.368595Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.188
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65889042/transition",
+      "laterClosed": "2026-12-08T13:27:35.000000Z",
+      "laterComputed": "2026-12-08T13:27:41.103443Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.19
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65889762/transition",
+      "laterClosed": "2026-12-08T14:27:35.000000Z",
+      "laterComputed": "2026-12-08T14:27:41.802950Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.182
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65890662/transition",
+      "laterClosed": "2026-12-08T15:42:35.000000Z",
+      "laterComputed": "2026-12-08T15:42:42.380436Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.173
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65890842/transition",
+      "laterClosed": "2026-12-08T15:57:35.000000Z",
+      "laterComputed": "2026-12-08T15:57:41.957892Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.186
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65891023/transition",
+      "laterClosed": "2026-12-08T16:12:40.000000Z",
+      "laterComputed": "2026-12-08T16:12:47.702826Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 9.168
+    },
+    {
+      "id": "tag:api.keels.app,2026:EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2/horizon/1.0.8-draft/65891202/transition",
+      "laterClosed": "2026-12-08T16:27:35.000000Z",
+      "laterComputed": "2026-12-08T16:27:41.756136Z",
+      "class": "live",
+      "closedInGap": false,
+      "deliverySeconds": 14.194
+    }
+  ]
+}
