@@ -51,7 +51,7 @@ sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edite
 |---|---|---:|---|
 | 1 | RSS/Atom feed | 1 | `2026-12-06-collapse-signals-production/`: `transition`, `collapse_entry` and `collapse_exit` on `/v1/feed.atom`, 49 of 49 collapse events equal to `/history` |
 | 2 | SSE stream | 1 | the same, and `2026-12-07-nginx-proxy-and-rate-limit/` (held through the proxy with heartbeats) |
-| 3 | The 900 second delivery target | 1 | `2026-12-03-delivery-replay-sprint/`: 251 of 251 replayed, rerun on the merged code; live log on the host (section 4.1): 140 of 140 transitions within 900 s to 8 December, connected 99.98%. **To add on 18 December:** the log's final summary |
+| 3 | The 900 second delivery target | 1 | `2026-12-03-delivery-replay-sprint/`: 251 of 251 replayed, rerun on the merged code; live log on the host (section 4.1): 140 of 140 transitions within 900 s to 8 December, connected 99.98%; `2026-12-08-delivery-log-crosscheck/`: checked against the store, all 391 sprint transitions to 8 December delivered within 900 s, 251 replayed and 140 live, none missing. **To add after 18 December:** the same check to the sprint's end |
 | 4 | At least 3 new keel-mcp tools | 1 | keel-mcp `get_exposures`, `get_collapse_events`, `get_band_transitions` |
 | 5 | A scoped npm release | 1 | `@keel-official/mcp@0.3.0`, 3 December 2026 |
 | 6 | The recorded agent session | 1 | `2026-12-07-agent-session-model/` (a model chose the calls; pull request #31) and `2026-12-07-agent-session-production/` (the scripted byte check) |
@@ -86,7 +86,7 @@ December checks the log against the store's transitions for that.
 |---|---|---|
 | Error handling and rate limits | done | `2026-12-07-nginx-proxy-and-rate-limit/` |
 | Regression tests | done | pull request #32: a map of the tests behind every SOW 2 surface, and two tests added (a live collapse exit, the stream's asset filter) |
-| Demo recording | **Al to state** | if the SOW means the agent session, `2026-12-07-agent-session-model/`; if it means a video, as in SOW 1, it is not made |
+| Demo recording | **not made** | the SOW's Week 4 output is "Full workflow demonstrated from pool selection to exposure, timeline, feed delivery and keel-mcp answer; all artifacts publicly available", and its objective names the same steps. The agent session (`2026-12-07-agent-session-model/`) is the last step only. Pool selection, exposure beside depth and the timeline are dashboard views, so the recording waits on the dashboard going live |
 | Evidence | this file | finished on 18 December |
 
 ## 6. What is not met, and stays not met
@@ -101,7 +101,8 @@ December checks the log against the store's transitions for that.
 - [ ] The dashboard merged and live: D1 item 12 and D2 item 5 to 1.
 - [x] Pull requests #31 and #32 merged, 7 December 2026.
 - [ ] The delivery log's summary on 18 December added to D3 item 3.
-- [ ] The demo recording row of section 5 stated.
+- [x] The demo recording row of section 5 stated, 9 December 2026, from the SOW's Week 4 text.
+- [ ] The full workflow recorded once the dashboard is live.
 - [x] The evidence READMEs that read DRAFT after their merge: all seven marked "REVIEWED by Al,
       8 December 2026" on Al's statement that day (pull request #34).
 
