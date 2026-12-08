@@ -51,7 +51,7 @@ sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edite
 |---|---|---:|---|
 | 1 | RSS/Atom feed | 1 | `2026-12-06-collapse-signals-production/`: `transition`, `collapse_entry` and `collapse_exit` on `/v1/feed.atom`, 49 of 49 collapse events equal to `/history` |
 | 2 | SSE stream | 1 | the same, and `2026-12-07-nginx-proxy-and-rate-limit/` (held through the proxy with heartbeats) |
-| 3 | The 900 second delivery target | 1 | `2026-12-03-delivery-replay-sprint/`: 251 of 251 replayed, rerun on the merged code; live log on the host, 3 to 8 December: 112 of 112 transitions within 900 s, connected 99.98%. **To add on 18 December:** the log's final summary |
+| 3 | The 900 second delivery target | 1 | `2026-12-03-delivery-replay-sprint/`: 251 of 251 replayed, rerun on the merged code; live log on the host (section 4.1): 140 of 140 transitions within 900 s to 8 December, connected 99.98%. **To add on 18 December:** the log's final summary |
 | 4 | At least 3 new keel-mcp tools | 1 | keel-mcp `get_exposures`, `get_collapse_events`, `get_band_transitions` |
 | 5 | A scoped npm release | 1 | `@keel-official/mcp@0.3.0`, 3 December 2026 |
 | 6 | The recorded agent session | 1 | `2026-12-07-agent-session-model/` (a model chose the calls; pull request #31) and `2026-12-07-agent-session-production/` (the scripted byte check) |
@@ -62,6 +62,23 @@ sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edite
 reading that qualifies it under DEC-030, about T = 1 hour after the first clean reading, and the
 900 s target of DEC-031 point 4 is stated for transitions. Pull request #32's
 `TestHubEmitsACollapseExitOnceAtTheReadingItQualifies` pins that behaviour.
+
+### 4.1 The live delivery log, read by Al
+
+`summarize.py` over `/srv/app/keel/delivery-log/log` on the host, which has run since
+2026-12-03T10:33:57Z. Each reading covers the whole log to that moment.
+
+| Read | Covers | Transitions within 900 s | Median / max | Collapse kinds within 900 s | Connected |
+|---|---|---:|---|---:|---|
+| 7 December | about 4.3 days | 112 of 112 | 17.1 / 40.9 s | 7 of 15 | 371,173 of 371,258 s (99.98%) |
+| 8 December, about 16:35 UTC | 453,682 s, 5.25 days | **140 of 140** | **14.7 / 40.9 s** | 10 of 21 | 453,594 of 453,682 s (99.98%) |
+
+All 11 collapse events over 900 s on 8 December are `collapse_exit`, at 3,610 to 4,511 s: the rule
+above, not a delay. They are AQUA (6), EURMTL (2), USTRY (2) and USDM (1). The log was
+disconnected for 88 s in all, 3 s of them after the 7 December reading (the nginx reload of
+that evening is a likely cause, not a checked one). A transition that closed while it was
+disconnected would be missing from the log rather than counted late; the final summary on 18
+December checks the log against the store's transitions for that.
 
 ## 5. Week 4 outputs
 
