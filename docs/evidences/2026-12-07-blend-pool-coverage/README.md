@@ -2,7 +2,8 @@
 
 **Date:** 7 December 2026 (UTC)
 **Zone:** `docs/evidences/` (YELLOW)
-**Status:** REVIEWED by Al, 8 December 2026. Claude collected and wrote it. Section 4, the Hubble query, is Al's to run and is not run yet.
+**Status:** REVIEWED by Al, 8 December 2026. Claude collected and wrote it. Section 5, added 9 December
+2026, records the Hubble read that Al ran and that closes the gap.
 **For:** SOW 2, Deliverable 1 success target "all active Blend v2 pools at sprint start covered,
 with the pool count recorded in Week 1", read as every factory pool (statement 01 section 4).
 The audit scores it 0.75 because a pool deployed between the census and the first RPC window
@@ -17,6 +18,11 @@ The 12 census pools are all still pools by the factory's own getter. **From 4 to
 22 November nothing is proven either way**, because Soroban RPC keeps events about seven days
 and the census source, stellar.expert, now refuses unpaid requests. Hubble, SDF's public
 BigQuery copy of the ledger, holds the whole history; section 4 is the query.
+
+**Closed on 9 December 2026 (section 5).** Hubble's whole history of the factory holds exactly
+the 12 census pools and no other, its last factory event is the deployment of 26 August 2026,
+and Hubble holds every ledger from 4 to 23 November. So no pool was deployed in the gap, and the
+target is proven for every date from the factory's first event to about 9 December 2026.
 
 ## 2. What was run today
 
@@ -44,7 +50,7 @@ the RPC's oldest ledger, about 120,960 ledgers (seven days) before it.
 | Source | Reaches back to | Up to | Deploys |
 |---|---|---|---:|
 | Census, stellar.expert index (`2026-11-04-blend-v2-pool-census/`) | the factory's first event | ledger 65299698, 4 Nov 09:28 UTC | 12 |
-| *nothing on record* | **ledger 65299699** | **about ledger 65613704, 22 Nov** | **unknown** |
+| *nothing on record* until section 5 | **ledger 65299699** | **about ledger 65613704, 22 Nov** | **0, by Hubble (section 5)** |
 | `2026-11-29-blend-exposure-first-run/raw/blend-run.log` | about ledger 65613705, 22 Nov 13:18 UTC (estimated) | ledger 65734665, 29 Nov | 0 |
 | `2026-11-30-blend-pool-recount-sprint-start/raw/keel-blend-dry-run.txt` | about 23 Nov | ledger 65756072, 30 Nov 19:21 UTC | 0 |
 | `2026-12-01-blend-exposure-sprint-start/raw/blend-run.log` | about 24 Nov | ledger 65761900, 1 Dec | 0 |
@@ -83,6 +89,37 @@ The column names follow stellar-etl's `history_contract_events` and were not run
 this machine has no BigQuery access. If BigQuery rejects one, the schema tab of the table gives
 the current name.
 
+## 5. The Hubble read, 9 December 2026 (Al)
+
+Al ran both queries in the BigQuery console and saved each result unedited:
+
+| Query | Result | File |
+|---|---|---|
+| `hubble-factory-events.sql` | 81 factory events, ledgers 56615428 (14 April 2025) to 64139127 (26 August 2026) | `raw/hubble-factory-events.csv` |
+| `hubble-ledger-completeness.sql` | 4 to 23 November: ledgers 65292873 to 65638470, **345,598 of 345,598**. Since 1 December: 65759419 to 65891470, **132,052 of 132,052** | `raw/hubble-ledger-completeness.csv` |
+
+`compare_hubble.py`, unmodified, on the first file (`raw/compare-hubble-output.txt`): **12 pools
+in Hubble, 12 in the census, 0 extra, 0 missing**, exit 0. Every deployment has the ledger and
+date the census gives.
+
+**Why the second query.** The first file ends on 26 August 2026. That would also be its last
+row if Hubble had no data for November. The second shows Hubble holds every ledger of the gap
+with no hole, ledger sequences being consecutive, and runs to about the day it was read. So no
+factory event in the gap means none happened.
+
+**What the 81 rows are.** The query has no event-type column, so Hubble's diagnostic events are
+in it beside the contract events: 24 `deploy` rows (each deployment appears twice, once as the
+contract event and once as its diagnostic copy, with the same pool), 12 `fn_return` of `deploy`,
+12 `fn_call` of each new pool's `__constructor`, one `fn_return` of the factory's own
+`__constructor` (its first row, ledger 56615428), and 32 `fn_return` of `is_pool` calls made by
+other contracts. The script counts only rows whose first topic is `deploy` and takes each pool
+once, so the copies do not change the count. One row is `successful` false: an `is_pool` return
+inside a failed transaction at ledger 58366125 (7 August 2025), not a deployment.
+
+**Independence.** Hubble is built by SDF from the ledger archive. It shares no code or index with
+stellar.expert, the census source, or with Soroban RPC, which sections 2 and 3 read. The bytes
+each query processed were not recorded.
+
 ## SHA-256
 
 ```
@@ -92,4 +129,8 @@ eb4f9101d5d99a9142c2662ebfd2aa7784e6cbddab5af5e7a35c5eea2f2e5444  raw/factory-ev
 dbfb78fa86370b075f97dca783d65ed4fac1cb36104f7100b047fd2dc81ededf  check.mjs
 2561ca99df7f46df917580d85c7e15b99513850813b5d50e8cb5f6dc61bc9ced  hubble-factory-events.sql
 83799c9d2a77256d9a28a05a9b00b7cbde9a9afc2e67127b21bcbe3f4c428898  compare_hubble.py
+4735b76592a48c644f4fda57feb4b3754de9c4d837be704e210cd444c5ba6ddd  hubble-ledger-completeness.sql
+caca43d575ccafb8b68db4dd49166a0eb05db1e44f99e18ed92d75a6f6c38606  raw/hubble-factory-events.csv
+7d8d18db39fece8fab95bc38d01ac93e894e9df3f8490ca1f6ecf2188c66d732  raw/hubble-ledger-completeness.csv
+dd52767a40ba8c0489b3409a1dfd10a3024f76c358a0e79862d46389383721bb  raw/compare-hubble-output.txt
 ```
