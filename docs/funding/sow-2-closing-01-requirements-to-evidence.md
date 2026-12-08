@@ -7,14 +7,14 @@ sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edite
 **Repositories:** keel-backend unless a row says otherwise. An evidence directory is under
 `docs/evidences/`.
 
-## 1. Where it stands on 7 December 2026
+## 1. Where it stands on 9 December 2026
 
 | Deliverable | Score | Open |
 |---|---:|---|
-| D1 Lending Exposure Map | 13.25 of 14, **95%** | the dashboard view is not live (12); the pool count is not proven for 4 to 22 November (8) |
+| D1 Lending Exposure Map | 13.5 of 14, **96%** | the dashboard view is not live (12) |
 | D2 Depth Collapse Timeline | 4.5 of 5, **90%** | the timeline in the asset view is not live (5) |
 | D3 Risk Signal Distribution | 7 of 7, **100%** | none; the live delivery log runs to 18 December |
-| Mean | **95%** | |
+| Mean | **95%** (95.5) | |
 
 ## 2. Deliverable 1
 
@@ -27,7 +27,7 @@ sections 2 and 4, equal weights, scored in quarters. The SOW itself is not edite
 | 5 | Raw reads stored with ledger provenance | 1 | `2026-12-02-blend-exposure-production/`; the `keel-blend` service every six hours since 2 December (`scripts/blend-ingestion/RUNBOOK.md` section 6.1) |
 | 6 | Every row carries `LedgerSeq` and `MethodologyVersion`, decimal strings | 1 | the same, and the contract's `Exposure` schema |
 | 7 | The comparison rule documented in `docs/methodology` | 1 | `docs/methodology/12-exposure-comparison.md`, ratified 29 November; DEC-025, DEC-027, DEC-028 |
-| 8 | Pool count recorded, all pools at sprint start covered | **0.75** | `2026-11-04-blend-v2-pool-census/`, `2026-11-30-blend-pool-recount-sprint-start/`, `2026-12-07-blend-pool-coverage/`. **Open:** deployments from 4 to about 22 November are not proven either way. Closed by Al's Hubble query in the last of these |
+| 8 | Pool count recorded, all pools at sprint start covered | 1 | `2026-11-04-blend-v2-pool-census/`, `2026-11-30-blend-pool-recount-sprint-start/`, `2026-12-07-blend-pool-coverage/`. Closed 9 December 2026 by Hubble: the factory's whole history holds exactly the 12 census pools, and Hubble holds every ledger of 4 to 23 November (section 5 of the last) |
 | 9 | At least 10 reserves cross-checked against getters and the web app at the same ledger | 1 | `2026-11-29-blend-same-ledger-crosscheck/`, `2026-11-29-blend-webapp-same-ledger/` |
 | 10 | New read-only API endpoints | 1 | `GET /v1/exposures`, `2026-12-02-blend-exposure-production/` |
 | 11 | The endpoint documented in OpenAPI with examples | 1 | `docs/api/keel-openapi.yaml`, contract 1.16.0, with regenerated mocks |
@@ -96,8 +96,8 @@ December checks the log against the store's transitions for that.
 
 ## 7. Before signing
 
-- [ ] Al's Hubble query, `2026-12-07-blend-pool-coverage/` section 4: D1 item 8 to 1, or a
-      pool to add.
+- [x] Al's Hubble query, `2026-12-07-blend-pool-coverage/` section 5, 9 December 2026: 12 pools,
+      0 extra, 0 missing, the gap's ledgers complete. D1 item 8 to 1.
 - [ ] The dashboard merged and live: D1 item 12 and D2 item 5 to 1.
 - [x] Pull requests #31 and #32 merged, 7 December 2026.
 - [ ] The delivery log's summary on 18 December added to D3 item 3.
