@@ -1,0 +1,31 @@
+# The delivery log's final reading, run once by keel-delivery-log-final.timer.
+# See scripts/delivery-log/final-reading.sh and scripts/delivery-log/README.md.
+# PREPARED here, APPLIED by Al (CLAUDE.md, scripts/deploy/ row).
+#
+# As root, because it needs `docker exec` into keel-prod-postgres and reads a log
+# owned by the logger's user. It writes only /srv/app/keel/delivery-log/final/.
+#
+# Install, once, any day before 19 December 2026. Files from origin/main with
+# `git show`, as keel-deployer, never `sudo git` (RUNBOOK.md section 3.5):
+#   R=/srv/app/keel/keel-backend D=/srv/app/keel/delivery-log
+#   sudo -u keel-deployer git -C $R fetch -q origin main
+#   for f in delivery-log/final-reading.sh delivery-replay/export.sql; do
+#     sudo -u keel-deployer git -C $R show origin/main:scripts/$f | sudo tee $D/$(basename $f) >/dev/null
+#   done
+#   sudo chmod 755 $D/final-reading.sh
+#   for u in keel-delivery-log-final.service keel-delivery-log-final.timer; do
+#     sudo -u keel-deployer git -C $R show origin/main:scripts/deploy/$u | sudo tee /etc/systemd/system/$u >/dev/null
+#   done
+#   sudo systemctl daemon-reload && sudo systemctl enable --now keel-delivery-log-final.timer
+#   systemctl list-timers keel-delivery-log-final.timer
+#
+# Afterwards: `systemctl status keel-delivery-log-final` and
+# /srv/app/keel/delivery-log/final/run.log say whether it ran and what it wrote.
+[Unit]
+Description=Keel delivery log: the final reading after the sprint
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/srv/app/keel/delivery-log/final-reading.sh

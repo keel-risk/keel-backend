@@ -11,6 +11,7 @@ only evidence there can be, and it covers only the time it was running.
 | `stream_log.py LOGDIR` | holds `GET /v1/stream` open, writes every event with `deliverySeconds = emittedAt − later.ledgerClosedAt` to `LOGDIR/YYYY-MM-DD.jsonl`, and every connect, error and stop to `LOGDIR/connections.jsonl`. Reconnects with `Last-Event-ID`; events the API replays on a reconnect are marked `"resumed": true` and are not evidence, because their `emittedAt` is the replay time |
 | `summarize.py LOGDIR` | live events per kind, how many within 900 s, median, maximum, every event over the target by id, and the share of time the log was connected |
 | `crosscheck.py LOGDIR TRANSITIONS.csv` | checks the log against the store: every transition in `scripts/delivery-replay/export.sql`'s CSV whose later reading closed while the log ran is `live`, `resumed`, `pending` (stored too late to be emitted yet) or `missing`, and a live log line the store does not hold is reported too. Exits 1 on either. First used in `docs/evidences/2026-12-08-delivery-log-crosscheck/` |
+| `final-reading.sh` | the host's half of the final reading, below: the summary, the store's export and the log archive, with their hashes, into `/srv/app/keel/delivery-log/final/`. Refuses to run before 2026-12-19T00:30:00Z or over a reading already made |
 | `../deploy/keel-delivery-log.service` | the systemd unit that runs `stream_log.py` on the host, outside docker compose so a deploy does not stop it. Its header holds the install, which copies both scripts to `/srv/app/keel/delivery-log/` from `origin/main` |
 
 Both scripts are standard library only: `python3 -I` on the host, nothing to install.
@@ -55,7 +56,16 @@ DEC-031 point 3 bounds the sprint at 2026-12-18T23:59:59Z. Read after **2026-12-
 steps are those of the interim reading of 8 December
 (`docs/evidences/2026-12-08-delivery-log-crosscheck/`).
 
-**1. On the host (Al).** Read only; nothing is stopped or written outside the home directory.
+**1. On the host, by the host.** `scripts/deploy/keel-delivery-log-final.timer` runs
+`final-reading.sh` once at 2026-12-19T00:30:00Z, and at the next boot if the host was down then.
+Al installs it once, any day before (the steps are in the header of
+`scripts/deploy/keel-delivery-log-final.service`), and afterwards, on any later day, copies
+`/srv/app/keel/delivery-log/final/` off the host. Nothing is lost by copying it late: the
+window is cut at the sprint's end in step 2, not by the date of the copy.
+
+By hand instead, if the timer was not installed or did not run (`run.log` and
+`systemctl status keel-delivery-log-final` say which). Read only; nothing is stopped or written
+outside the home directory.
 
 ```bash
 sudo python3 -I /srv/app/keel/delivery-log/summarize.py /srv/app/keel/delivery-log/log \
