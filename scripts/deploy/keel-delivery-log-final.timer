@@ -1,0 +1,16 @@
+# Fires keel-delivery-log-final.service once, at 2026-12-19T00:30:00Z (07:30 in
+# Jakarta), half an hour after the sprint's end of DEC-031 point 3. Install with the
+# service; its header has the steps.
+#
+# Persistent=true: if the host is down at that moment, the reading runs at the next
+# boot instead of being skipped. A full date, not a cron pattern, so it never fires
+# again in a later year; the script also refuses a second reading.
+[Unit]
+Description=Keel delivery log: the final reading, 19 December 2026 00:30 UTC
+
+[Timer]
+OnCalendar=2026-12-19 00:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
