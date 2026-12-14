@@ -618,26 +618,32 @@ func (s *Store) LatestSummaries(ctx context.Context, f SummaryFilter) ([]Metric,
 		f.Offset = 0
 	}
 
-	const where = `
-		 WHERE m.id IN (
-		         SELECT DISTINCT ON (asset_id) id
-		           FROM metrics WHERE methodology_version = $1
-		          ORDER BY asset_id, ledger_seq DESC)
-		   AND a.active
-		   AND ($2 = '' OR m.band = $2)
-		   AND ($3 = '' OR $3 = ANY(m.flags))`
+	// One newest-row probe per active asset, down idx_metrics_asset_ledger
+	// (asset_id, ledger_seq DESC). Until 14 December 2026 this was a DISTINCT ON
+	// over every metrics row at the version, which sorted the whole table (about
+	// 600 thousand rows) twice per request, once for the count and once for the
+	// page, and it made GET /assets and GET /exposures take seconds.
+	const from = `
+		   FROM assets a
+		  CROSS JOIN LATERAL (
+		        SELECT * FROM metrics
+		         WHERE asset_id = a.id AND methodology_version = $1
+		         ORDER BY ledger_seq DESC
+		         LIMIT 1) m
+		  WHERE a.active
+		    AND ($2 = '' OR m.band = $2)
+		    AND ($3 = '' OR $3 = ANY(m.flags))`
 
 	var total int
 	if err := s.db.QueryRowContext(ctx,
-		`SELECT count(*) FROM metrics m JOIN assets a ON a.id = m.asset_id`+where,
+		`SELECT count(*)`+from,
 		f.MethodologyVersion, string(f.Band), string(f.Flag),
 	).Scan(&total); err != nil {
 		return nil, 0, fmt.Errorf("store: count summaries: %w", err)
 	}
 
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT `+metricColumns+`
-		   FROM metrics m JOIN assets a ON a.id = m.asset_id`+where+`
+		`SELECT `+metricColumns+from+`
 		  ORDER BY a.code, a.issuer NULLS FIRST, a.quote_code
 		  LIMIT $4 OFFSET $5`,
 		f.MethodologyVersion, string(f.Band), string(f.Flag), f.Limit, f.Offset)
